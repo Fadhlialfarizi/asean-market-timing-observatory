@@ -44,7 +44,9 @@ function syncChromeText() {
   setText('skip-link', t('nav.skipToContent'));
   setText('brand-title', t('brand.shortTitle', null, t('brand.title')));
   setText('lang-label', t('controls.languageLabel'));
-  setText('nav-cta', t('nav.ctaExplore', null, 'Jelajahi'));
+  setText('nav-cta-label', t('nav.ctaExplore', null, 'Jelajahi'));
+  const brandHome = document.getElementById('brand-home');
+  if (brandHome) brandHome.setAttribute('aria-label', t('brand.shortTitle', null, t('brand.title')));
   document.title = t('brand.title');
 
   const nav = document.getElementById('tab-nav');
@@ -300,32 +302,6 @@ async function init() {
   applyTheme(detectInitialTheme());
   populateLanguageSelect();
   bindEvents();
-
-  // Fancy Components subtle pointer spring tilt on .fancy-tilt cards
-  // Respects prefers-reduced-motion and html.is-embed-hidden
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!prefersReduced) {
-    document.addEventListener('pointermove', (ev) => {
-      if (document.documentElement.classList.contains('is-embed-hidden')) return;
-      const card = ev.target.closest('.fancy-tilt');
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      const px = (ev.clientX - r.left) / Math.max(1, r.width) - 0.5;
-      const py = (ev.clientY - r.top) / Math.max(1, r.height) - 0.5;
-      card.style.setProperty('--tilt-x', `${(-py * 5).toFixed(2)}deg`);
-      card.style.setProperty('--tilt-y', `${(px * 6).toFixed(2)}deg`);
-      card.style.setProperty('--tilt-lift', '-4px');
-      card.classList.add('is-tilting');
-    });
-    document.addEventListener('pointerout', (ev) => {
-      const card = ev.target.closest('.fancy-tilt');
-      if (!card || card.contains(ev.relatedTarget)) return;
-      card.classList.remove('is-tilting');
-      card.style.removeProperty('--tilt-x');
-      card.style.removeProperty('--tilt-y');
-      card.style.removeProperty('--tilt-lift');
-    });
-  }
 
   subscribe((_, reason) => renderAll(reason));
   onLanguageChange(() => renderAll('lang'));

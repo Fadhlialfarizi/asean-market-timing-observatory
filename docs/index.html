@@ -25,11 +25,11 @@
     <header class="topbar">
       <div class="container topbar-inner">
         <div class="topbar-brand">
-          <a class="brand-lockup" href="#overview" id="brand-home">
-            <svg class="brand-logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <circle cx="19.5" cy="9" r="3.2" fill="#D98C64"></circle>
-              <path d="M3 16.5C6.5 13 10.5 13 14 16.5C17.5 20 21.5 20 25 16.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"></path>
-              <path d="M3 21.2C6.5 17.7 10.5 17.7 14 21.2C17.5 24.7 21.5 24.7 25 21.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"></path>
+          <a class="brand-lockup" href="#overview" id="brand-home" aria-label="ASEAN Timing">
+            <svg class="brand-logo-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="12.5" r="7.5" fill="currentColor"></circle>
+              <path d="M6 27c6-5 13-5 18 0s12 5 18 0v5.5c-6 5-13 5-18 0S12 27.5 6 32.5z" fill="currentColor"></path>
+              <path d="M10 38.5c5-3.4 10-3.4 14 0s9 3.4 14 0" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"></path>
             </svg>
             <span class="brand-title" id="brand-title">ASEAN Timing</span>
           </a>
@@ -66,15 +66,20 @@
             aria-pressed="false"
             title="Ganti tema"
           >
-            <svg id="theme-icon-sun" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <svg id="theme-icon-sun" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
               <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41 1.41"></path>
             </svg>
-            <svg id="theme-icon-moon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg id="theme-icon-moon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </button>
-          <button id="nav-cta" class="nav-cta" type="button" data-action="go-explorer">Jelajahi</button>
+          <button id="nav-cta" class="nav-cta" type="button" data-action="go-explorer">
+            <span id="nav-cta-label">Jelajahi</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4"></path>
+            </svg>
+          </button>
         </div>
       </div>
     </header>
@@ -91,7 +96,7 @@
       <div class="container">
         <section id="panel-overview" class="tab-panel panel-enter" role="tabpanel" aria-labelledby="tab-overview">
           <div class="surface-card">
-            <div class="skeleton skeleton-line" style="max-width: 240px;"></div>
+            <div class="skeleton skeleton-line" style="max-width: 220px;"></div>
             <div class="skeleton skeleton-chart"></div>
           </div>
         </section>
@@ -105,7 +110,7 @@
     <!-- Persistent concise disclaimer strip (always visible standalone & embedded) -->
     <aside class="disclaimer-bar" id="disclaimer-bar" aria-label="Pemberitahuan batasan data">
       <div class="container disclaimer-bar-inner">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <path d="M12 16v-4M12 8h.01"></path>
         </svg>

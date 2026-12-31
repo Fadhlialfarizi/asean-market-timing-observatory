@@ -170,7 +170,7 @@ await test('index.html loads CSS in exact cascade order and has zero heavy CDN J
   assert.ok(html.includes('type="module" src="./js/app.js"'), 'index.html must load ES module ./js/app.js');
 });
 
-await test('All 9 Vanilla ES modules exist cleanly (including mapcn, Kibo Gantt, coss UI)', () => {
+await test('All 8 clean Vanilla ES modules exist (zero CDN JS, no unused map module)', () => {
   const expected = [
     'app.js',
     'state.js',
@@ -178,11 +178,11 @@ await test('All 9 Vanilla ES modules exist cleanly (including mapcn, Kibo Gantt,
     'embed.js',
     'charts.js',
     'views.js',
-    'asean-map.js',
     'kibo-gantt.js',
     'coss-controls.js',
   ];
   const jsDir = path.join(DOCS_DIR, 'js');
+  assert.ok(!fs.existsSync(path.join(jsDir, 'asean-map.js')), 'Removed asean-map.js must not exist');
   for (const file of expected) {
     const full = path.join(jsDir, file);
     assert.ok(fs.existsSync(full), `Missing JS module: docs/js/${file}`);

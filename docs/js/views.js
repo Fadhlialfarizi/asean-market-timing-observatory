@@ -1,10 +1,9 @@
 ﻿/**
- * Pure view renderers — Tidewell Editorial Minimalist + 5-Library Upgrade:
- * - mapcn (asean-map.js)
- * - Kibo UI Gantt/Roadmap (kibo-gantt.js)
- * - coss ui Searchable Combobox & Segmented Controls (coss-controls.js)
- * - Bklit UI Spline/Area Charts w/ Live Scrubbing Readout (charts.js)
- * - Fancy Components subtle spring tilt (.fancy-tilt)
+ * Pure view renderers — Refined Tidewell Editorial Minimalist:
+ * - Overview: Monumental two-tone hero + pure photo arc + frameless KPIs
+ *             + obsidian #12141B spotlight band w/ pastel stickers + airy country ribbon
+ * - Explorer: coss ui searchable comboboxes + Bklit UI spline/area chart
+ *             + Kibo UI 52-week action timeline (restrained, zero clutter)
  *
  * Zero mock data: renders strictly from real loaded docs/data/*.json payloads.
  */
@@ -21,7 +20,6 @@ import {
   buildCompareBarsHtml,
   formatMacroValue,
 } from './charts.js';
-import { renderAseanMap } from './asean-map.js';
 import { renderKiboGantt } from './kibo-gantt.js';
 import { buildSegmentedHtml, mountCombobox } from './coss-controls.js';
 
@@ -117,7 +115,10 @@ function zoomOptions() {
 }
 
 /* ==========================================================================
-   TAB 1 — Overview (Hero + Fanned Deck + mapcn + Kibo Dark Roadmap + Matrix)
+   TAB 1 — Overview (True Tidewell 3-Act Editorial Minimalism)
+   Act 1: Monumental two-tone hero + pure 4-card photo arc + frameless KPIs
+   Act 2: Sculptural #12141B dark obsidian band w/ tilted pastel stickers
+   Act 3: Airy 11-country ribbon directly on warm linen canvas
    ========================================================================== */
 export function renderOverviewTab(container, state) {
   if (state.loading.bootstrap) {
@@ -139,54 +140,51 @@ export function renderOverviewTab(container, state) {
   const kpis = overview.headline_kpis || {};
   const stats = manifest.stats_summary || {};
   const counts = manifest.counts || {};
-  const idSectors = state.data.countries.ID?.sectors || {};
   const tierFilter = state.tierFilter;
 
-  const totalSeries = counts.total_series || 176;
-  const fetchedCount = (stats.full_analytics_count || 0) + (stats.seasonal_only_count || 0);
-  const statusChipLabel = manifest.partial_refresh
-    ? `${manifest.target_action_year} · ${fetchedCount}/${totalSeries}`
-    : `${t('brand.liveBadge')} · ${manifest.target_action_year}`;
-
-  // Interactive 4-Card Fanned Photo Deck (with Fancy Components .fancy-tilt)
+  // Act 1: Pure, unobstructed 4-card fanned photo arc (no muddy scrim, no corner badges)
   const deckSpec = [
-    { sec: 'fashion_apparel', img: './assets/photos/sector-fashion.webp', altKey: 'overview.photoAltFashion', altFallback: 'ASEAN linen and fashion textiles', stickerCls: 'sticker--peach' },
-    { sec: 'food_beverage', img: './assets/photos/sector-fb.webp', altKey: 'overview.photoAltFb', altFallback: 'Southeast Asian artisan iced coffee', stickerCls: 'sticker--sand' },
-    { sec: 'beauty_personal_care', img: './assets/photos/sector-beauty.webp', altKey: 'overview.photoAltBeauty', altFallback: 'Minimal amber skincare bottles', stickerCls: 'sticker--ice' },
-    { sec: 'tech_electronics', img: './assets/photos/sector-tech.webp', altKey: 'overview.photoAltTech', altFallback: 'Minimal studio laptop desk', stickerCls: 'sticker--lav' },
+    { sec: 'fashion_apparel', img: './assets/photos/sector-fashion.webp', altKey: 'overview.photoAltFashion', altFallback: 'ASEAN linen and fashion textiles' },
+    { sec: 'food_beverage', img: './assets/photos/sector-fb.webp', altKey: 'overview.photoAltFb', altFallback: 'Southeast Asian artisan iced coffee' },
+    { sec: 'beauty_personal_care', img: './assets/photos/sector-beauty.webp', altKey: 'overview.photoAltBeauty', altFallback: 'Minimal amber skincare bottles' },
+    { sec: 'tech_electronics', img: './assets/photos/sector-tech.webp', altKey: 'overview.photoAltTech', altFallback: 'Minimal studio laptop desk' },
   ];
 
-  const deckHtml = deckSpec.map((item) => {
-    const sObj = idSectors[item.sec];
-    const regime = sObj?.pattern_classification?.market_regime;
-    const stickerText = regime && regime !== 'insufficient_data'
-      ? tRegime(regime)
-      : t(`sectors.${item.sec}`, null, item.sec);
-    const nextWin = sObj?.action_windows?.windows?.find((w) => w.window_type === 'peak_surge')
-      || sObj?.action_windows?.windows?.[0];
-    const metaText = nextWin
-      ? `${nextWin.iso_week_start} · ${tCountry('ID')}`
-      : tCountry('ID');
-    return `
-      <button type="button" class="deck-card fancy-tilt" data-action="jump-pair" data-country="ID" data-sector="${esc(item.sec)}">
-        <img class="deck-card-img" src="${esc(item.img)}" alt="${esc(t(item.altKey, null, item.altFallback))}" loading="eager" decoding="async">
-        <span class="deck-card-scrim" aria-hidden="true"></span>
-        <span class="sticker ${item.stickerCls}"><span class="sticker-dot" aria-hidden="true"></span>${esc(stickerText)}</span>
-        <span class="deck-card-content">
-          <span class="deck-card-title">${esc(tSector(item.sec))}</span>
-          <span class="deck-card-meta">${esc(metaText)}</span>
-        </span>
-      </button>
-    `;
-  }).join('');
+  const deckHtml = deckSpec.map((item) => `
+    <button type="button" class="deck-card" data-action="jump-pair" data-country="ID" data-sector="${esc(item.sec)}">
+      <img class="deck-card-img" src="${esc(item.img)}" alt="${esc(t(item.altKey, null, item.altFallback))}" loading="eager" decoding="async">
+      <span class="deck-card-pill">${esc(tSector(item.sec))}</span>
+    </button>
+  `).join('');
 
-  // Cluster pill in dark band header (if cross-country already loaded)
+  // Act 2: Dark Obsidian Contrast Band — calm editorial cards w/ Tidewell pastel stickers
+  const upcoming = Array.isArray(overview.top_upcoming_windows) ? overview.top_upcoming_windows : [];
   const aggCluster = state.data.crossCountry?.clustering?.country_aggregate;
   const clusterPillHtml = (aggCluster && aggCluster.cluster_status === 'ok')
     ? `<span class="dark-stage-cluster-pill">${esc(t('crossCountry.clusteringTitle'))} · k=${formatNumber(aggCluster.k)}</span>`
     : '';
 
-  // Airy 11-Country Matrix with coss ui Segmented Control
+  const darkCardsHtml = upcoming.slice(0, 6).map((w) => {
+    const mod = windowModClass(w.window_type);
+    const stickerCls = mod === 'surge' ? 'sticker--surge' : mod === 'cooldown' ? 'sticker--cooldown' : 'sticker--prep';
+    const confPct = Math.round((w.window_confidence_score || 0) * 100);
+    return `
+      <button type="button" class="dark-window-card" data-action="jump-pair" data-country="${esc(w.iso2)}" data-sector="${esc(w.sector_id)}">
+        <div class="dark-window-top">
+          <span class="sticker ${stickerCls}"><span class="sticker-dot" aria-hidden="true"></span>${esc(tWindowType(w.window_type))}</span>
+          <span class="dark-window-iso">${esc(w.iso2)} · ${esc(w.iso_week_start)}</span>
+        </div>
+        <div class="dark-window-sector">${esc(tSector(w.sector_id))}</div>
+        <div class="dark-window-dates">${esc(formatDateShort(w.date_start))} – ${esc(formatDateShort(w.date_end))}</div>
+        <div class="dark-window-foot">
+          <span>${esc(tCountry(w.iso2))}</span>
+          <span class="tabular-nums">${confPct}%</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  // Act 3: Airy 11-Country Ribbon directly on canvas (no outer box wrapper)
   const allCountries = getOrderedCountries();
   const visibleCountries = allCountries.filter((cc) => {
     const tier = String(manifest.countries?.[cc]?.tier || 2);
@@ -200,43 +198,6 @@ export function renderOverviewTab(container, state) {
     const isT1 = meta.tier === 1;
     const isSelected = state.selectedCountry === cc;
     const totalPerCountry = counts.sectors || 16;
-    const loadedCountry = state.data.countries[cc];
-
-    let miniBarHtml = '';
-    if (loadedCountry && loadedCountry.sectors) {
-      const cReg = { growth: 0, seasonal: 0, hype: 0, stable: 0, sparse: 0 };
-      const secs = Object.values(loadedCountry.sectors);
-      for (const s of secs) {
-        const reg = s?.pattern_classification?.market_regime;
-        if (reg === 'structural_growth') cReg.growth++;
-        else if (reg === 'strong_seasonal') cReg.seasonal++;
-        else if (reg === 'hype_volatile') cReg.hype++;
-        else if (reg === 'stable') cReg.stable++;
-        else cReg.sparse++;
-      }
-      const n = Math.max(1, secs.length);
-      miniBarHtml = `
-        <div class="regime-mini-bar" aria-hidden="true">
-          ${cReg.growth ? `<span class="regime-mini-seg--growth" style="width:${(cReg.growth / n) * 100}%"></span>` : ''}
-          ${cReg.seasonal ? `<span class="regime-mini-seg--seasonal" style="width:${(cReg.seasonal / n) * 100}%"></span>` : ''}
-          ${cReg.hype ? `<span class="regime-mini-seg--hype" style="width:${(cReg.hype / n) * 100}%"></span>` : ''}
-          ${cReg.stable ? `<span class="regime-mini-seg--stable" style="width:${(cReg.stable / n) * 100}%"></span>` : ''}
-          ${cReg.sparse ? `<span class="regime-mini-seg--sparse" style="width:${(cReg.sparse / n) * 100}%"></span>` : ''}
-        </div>
-      `;
-    } else {
-      const freshPct = totalPerCountry > 0 ? Math.min(100, (meta.fresh_series_count / totalPerCountry) * 100) : 0;
-      const stalePct = totalPerCountry > 0 ? Math.min(100 - freshPct, (meta.stale_series_count / totalPerCountry) * 100) : 0;
-      const restPct = Math.max(0, 100 - freshPct - stalePct);
-      miniBarHtml = `
-        <div class="regime-mini-bar" aria-hidden="true">
-          ${freshPct ? `<span class="regime-mini-seg--growth" style="width:${freshPct}%"></span>` : ''}
-          ${stalePct ? `<span class="regime-mini-seg--hype" style="width:${stalePct}%"></span>` : ''}
-          ${restPct ? `<span class="regime-mini-seg--sparse" style="width:${restPct}%"></span>` : ''}
-        </div>
-      `;
-    }
-
     return `
       <button type="button" class="country-card ${isT1 ? 'country-card--tier1' : 'country-card--tier2'}${isSelected ? ' is-selected' : ''}" data-action="select-country-card" data-country="${esc(cc)}">
         <div class="country-head">
@@ -244,12 +205,7 @@ export function renderOverviewTab(container, state) {
             <span class="country-iso">${esc(cc)}</span>
             <span class="country-name">${esc(tCountry(cc))}</span>
           </div>
-          <span class="tier-pill ${isT1 ? 'tier-pill--t1' : 'tier-pill--t2'}">${esc(isT1 ? 'T1' : 'T2')}</span>
-        </div>
-        ${miniBarHtml}
-        <div class="country-foot">
-          <span>${formatNumber(meta.fresh_series_count)}/${formatNumber(totalPerCountry)}</span>
-          <span>${meta.oldest_fetch_utc ? esc(formatDateShort(meta.oldest_fetch_utc)) : '—'}</span>
+          <span class="country-ratio tabular-nums">${formatNumber(meta.fresh_series_count)}/${formatNumber(totalPerCountry)}</span>
         </div>
       </button>
     `;
@@ -267,21 +223,9 @@ export function renderOverviewTab(container, state) {
     dataAttr: 'tier',
   });
 
-  const zoomSegmentedDark = buildSegmentedHtml({
-    ariaLabel: 'Gantt zoom',
-    options: zoomOptions(),
-    value: state.ganttZoom,
-    action: 'set-gantt-zoom',
-    dataAttr: 'zoom',
-    darkTheme: true,
-  });
-
   container.innerHTML = `
-    <div class="section-block">
+    <div class="overview-flow">
       <section class="editorial-hero">
-        <div class="editorial-hero-meta">
-          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span>${esc(statusChipLabel)}</span>
-        </div>
         <h1 class="editorial-hero-title">
           <span class="g">${esc(t('overview.heroLine1Muted', null, 'Ritme pasar'))}</span>
           ${esc(t('overview.heroLine1Ink', null, 'ASEAN'))}
@@ -291,6 +235,12 @@ export function renderOverviewTab(container, state) {
           ${esc(t('overview.heroLine2Ink', null, 'musim dimulai'))}
         </h1>
         <p class="editorial-hero-sub">${esc(t('overview.heroLead'))}</p>
+        <button type="button" class="hero-cta" data-action="go-explorer">
+          <span>${esc(t('nav.ctaExplore', null, 'Jelajahi'))}</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4"></path>
+          </svg>
+        </button>
       </section>
 
       <section class="photo-deck" aria-label="${esc(t('overview.quickJumpTitle'))}">
@@ -316,31 +266,20 @@ export function renderOverviewTab(container, state) {
         </div>
       </section>
 
-      <section class="surface-card mapcn-card">
-        <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('overview.mapTitle', null, 'ASEAN Pulse Map'))}</h2>
-            <p class="chart-subtitle">${esc(t('overview.mapSub', null, 'Click any country.'))}</p>
-          </div>
-        </div>
-        <div id="overview-asean-map"></div>
-      </section>
-
       <section class="dark-stage-band">
         <div class="dark-stage-header">
           <div>
-            <h2 class="dark-stage-title">${esc(t('overview.roadmapTitle', null, t('overview.darkBandTitle')))}</h2>
-            <p class="dark-stage-sub">${esc(t('overview.roadmapSub', null, t('overview.darkBandSub')))}</p>
+            <h2 class="dark-stage-title">${esc(t('overview.darkBandTitle'))}</h2>
+            <p class="dark-stage-sub">${esc(t('overview.darkBandSub'))}</p>
           </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-            ${clusterPillHtml}
-            ${zoomSegmentedDark}
-          </div>
+          ${clusterPillHtml}
         </div>
-        <div id="overview-kibo-roadmap"></div>
+        ${darkCardsHtml
+          ? `<div class="dark-stage-grid">${darkCardsHtml}</div>`
+          : `<div class="dark-empty">${esc(t('overview.noUpcomingWindows'))}</div>`}
       </section>
 
-      <section class="surface-card">
+      <section class="canvas-section">
         <div class="chart-header">
           <h2 class="chart-title">${esc(t('overview.matrixTitle'))}</h2>
           ${tierSegmentedHtml}
@@ -353,47 +292,6 @@ export function renderOverviewTab(container, state) {
       </section>
     </div>
   `;
-
-  // Hydrate mapcn Interactive ASEAN Map
-  const mapHost = container.querySelector('#overview-asean-map');
-  if (mapHost) {
-    renderAseanMap(mapHost, {
-      manifest,
-      countriesData: state.data.countries,
-      crossCountry: state.data.crossCountry,
-      selectedCountry: state.selectedCountry,
-      onExplore: (iso2) => selectCountryAndSector(iso2, null, true),
-    });
-  }
-
-  // Hydrate Kibo UI Multi-Sector Action Roadmap inside dark obsidian band
-  const roadmapHost = container.querySelector('#overview-kibo-roadmap');
-  if (roadmapHost) {
-    const upcoming = Array.isArray(overview.top_upcoming_windows) ? overview.top_upcoming_windows : [];
-    // Group upcoming windows into unique (iso2, sector_id) lanes (up to 8 clearest lanes)
-    const laneMap = new Map();
-    for (const w of upcoming) {
-      const key = `${w.iso2}::${w.sector_id}`;
-      if (!laneMap.has(key)) {
-        laneMap.set(key, {
-          id: key,
-          label: tSector(w.sector_id),
-          sublabel: `${w.iso2} · ${tCountry(w.iso2)}`,
-          badge: `${Math.round((w.window_confidence_score || 0) * 100)}%`,
-          statusMod: windowModClass(w.window_type),
-          items: [],
-          onClick: () => selectCountryAndSector(w.iso2, w.sector_id, true),
-        });
-      }
-      laneMap.get(key).items.push(w);
-    }
-    renderKiboGantt(roadmapHost, {
-      lanes: [...laneMap.values()].slice(0, 8),
-      zoomMonths: state.ganttZoom,
-      darkTheme: true,
-      emptyText: t('overview.noUpcomingWindows'),
-    });
-  }
 }
 
 /* ==========================================================================

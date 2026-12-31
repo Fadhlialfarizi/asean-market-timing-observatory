@@ -169,17 +169,7 @@
   --chart-lead-neg: #C2744B;              /* Partner lags ID (-lag) */
   --chart-fdr-ring: #1F2430;              /* Crisp BH-FDR significance ring */
 
-  /* --- 8b. mapcn Interactive Map, Kibo Gantt & Bklit Popover Tokens (Light) --- */
-  --map-sea: #E5ECEF;                     /* Tidewell misty harbour water */
-  --map-land: #FBF9F8;                    /* Ivory land polygon */
-  --map-land-tier2: #EAE5E1;              /* Honest warm stone Tier 2 land */
-  --map-land-hover: #DDEBF2;              /* Soft harbour-ice hover */
-  --map-land-active: #355358;             /* Deep Tidewell slate active country */
-  --map-border: #B5C2C7;                  /* Crisp coastline boundary */
-  --map-border-tier2: #9E9690;            /* Dashed Tier 2 coastline */
-  --map-arc: #C94B5E;                     /* Cluster peer Bézier arc */
-  --map-pin-t1: #1F2430;                  /* Solid Tier 1 pin */
-  --map-pin-t2: #6D6764;                  /* Dashed Tier 2 pin */
+  /* --- 8b. Kibo Gantt & Bklit Popover Tokens (Light) --- */
   --kibo-today-line: #C94B5E;
   --kibo-today-bg: #B63B4F;               /* 5.35:1 with #FFFFFF pill ink */
   --kibo-today-ink: #FFFFFF;
@@ -391,17 +381,7 @@
   --chart-lead-neg: #E6A984;
   --chart-fdr-ring: #FFFFFF;
 
-  /* mapcn, Kibo Gantt & Bklit Popover Tokens (Dark) */
-  --map-sea: #0F141E;
-  --map-land: #1E2432;
-  --map-land-tier2: #191D28;
-  --map-land-hover: #283449;
-  --map-land-active: #5588A8;
-  --map-border: #38465C;
-  --map-border-tier2: #52596B;
-  --map-arc: #E87B8D;
-  --map-pin-t1: #BAD9E6;
-  --map-pin-t2: #9B9FA9;
+  /* Kibo Gantt & Bklit Popover Tokens (Dark) */
   --kibo-today-line: #E87B8D;
   --kibo-today-bg: #F2D6DC;               /* 11.4:1 with #1F2430 pill ink */
   --kibo-today-ink: #1F2430;
