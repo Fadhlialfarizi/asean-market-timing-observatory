@@ -44,7 +44,23 @@
     "close": "ປິດ",
     "retry": "ລອງໃໝ່",
     "expand": "ເປີດ",
-    "collapse": "ປິດ"
+    "collapse": "ປິດ",
+    "searchCountry": "ຄົ້ນຫາປະເທດ...",
+    "searchSector": "ຄົ້ນຫາຂະແໜງ...",
+    "noMatches": "ບໍ່ພົບຜົນ",
+    "range1y": "1ປ",
+    "range3y": "3ປ",
+    "range5y": "5ປ",
+    "zoom3m": "3ດ",
+    "zoom6m": "6ດ",
+    "zoom12m": "12ດ",
+    "todayMarker": "ມື້ນີ້",
+    "mapZoomIn": "ຂະຫຍາຍ",
+    "mapZoomOut": "ຫຍໍ້",
+    "mapReset": "ຣີເຊັດ",
+    "mapExploreCta": "ເປີດຂະແໜງ",
+    "mapArcHint": "ກຸ່ມດຽວກັນ",
+    "mapFetched": "ຊຸດຂໍ້ມູນ"
   },
   "banners": {
     "disclaimerTitle": "ແຈ້ງເຕືອນຂໍ້ມູນ",
@@ -354,7 +370,11 @@
     "photoAltFashion": "ຜ້າລີນິນ ແລະແຟຊັ່ນອາຊຽນ",
     "photoAltFb": "ກາເຟເຢັນຫັດຖະກຳ",
     "photoAltBeauty": "ຂວດບຳລຸງຜິວສີອຳພັນ",
-    "photoAltTech": "ໂຕະເຮັດວຽກແລັບທັອບ"
+    "photoAltTech": "ໂຕະເຮັດວຽກແລັບທັອບ",
+    "mapTitle": "ແຜນທີ່ອາຊຽນ",
+    "mapSub": "ກົດເລືອກປະເທດ.",
+    "roadmapTitle": "ແຜນດຳເນີນງານ",
+    "roadmapSub": "ຊ່ວງເວລາເປີດຢູ່."
   },
   "explorer": {
     "title": "ປະເທດ × ຂະແໜງ",

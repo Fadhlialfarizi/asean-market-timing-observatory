@@ -170,6 +170,27 @@ await test('index.html loads CSS in exact cascade order and has zero heavy CDN J
   assert.ok(html.includes('type="module" src="./js/app.js"'), 'index.html must load ES module ./js/app.js');
 });
 
+await test('All 9 Vanilla ES modules exist cleanly (including mapcn, Kibo Gantt, coss UI)', () => {
+  const expected = [
+    'app.js',
+    'state.js',
+    'i18n.js',
+    'embed.js',
+    'charts.js',
+    'views.js',
+    'asean-map.js',
+    'kibo-gantt.js',
+    'coss-controls.js',
+  ];
+  const jsDir = path.join(DOCS_DIR, 'js');
+  for (const file of expected) {
+    const full = path.join(jsDir, file);
+    assert.ok(fs.existsSync(full), `Missing JS module: docs/js/${file}`);
+    const src = fs.readFileSync(full, 'utf8');
+    assert.ok(!/https?:\/\/(cdn\.|unpkg\.|esm\.sh|cdnjs\.)/i.test(src), `${file} must not import external CDN JS`);
+  }
+});
+
 const failed = results.filter((r) => !r.ok);
 if (failed.length > 0) {
   console.error(`\nSummary: ${results.length - failed.length}/${results.length} passed, ${failed.length} failed`);

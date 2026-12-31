@@ -1844,3 +1844,1024 @@
 @keyframes skeletonShimmer {
   100% { transform: translateX(100%); }
 }
+
+/* ==========================================================================
+   18. mapcn — Interactive 11-Country ASEAN Vector Map (.mapcn-*)
+   Composable MapCanvas + MapControls + MapMarker + MarkerTooltip/Popup
+   ========================================================================== */
+.mapcn-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--hairline-inner), var(--shadow-xs);
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .mapcn-card {
+    padding: var(--space-6);
+  }
+}
+
+.mapcn-frame {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  aspect-ratio: 16 / 10;
+  max-height: 500px;
+  background: var(--map-sea);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+@media (max-width: 639px) {
+  .mapcn-frame {
+    aspect-ratio: 4 / 3;
+    min-height: 290px;
+  }
+}
+
+.mapcn-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.mapcn-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.mapcn-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mapcn-country {
+  fill: var(--map-land);
+  stroke: var(--map-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill var(--dur-fast) var(--ease-standard),
+              stroke var(--dur-fast) var(--ease-standard);
+}
+
+.mapcn-country--tier2 {
+  fill: var(--map-land-tier2);
+  stroke: var(--map-border-tier2);
+  stroke-dasharray: 4 3;
+}
+
+.mapcn-country:hover {
+  fill: var(--map-land-hover);
+}
+
+.mapcn-country.is-active {
+  fill: var(--map-land-active);
+  stroke: var(--map-land-active);
+}
+
+.mapcn-arc {
+  fill: none;
+  stroke: var(--map-arc);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 5 5;
+  opacity: 0.78;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.mapcn-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.mapcn-pin-dot {
+  transition: transform var(--dur-fast) var(--ease-spring),
+              fill var(--dur-fast) var(--ease-standard);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mapcn-pin--t1 .mapcn-pin-dot {
+  fill: var(--map-pin-t1);
+  stroke: var(--bg-surface-pure);
+  stroke-width: 2;
+}
+
+.mapcn-pin--t2 .mapcn-pin-dot {
+  fill: var(--sparse-soft);
+  stroke: var(--map-pin-t2);
+  stroke-width: 1.75;
+  stroke-dasharray: 3 2;
+}
+
+.mapcn-pin:hover .mapcn-pin-dot,
+.mapcn-pin:focus-visible .mapcn-pin-dot,
+.mapcn-pin.is-active .mapcn-pin-dot {
+  transform: scale(1.28);
+  fill: var(--win-surge-bar);
+  stroke: #FFFFFF;
+}
+
+.mapcn-pin-pulse {
+  fill: none;
+  stroke: var(--map-arc);
+  stroke-width: 1.5;
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 2.8s var(--ease-out) infinite;
+}
+
+.mapcn-pin-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--ink-primary);
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+/* Floating Top-Right MapControls Stack (+, -, Reset) */
+.mapcn-controls {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-surface-pure);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.mapcn-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.mapcn-ctrl-btn:hover {
+  background: var(--bg-subtle);
+}
+
+/* Hover MarkerTooltip */
+.mapcn-tooltip {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bklit-glass-bg);
+  border: 1px solid var(--bklit-glass-border);
+  color: var(--bklit-glass-ink);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  box-shadow: var(--shadow-tooltip);
+  opacity: 0;
+  transform: translate(-50%, -115%);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.mapcn-tooltip.is-visible {
+  opacity: 1;
+}
+
+/* Elevated MarkerPopup Card */
+.mapcn-popup {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 9;
+  width: min(292px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-surface-pure);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  color: var(--ink-primary);
+}
+
+.mapcn-popup-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.mapcn-popup-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.mapcn-popup-close:hover {
+  color: var(--ink-primary);
+  background: var(--bg-inset);
+}
+
+.mapcn-popup-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.mapcn-popup-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2);
+  background: var(--bg-canvas);
+  border-radius: var(--radius-xs);
+}
+
+.mapcn-popup-stat-label {
+  color: var(--ink-muted);
+  font-size: 0.69rem;
+}
+
+.mapcn-popup-stat-val {
+  font-weight: var(--weight-semibold);
+  color: var(--ink-primary);
+}
+
+.mapcn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.mapcn-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   19. Kibo UI — Gantt / Action Roadmap Timeline (.kibo-gantt*)
+   Sticky left sidebar, scrollable month grid, live Today needle, holidays
+   ========================================================================== */
+.kibo-gantt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.kibo-gantt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.kibo-gantt-viewport {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-pure);
+}
+
+.kibo-gantt--dark .kibo-gantt-viewport {
+  background: var(--bg-dark-card);
+  border-color: var(--border-dark-subtle);
+}
+
+.kibo-gantt-grid {
+  position: relative;
+  min-width: 680px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kibo-gantt-header-row,
+.kibo-gantt-lane {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: stretch;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 768px) {
+  .kibo-gantt-header-row,
+  .kibo-gantt-lane {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+}
+
+.kibo-gantt--dark .kibo-gantt-header-row,
+.kibo-gantt--dark .kibo-gantt-lane {
+  border-bottom-color: var(--border-dark-subtle);
+}
+
+.kibo-gantt-lane:last-child {
+  border-bottom: none;
+}
+
+/* Sticky Left Lane Sidebar */
+.kibo-gantt-corner,
+.kibo-gantt-sidebar {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-default);
+  min-width: 0;
+}
+
+.kibo-gantt--dark .kibo-gantt-corner,
+.kibo-gantt--dark .kibo-gantt-sidebar {
+  background: var(--bg-dark-card);
+  border-right-color: var(--border-dark-subtle);
+  color: var(--ink-dark-primary);
+}
+
+.kibo-gantt-corner {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-secondary);
+}
+
+.kibo-gantt--dark .kibo-gantt-corner {
+  color: var(--ink-dark-muted);
+}
+
+.kibo-gantt-sidebar {
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.kibo-gantt-sidebar:hover {
+  background: var(--bg-subtle);
+}
+
+.kibo-gantt--dark .kibo-gantt-sidebar:hover {
+  background: var(--bg-dark-card-hover);
+}
+
+.kibo-lane-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  background: var(--brand-accent);
+}
+
+.kibo-lane-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.kibo-lane-title {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kibo-gantt--dark .kibo-lane-title {
+  color: var(--ink-dark-primary);
+}
+
+.kibo-lane-meta {
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kibo-gantt--dark .kibo-lane-meta {
+  color: var(--ink-dark-muted);
+}
+
+/* Month Header Rail & Subtle Week Grid Track */
+.kibo-gantt-months {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 44px;
+  background: var(--bg-canvas);
+}
+
+.kibo-gantt--dark .kibo-gantt-months {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.kibo-gantt-month-cell {
+  flex: 1 1 0;
+  padding: 6px 8px;
+  border-left: 1px solid var(--border-subtle);
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kibo-gantt--dark .kibo-gantt-month-cell {
+  border-left-color: var(--border-dark-subtle);
+  color: var(--ink-dark-muted);
+}
+
+.kibo-gantt-track {
+  position: relative;
+  min-height: 46px;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(25% - 1px),
+    var(--border-subtle) calc(25% - 1px),
+    var(--border-subtle) 25%
+  );
+}
+
+.kibo-gantt--dark .kibo-gantt-track {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(25% - 1px),
+    rgba(255, 255, 255, 0.05) calc(25% - 1px),
+    rgba(255, 255, 255, 0.05) 25%
+  );
+}
+
+/* Live Today Vertical Needle & Top Pill Badge */
+.kibo-today-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--kibo-today-line);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.kibo-today-pill {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--kibo-today-bg);
+  color: var(--kibo-today-ink);
+  font-size: 0.65rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.kibo-gantt--dark .kibo-today-pill {
+  background: var(--sticker-rose);
+  color: var(--sticker-ink);
+}
+
+/* Holiday Milestone Diamond Marker on Header Rail */
+.kibo-holiday-pin {
+  position: absolute;
+  bottom: 4px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-pure);
+  border: 1px solid var(--border-default);
+  font-size: 0.64rem;
+  font-weight: var(--weight-semibold);
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.kibo-gantt--dark .kibo-holiday-pin {
+  background: var(--bg-dark-stage);
+  border-color: var(--border-dark-strong);
+  color: var(--ink-dark-primary);
+}
+
+.kibo-holiday-pin::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--kibo-holiday-fill);
+  border: 1px solid var(--kibo-holiday-stroke);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Continuous Multi-Item Action Pills Inside Lane */
+.kibo-bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 26px;
+  min-width: 14px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  z-index: 2;
+  transition: filter var(--dur-fast) var(--ease-standard),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.kibo-bar:hover,
+.kibo-bar:focus-visible {
+  filter: brightness(1.06);
+  transform: translateY(-50%) scale(1.02);
+  z-index: 5;
+}
+
+.kibo-bar--prep {
+  background: var(--win-prep-bar);
+  color: var(--win-prep-bar-ink);
+}
+
+.kibo-bar--surge {
+  background: var(--win-surge-bar);
+  color: var(--win-surge-bar-ink);
+}
+
+.kibo-bar--cooldown {
+  background: var(--win-cool-bar);
+  color: var(--win-cool-bar-ink);
+}
+
+/* Kibo Detail Hover/Click Popover */
+.kibo-popover {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  min-width: 210px;
+  max-width: 280px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bklit-glass-bg);
+  border: 1px solid var(--bklit-glass-border);
+  color: var(--bklit-glass-ink);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  box-shadow: var(--shadow-tooltip);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.kibo-popover.is-visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   20. Bklit UI — Upgraded Editorial Charts (.bklit-chart-*)
+   Live Scrubbing Header Readout, Hover-Dimming, Draw-In Reveal, Dark-Glass
+   ========================================================================== */
+.bklit-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.bklit-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.bklit-readout-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+.bklit-readout-meta {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--ink-secondary);
+}
+
+.bklit-readout-delta {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+}
+
+.bklit-readout-delta--up {
+  background: var(--regime-growth-soft);
+  color: var(--regime-growth-text);
+}
+
+.bklit-readout-delta--down {
+  background: var(--win-surge-soft);
+  color: var(--win-surge-text);
+}
+
+.bklit-readout-delta--flat {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+/* Interactive Hover-Dimming on Chart Series */
+.bklit-series {
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.bklit-series.is-dimmed {
+  opacity: 0.2;
+}
+
+/* Smooth Stroke Draw-In Reveal (Paused under html.is-embed-hidden & reduced-motion) */
+.bklit-draw-path {
+  animation: bklitDrawIn 700ms var(--ease-out) both;
+}
+
+@keyframes bklitDrawIn {
+  from { opacity: 0.25; }
+  to   { opacity: 1; }
+}
+
+.bklit-crosshair {
+  stroke: var(--chart-crosshair);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.bklit-focus-halo {
+  fill: var(--chart-crosshair);
+  fill-opacity: 0.18;
+  pointer-events: none;
+}
+
+.bklit-tooltip {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+  min-width: 190px;
+  max-width: 268px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bklit-glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--bklit-glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-tooltip);
+  color: var(--bklit-glass-ink);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.bklit-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bklit-tooltip .chart-tooltip-title {
+  color: var(--bklit-glass-ink);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.bklit-tooltip .bklit-tooltip-muted {
+  color: var(--bklit-glass-muted);
+}
+
+/* ==========================================================================
+   21. coss ui — Searchable Combobox & Tactile Segmented Control (.coss-*)
+   ========================================================================== */
+.coss-combobox {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.coss-combobox-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  background: var(--bg-surface-pure);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--hairline-inner), var(--shadow-xs);
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard),
+              background-color var(--dur-fast) var(--ease-standard);
+}
+
+.coss-combobox-trigger:hover {
+  border-color: var(--border-strong);
+}
+
+.coss-combobox-trigger[aria-expanded="true"] {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 2px rgba(53, 83, 88, 0.16);
+}
+
+.coss-combobox-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coss-combobox-chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--ink-secondary);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.coss-combobox-trigger[aria-expanded="true"] .coss-combobox-chevron {
+  transform: rotate(180deg);
+}
+
+.coss-combobox-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  min-width: 220px;
+  max-width: 100%;
+  background: var(--bg-surface-pure);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.coss-combobox-search-wrap {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.coss-combobox-search {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
+  color: var(--ink-primary);
+  font-size: var(--text-xs);
+}
+
+.coss-combobox-search::placeholder {
+  color: var(--ink-muted);
+}
+
+.coss-combobox-list {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: var(--space-1);
+}
+
+.coss-combobox-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  cursor: pointer;
+}
+
+.coss-combobox-option:hover,
+.coss-combobox-option[data-highlighted="true"] {
+  background: var(--bg-subtle);
+}
+
+.coss-combobox-option[aria-selected="true"] {
+  background: var(--brand-primary-soft);
+  color: var(--ink-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.coss-option-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coss-option-meta {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.coss-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  background: var(--ink-muted);
+}
+
+.coss-status-dot--t1,
+.coss-status-dot--full     { background: var(--fresh-dot); }
+.coss-status-dot--seasonal { background: var(--win-prep-bar); }
+.coss-status-dot--t2,
+.coss-status-dot--sparse   { background: var(--sparse-border); }
+
+.coss-combobox-empty {
+  padding: var(--space-4);
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+/* coss ui Tactile Segmented Control */
+.coss-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.coss-segmented::-webkit-scrollbar {
+  display: none;
+}
+
+.coss-segmented--dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-dark-subtle);
+}
+
+.coss-segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard),
+              box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.coss-segmented-btn:hover {
+  color: var(--ink-primary);
+}
+
+.coss-segmented-btn[aria-checked="true"],
+.coss-segmented-btn[aria-pressed="true"] {
+  background: var(--bg-surface-pure);
+  color: var(--ink-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-xs);
+}
+
+.coss-segmented--dark .coss-segmented-btn {
+  color: var(--ink-dark-muted);
+}
+
+.coss-segmented--dark .coss-segmented-btn:hover {
+  color: var(--ink-dark-primary);
+}
+
+.coss-segmented--dark .coss-segmented-btn[aria-checked="true"],
+.coss-segmented--dark .coss-segmented-btn[aria-pressed="true"] {
+  background: var(--ink-dark-primary);
+  color: var(--bg-dark-stage);
+}
+
+/* ==========================================================================
+   22. Fancy Components — Subtle Tactile Pointer Spring Tilt (.fancy-tilt)
+   Hard-paused under html.is-embed-hidden & @media (prefers-reduced-motion)
+   ========================================================================== */
+.fancy-tilt {
+  will-change: transform;
+  transition: transform 280ms var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+
+.fancy-tilt.is-tilting {
+  transform: perspective(900px)
+             rotateX(var(--tilt-x, 0deg))
+             rotateY(var(--tilt-y, 0deg))
+             translateY(var(--tilt-lift, -8px))
+             scale(1.015);
+  z-index: 5;
+}
+
+.sticker.fancy-tilt:hover {
+  transform: rotate(0deg) translateY(-2px) scale(1.03);
+}

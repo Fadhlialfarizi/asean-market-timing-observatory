@@ -44,7 +44,23 @@
     "close": "关闭",
     "retry": "重试",
     "expand": "展开",
-    "collapse": "收起"
+    "collapse": "收起",
+    "searchCountry": "搜索国家...",
+    "searchSector": "搜索行业...",
+    "noMatches": "无匹配结果",
+    "range1y": "1年",
+    "range3y": "3年",
+    "range5y": "5年",
+    "zoom3m": "3月",
+    "zoom6m": "6月",
+    "zoom12m": "12月",
+    "todayMarker": "今天",
+    "mapZoomIn": "放大",
+    "mapZoomOut": "缩小",
+    "mapReset": "重置地图",
+    "mapExploreCta": "查看行业",
+    "mapArcHint": "同簇伙伴",
+    "mapFetched": "有效序列"
   },
   "banners": {
     "disclaimerTitle": "数据声明",
@@ -354,7 +370,11 @@
     "photoAltFashion": "东盟亚麻与时尚织物",
     "photoAltFb": "东南亚手作冰咖啡",
     "photoAltBeauty": "极简琥珀色护肤瓶",
-    "photoAltTech": "极简笔记本电脑桌面"
+    "photoAltTech": "极简笔记本电脑桌面",
+    "mapTitle": "东盟脉搏地图",
+    "mapSub": "点击任意国家。",
+    "roadmapTitle": "行动路线图",
+    "roadmapSub": "活跃时序窗口。"
   },
   "explorer": {
     "title": "国家 × 行业",

@@ -240,6 +240,18 @@ function bindEvents() {
       } else if (action === 'toggle-layer') {
         const layer = el.getAttribute('data-layer');
         if (layer) toggleChartLayer(layer);
+      } else if (action === 'set-chart-range') {
+        const nextRange = el.getAttribute('data-range');
+        if (nextRange === '1y' || nextRange === '3y' || nextRange === '5y') {
+          state.chartRange = nextRange;
+          emit('chartRange');
+        }
+      } else if (action === 'set-gantt-zoom') {
+        const nextZoom = Number(el.getAttribute('data-zoom'));
+        if (nextZoom === 3 || nextZoom === 6 || nextZoom === 12) {
+          state.ganttZoom = nextZoom;
+          emit('ganttZoom');
+        }
       } else if (action === 'toggle-fdr-only') {
         state.leadLagSigOnly = !state.leadLagSigOnly;
         emit('leadLagFilter');
@@ -288,6 +300,32 @@ async function init() {
   applyTheme(detectInitialTheme());
   populateLanguageSelect();
   bindEvents();
+
+  // Fancy Components subtle pointer spring tilt on .fancy-tilt cards
+  // Respects prefers-reduced-motion and html.is-embed-hidden
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced) {
+    document.addEventListener('pointermove', (ev) => {
+      if (document.documentElement.classList.contains('is-embed-hidden')) return;
+      const card = ev.target.closest('.fancy-tilt');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const px = (ev.clientX - r.left) / Math.max(1, r.width) - 0.5;
+      const py = (ev.clientY - r.top) / Math.max(1, r.height) - 0.5;
+      card.style.setProperty('--tilt-x', `${(-py * 5).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${(px * 6).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-lift', '-4px');
+      card.classList.add('is-tilting');
+    });
+    document.addEventListener('pointerout', (ev) => {
+      const card = ev.target.closest('.fancy-tilt');
+      if (!card || card.contains(ev.relatedTarget)) return;
+      card.classList.remove('is-tilting');
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+      card.style.removeProperty('--tilt-lift');
+    });
+  }
 
   subscribe((_, reason) => renderAll(reason));
   onLanguageChange(() => renderAll('lang'));

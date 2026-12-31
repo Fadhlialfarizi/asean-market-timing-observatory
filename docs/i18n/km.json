@@ -44,7 +44,23 @@
     "close": "បិទ",
     "retry": "ម្តងទៀត",
     "expand": "បើក",
-    "collapse": "បិទ"
+    "collapse": "បិទ",
+    "searchCountry": "ស្វែងរកប្រទេស...",
+    "searchSector": "ស្វែងរកវិស័យ...",
+    "noMatches": "គ្មានលទ្ធផល",
+    "range1y": "1ឆ",
+    "range3y": "3ឆ",
+    "range5y": "5ឆ",
+    "zoom3m": "3ខ",
+    "zoom6m": "6ខ",
+    "zoom12m": "12ខ",
+    "todayMarker": "ថ្ងៃនេះ",
+    "mapZoomIn": "ពង្រីក",
+    "mapZoomOut": "បង្រួម",
+    "mapReset": "កំណត់វិញ",
+    "mapExploreCta": "បើកវិស័យ",
+    "mapArcHint": "ក្រុមដូចគ្នា",
+    "mapFetched": "ស៊េរីសកម្ម"
   },
   "banners": {
     "disclaimerTitle": "សេចក្តីជូនដំណឹង",
@@ -354,7 +370,11 @@
     "photoAltFashion": "ក្រណាត់លីនីន និងម៉ូដអាស៊ាន",
     "photoAltFb": "កាហ្វេទឹកកកសិប្បកម្មអាស៊ីអាគ្នេយ៍",
     "photoAltBeauty": "ដបថែស្បែកពណ៌អាំប័រសាមញ្ញ",
-    "photoAltTech": "តុធ្វើការឡេបថបសាមញ្ញ"
+    "photoAltTech": "តុធ្វើការឡេបថបសាមញ្ញ",
+    "mapTitle": "ផែនទីអាស៊ាន",
+    "mapSub": "ចុចលើប្រទេស។",
+    "roadmapTitle": "ផែនទីសកម្មភាព",
+    "roadmapSub": "ពេលវេលាសកម្ម។"
   },
   "explorer": {
     "title": "ប្រទេស × វិស័យ",

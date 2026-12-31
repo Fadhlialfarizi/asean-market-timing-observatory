@@ -548,6 +548,10 @@ html.is-embedded .dark-stage-band {
   border-radius: var(--radius-lg);
 }
 
+html.is-embedded .mapcn-frame {
+  min-height: 290px;
+}
+
 html.is-embedded .disclaimer-bar-inner {
   padding-block: 5px;
   font-size: 0.69rem;
@@ -560,6 +564,11 @@ html.is-embed-hidden *::after {
   animation-play-state: paused !important;
   transition: none !important;
   scroll-behavior: auto !important;
+}
+
+html.is-embed-hidden .fancy-tilt,
+html.is-embed-hidden .deck-card.fancy-tilt {
+  transform: none !important;
 }
 
 /* ==========================================================================
@@ -576,5 +585,16 @@ html.is-embed-hidden *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .fancy-tilt,
+  .deck-card.fancy-tilt,
+  .sticker.fancy-tilt {
+    transform: none !important;
+  }
+
+  .bklit-draw-path {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }

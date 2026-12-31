@@ -44,7 +44,23 @@
     "close": "Close",
     "retry": "Retry",
     "expand": "Expand",
-    "collapse": "Collapse"
+    "collapse": "Collapse",
+    "searchCountry": "Search country...",
+    "searchSector": "Search sector...",
+    "noMatches": "No matches",
+    "range1y": "1Y",
+    "range3y": "3Y",
+    "range5y": "5Y",
+    "zoom3m": "3M",
+    "zoom6m": "6M",
+    "zoom12m": "12M",
+    "todayMarker": "Today",
+    "mapZoomIn": "Zoom in",
+    "mapZoomOut": "Zoom out",
+    "mapReset": "Reset map",
+    "mapExploreCta": "Explore",
+    "mapArcHint": "Cluster peers",
+    "mapFetched": "Active series"
   },
   "banners": {
     "disclaimerTitle": "Data Notice",
@@ -354,7 +370,11 @@
     "photoAltFashion": "ASEAN linen and fashion textiles",
     "photoAltFb": "Southeast Asian artisan iced coffee",
     "photoAltBeauty": "Minimal amber skincare bottles",
-    "photoAltTech": "Minimal studio laptop desk"
+    "photoAltTech": "Minimal studio laptop desk",
+    "mapTitle": "ASEAN Pulse Map",
+    "mapSub": "Click any country.",
+    "roadmapTitle": "Action Roadmap",
+    "roadmapSub": "Active timing lanes."
   },
   "explorer": {
     "title": "Country × Sector",

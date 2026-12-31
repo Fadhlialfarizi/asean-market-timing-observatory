@@ -44,7 +44,23 @@
     "close": "Tutup",
     "retry": "Ulangi",
     "expand": "Buka",
-    "collapse": "Tutup"
+    "collapse": "Tutup",
+    "searchCountry": "Cari negara...",
+    "searchSector": "Cari sektor...",
+    "noMatches": "Tidak ada hasil",
+    "range1y": "1T",
+    "range3y": "3T",
+    "range5y": "5T",
+    "zoom3m": "3B",
+    "zoom6m": "6B",
+    "zoom12m": "12B",
+    "todayMarker": "Hari ini",
+    "mapZoomIn": "Perbesar",
+    "mapZoomOut": "Perkecil",
+    "mapReset": "Reset peta",
+    "mapExploreCta": "Buka sektor",
+    "mapArcHint": "Klaster ritme",
+    "mapFetched": "Seri aktif"
   },
   "banners": {
     "disclaimerTitle": "Catatan Data",
@@ -354,7 +370,11 @@
     "photoAltFashion": "Tekstil linen dan fesyen ASEAN",
     "photoAltFb": "Es kopi artisan Asia Tenggara",
     "photoAltBeauty": "Botol perawatan kulit amber minimalis",
-    "photoAltTech": "Meja kerja laptop minimalis"
+    "photoAltTech": "Meja kerja laptop minimalis",
+    "mapTitle": "Peta Ritme ASEAN",
+    "mapSub": "Klik negara untuk detail.",
+    "roadmapTitle": "Peta Jalan Aksi",
+    "roadmapSub": "Jendela musiman aktif."
   },
   "explorer": {
     "title": "Negara × Sektor",

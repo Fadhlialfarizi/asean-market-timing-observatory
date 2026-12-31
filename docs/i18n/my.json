@@ -44,7 +44,23 @@
     "close": "ပိတ်",
     "retry": "ထပ်စမ်း",
     "expand": "ဖွင့်",
-    "collapse": "ပိတ်"
+    "collapse": "ပိတ်",
+    "searchCountry": "နိုင်ငံရှာရန်...",
+    "searchSector": "ကဏ္ဍရှာရန်...",
+    "noMatches": "ရလဒ်မရှိ",
+    "range1y": "1န",
+    "range3y": "3န",
+    "range5y": "5န",
+    "zoom3m": "3လ",
+    "zoom6m": "6လ",
+    "zoom12m": "12လ",
+    "todayMarker": "ယနေ့",
+    "mapZoomIn": "ချဲ့ရန်",
+    "mapZoomOut": "ချုံ့ရန်",
+    "mapReset": "ပြန်ချရန်",
+    "mapExploreCta": "ကဏ္ဍဖွင့်",
+    "mapArcHint": "အုပ်စုတူ",
+    "mapFetched": "အသုံးပြုစီးရီး"
   },
   "banners": {
     "disclaimerTitle": "ဒေတာသတိပေးချက်",
@@ -354,7 +370,11 @@
     "photoAltFashion": "အာဆီယံ လီနင် နှင့် ဖက်ရှင်အထည်",
     "photoAltFb": "အရှေ့တောင်အာရှ အေးခဲကော်ဖီ",
     "photoAltBeauty": "ရိုးရှင်းသော ပယင်းရောင် skincare ပုလင်း",
-    "photoAltTech": "ရိုးရှင်းသော လက်တော့ပ် စားပွဲ"
+    "photoAltTech": "ရိုးရှင်းသော လက်တော့ပ် စားပွဲ",
+    "mapTitle": "အာဆီယံ မြေပုံ",
+    "mapSub": "နိုင်ငံကို နှိပ်ပါ။",
+    "roadmapTitle": "လုပ်ဆောင်ရန် လမ်းပြ",
+    "roadmapSub": "လက်ရှိ အချိန်ဇယား။"
   },
   "explorer": {
     "title": "နိုင်ငံ × ကဏ္ဍ",

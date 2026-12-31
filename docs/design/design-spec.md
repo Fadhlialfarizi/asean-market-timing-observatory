@@ -145,3 +145,35 @@ Use across Tabs 2, 3, 4, and 5 to keep primary visuals calm and scannable while 
   </div>
 </details>
 ```
+
+---
+
+## 5. Upgraded Interactive Components Contract (5 Curated UI Patterns)
+
+All 5 patterns are implemented as zero-CDN, zero-bundler Vanilla ES Modules harmonized with Tidewell tokens (`#F1ECEA` / `#FBF9F8` / `#12141B` / local `Inter`):
+
+### 5.1 `mapcn` Interactive 11-Country ASEAN Map (`.mapcn-*`)
+- **Tokens (`tokens.css`):** `--map-sea`, `--map-land`, `--map-land-tier2`, `--map-land-hover`, `--map-land-active`, `--map-border`, `--map-border-tier2`, `--map-arc`, `--map-pin-t1`, `--map-pin-t2`.
+- **Structure:** `.mapcn-card` > `.mapcn-frame` (24px rounded sea frame, `touch-action: none`) containing:
+  - `.mapcn-canvas` (`.is-dragging`) > `svg.mapcn-svg` with `.mapcn-country` (`--tier2` dashed, `.is-active`), `.mapcn-arc` (ID → cluster peer Bézier arc), `.mapcn-pin` (`--t1` solid / `--t2` dashed, `.mapcn-pin-dot`, `.mapcn-pin-pulse`, `.mapcn-pin-label`)
+  - Floating top-right `.mapcn-controls` > 3 `button.mapcn-ctrl-btn` (`+`, `−`, `Reset`)
+  - Hover `.mapcn-tooltip.is-visible` & click `.mapcn-popup` (`.mapcn-popup-head`, `.mapcn-popup-close`, `.mapcn-popup-stats` > `.mapcn-popup-stat`, `.btn.btn-primary` Explore CTA)
+  - Footer `.mapcn-legend` > `.mapcn-legend-item`
+
+### 5.2 `Kibo UI` Gantt / Action Roadmap Timeline (`.kibo-gantt*`)
+- **Variants:** `.kibo-gantt` (light ivory Explorer) & `.kibo-gantt.kibo-gantt--dark` (embedded seamlessly inside `.dark-stage-band` on Overview).
+- **Structure:** `.kibo-gantt-toolbar` (legend + `.coss-segmented` `3M`/`6M`/`12M` zoom) → `.kibo-gantt-viewport` → `.kibo-gantt-grid`:
+  - `.kibo-gantt-header-row`: sticky `.kibo-gantt-corner` + `.kibo-gantt-months` (`.kibo-gantt-month-cell`, `.kibo-today-pill`, `.kibo-holiday-pin` diamond markers)
+  - `.kibo-gantt-lane` per row: sticky `.kibo-gantt-sidebar` (`.kibo-lane-dot`, `.kibo-lane-info` > `.kibo-lane-title` + `.kibo-lane-meta`) + `.kibo-gantt-track` (`.kibo-today-line` vertical needle + multi-item `button.kibo-bar--prep/surge/cooldown`)
+  - Detail popover `.kibo-popover.is-visible`
+
+### 5.3 `Bklit UI` Charts Upgrade (`.bklit-chart-*`)
+- **Live Scrubbing Header:** `.bklit-chart-header` > `.bklit-readout` (`.bklit-readout-val` giant `tabular-nums`, `.bklit-readout-meta`, `.bklit-readout-delta--up/down/flat`) + `.coss-segmented` (`1Y` / `3Y` / `5Y`).
+- **Interactive SVG Layers:** `.bklit-series` (add `.is-dimmed` on inactive series when hovering a `.layer-chip`), `.bklit-draw-path`, `.bklit-crosshair`, `.bklit-focus-halo`, and dark-glass `.bklit-tooltip.is-visible` (`--bklit-glass-bg` `rgba(18,20,27,0.94)`, `#FFFFFF` ink `17.5:1`).
+
+### 5.4 `coss ui` Searchable Combobox & Segmented Control (`.coss-*`)
+- **Combobox:** `.coss-combobox` > `button.coss-combobox-trigger[aria-expanded]` (`.coss-combobox-value`, `.coss-combobox-chevron`) + `.coss-combobox-popover` (`.coss-combobox-search-wrap` > `input.coss-combobox-search`, `.coss-combobox-list` > `button.coss-combobox-option[aria-selected][data-highlighted]` with `.coss-status-dot--t1/t2/full/seasonal/sparse`, `.coss-option-main`, `.coss-option-meta`, or `.coss-combobox-empty`).
+- **Segmented Control:** `.coss-segmented[role="radiogroup"]` (add `.coss-segmented--dark` inside dark obsidian stage) > `button.coss-segmented-btn[role="radio"][aria-checked]`.
+
+### 5.5 `Fancy Components` Subtle Spring Tilt (`.fancy-tilt`)
+- Add `.fancy-tilt` to `.deck-card` / `.sticker`; on pointer move set `--tilt-x`, `--tilt-y`, `--tilt-lift` and `.is-tilting`. Automatically disabled (`transform: none !important; transition: none !important;`) under `html.is-embed-hidden` and `@media (prefers-reduced-motion: reduce)`.

@@ -44,7 +44,23 @@
     "close": "Đóng",
     "retry": "Thử lại",
     "expand": "Mở",
-    "collapse": "Thu gọn"
+    "collapse": "Thu gọn",
+    "searchCountry": "Tìm quốc gia...",
+    "searchSector": "Tìm ngành...",
+    "noMatches": "Không có kết quả",
+    "range1y": "1N",
+    "range3y": "3N",
+    "range5y": "5N",
+    "zoom3m": "3T",
+    "zoom6m": "6T",
+    "zoom12m": "12T",
+    "todayMarker": "Hôm nay",
+    "mapZoomIn": "Phóng to",
+    "mapZoomOut": "Thu nhỏ",
+    "mapReset": "Đặt lại",
+    "mapExploreCta": "Mở ngành",
+    "mapArcHint": "Cùng cụm",
+    "mapFetched": "Chuỗi hoạt động"
   },
   "banners": {
     "disclaimerTitle": "Lưu ý Dữ liệu",
@@ -354,7 +370,11 @@
     "photoAltFashion": "Vải lanh và thời trang ASEAN",
     "photoAltFb": "Cà phê đá thủ công Đông Nam Á",
     "photoAltBeauty": "Chai dưỡng da hổ phách tối giản",
-    "photoAltTech": "Bàn làm việc laptop tối giản"
+    "photoAltTech": "Bàn làm việc laptop tối giản",
+    "mapTitle": "Bản đồ nhịp ASEAN",
+    "mapSub": "Nhấn vào quốc gia.",
+    "roadmapTitle": "Lộ trình hành động",
+    "roadmapSub": "Khung thời điểm đang mở."
   },
   "explorer": {
     "title": "Quốc gia × Ngành",

@@ -1,12 +1,19 @@
 /**
- * Custom interactive SVG chart engine (zero heavy CDN dependencies).
- * Colors resolve directly from CSS tokens (`var(--chart-*)`, `var(--win-*)`)
- * so light/dark theme switching recolors charts instantaneously.
+ * Bklit UI-inspired interactive SVG Chart Engine (zero external deps).
+ * Features:
+ * - Fritsch–Carlson monotone cubic spline paths (zero overshoot)
+ * - Soft vertical SVG <linearGradient> area fills fading to 0%
+ * - Live Scrubbing Header Readout (big tabular-nums value, week, date & delta)
+ * - Time-Range filtering ('1y' | '3y' | '5y') keeping full forecast visible
+ * - Magnetic vertical crosshair + halo focus dot + floating popover
+ * - Hover-dimming legend API (`data-series` opacity dimming to 0.2)
+ * - Colors resolved dynamically from Tidewell CSS tokens (`var(--chart-*)`)
  */
 
 import { t, tHolidayTag, tWindowType, formatNumber, formatPct, formatCompactUsd, formatDateShort } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
+let gradientSeq = 0;
 
 function esc(val) {
   return String(val ?? '')
@@ -26,18 +33,82 @@ function el(tag, attrs = {}, text = null) {
   return node;
 }
 
-function buildLinePath(pts) {
-  let d = '';
-  let open = false;
+/**
+ * Fritsch–Carlson monotone cubic interpolation path (zero overshoot).
+ * Splits cleanly across null/NaN gaps.
+ */
+function buildMonotoneSplinePath(pts) {
+  const segments = [];
+  let cur = [];
   for (const pt of pts) {
     if (pt.y === null || pt.y === undefined || !Number.isFinite(pt.y)) {
-      open = false;
-      continue;
+      if (cur.length) {
+        segments.push(cur);
+        cur = [];
+      }
+    } else {
+      cur.push(pt);
     }
-    d += `${open ? 'L' : 'M'}${pt.x.toFixed(1)},${pt.y.toFixed(1)} `;
-    open = true;
   }
-  return d.trim();
+  if (cur.length) segments.push(cur);
+
+  return segments.map((seg) => {
+    const n = seg.length;
+    if (n === 1) return `M${seg[0].x.toFixed(1)},${seg[0].y.toFixed(1)}`;
+    if (n === 2) return `M${seg[0].x.toFixed(1)},${seg[0].y.toFixed(1)} L${seg[1].x.toFixed(1)},${seg[1].y.toFixed(1)}`;
+
+    const dx = new Array(n - 1);
+    const dy = new Array(n - 1);
+    const m = new Array(n - 1);
+    for (let i = 0; i < n - 1; i++) {
+      dx[i] = Math.max(1e-6, seg[i + 1].x - seg[i].x);
+      dy[i] = seg[i + 1].y - seg[i].y;
+      m[i] = dy[i] / dx[i];
+    }
+
+    const tang = new Array(n);
+    tang[0] = m[0];
+    tang[n - 1] = m[n - 2];
+    for (let i = 1; i < n - 1; i++) {
+      tang[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+    }
+
+    for (let i = 0; i < n - 1; i++) {
+      if (Math.abs(m[i]) < 1e-9) {
+        tang[i] = 0;
+        tang[i + 1] = 0;
+      } else {
+        const a = tang[i] / m[i];
+        const b = tang[i + 1] / m[i];
+        const h = Math.hypot(a, b);
+        if (h > 3) {
+          const s = 3 / h;
+          tang[i] = s * a * m[i];
+          tang[i + 1] = s * b * m[i];
+        }
+      }
+    }
+
+    let d = `M${seg[0].x.toFixed(1)},${seg[0].y.toFixed(1)}`;
+    for (let i = 0; i < n - 1; i++) {
+      const h = dx[i] / 3;
+      const c1x = seg[i].x + h;
+      const c1y = seg[i].y + tang[i] * h;
+      const c2x = seg[i + 1].x - h;
+      const c2y = seg[i + 1].y - tang[i + 1] * h;
+      d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${seg[i + 1].x.toFixed(1)},${seg[i + 1].y.toFixed(1)}`;
+    }
+    return d;
+  }).join(' ');
+}
+
+function buildAreaFromSpline(pts, baseY) {
+  const valid = pts.filter((p) => p.y !== null && p.y !== undefined && Number.isFinite(p.y));
+  if (valid.length < 2) return '';
+  const line = buildMonotoneSplinePath(valid);
+  const last = valid[valid.length - 1];
+  const first = valid[0];
+  return `${line} L${last.x.toFixed(1)},${baseY.toFixed(1)} L${first.x.toFixed(1)},${baseY.toFixed(1)} Z`;
 }
 
 function buildBandPath(upper, lower) {
@@ -55,7 +126,7 @@ function positionTooltip(stage, tooltip, pxX, pxY) {
   if (left + tw > stageRect.width - 8) {
     left = Math.max(8, pxX - tw - 14);
   }
-  let top = Math.max(6, Math.min(stageRect.height - th - 6, pxY - 24));
+  const top = Math.max(6, Math.min(stageRect.height - th - 6, pxY - 24));
   tooltip.style.left = `${left}px`;
   tooltip.style.top = `${top}px`;
 }
@@ -68,10 +139,13 @@ function niceMax(val) {
 }
 
 /**
- * 1. STL + Moving Holiday + 26-Week Forecast Conformal Fan Chart
+ * 1. Bklit UI-style STL + Moving Holiday + 26w Conformal Forecast Chart.
+ * Supports optional `range` ('1y' | '3y' | '5y') and `readoutHost` element
+ * for live scrubbing header readout.
  */
-export function renderDecompForecastChart(container, sectorObj, layers) {
+export function renderDecompForecastChart(container, sectorObj, layers, opts = {}) {
   container.innerHTML = '';
+  const { range = '5y', readoutHost = null } = opts;
   const decomp = sectorObj?.decomposition;
   const forecast = sectorObj?.forecast;
 
@@ -83,16 +157,26 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
     return;
   }
 
-  const nHist = decomp.iso_weeks.length;
+  const fullN = decomp.iso_weeks.length;
+  const keepWeeks = range === '1y' ? 52 : range === '3y' ? 156 : fullN;
+  const startIdx = Math.max(0, fullN - keepWeeks);
+
+  const isoWeeks = decomp.iso_weeks.slice(startIdx);
+  const weekDates = decomp.week_start_dates.slice(startIdx);
+  const histObserved = decomp.observed_index_0_100.slice(startIdx);
+  const rawTrend = decomp.trend.slice(startIdx);
+  const rawSeasonal = decomp.seasonal.slice(startIdx);
+  const rawHoliday = decomp.holiday.slice(startIdx);
+  const rawResidual = decomp.residual.slice(startIdx);
+
+  const nHist = isoWeeks.length;
   const fcSeries = (forecast && Array.isArray(forecast.series)) ? forecast.series : [];
   const nFc = fcSeries.length;
   const totalPts = nHist + nFc;
 
-  // Build unified index-scale arrays (expm1 maps log1p components back into visual index units)
-  const histObserved = decomp.observed_index_0_100;
-  const histTrend = decomp.trend.map((v) => Math.max(0, Math.expm1(v)));
-  const histSeasonalCurve = decomp.trend.map((v, i) => Math.max(0, Math.expm1(v + (decomp.seasonal[i] || 0))));
-  const histHolidayCurve = decomp.trend.map((v, i) => Math.max(0, Math.expm1(v + (decomp.holiday[i] || 0))));
+  const histTrend = rawTrend.map((v) => Math.max(0, Math.expm1(v)));
+  const histSeasonalCurve = rawTrend.map((v, i) => Math.max(0, Math.expm1(v + (rawSeasonal[i] || 0))));
+  const histHolidayCurve = rawTrend.map((v, i) => Math.max(0, Math.expm1(v + (rawHoliday[i] || 0))));
 
   let yMaxRaw = 100;
   for (const v of histObserved) if (Number.isFinite(v)) yMaxRaw = Math.max(yMaxRaw, v);
@@ -109,22 +193,37 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
   const yMax = niceMax(yMaxRaw);
 
   const W = 820;
-  const H = 320;
+  const H = 330;
   const pad = { top: 20, right: 20, bottom: 38, left: 44 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
+  const baseY = pad.top + plotH;
 
   const xOf = (idx) => pad.left + (totalPts > 1 ? (idx / (totalPts - 1)) * plotW : plotW / 2);
   const yOf = (val) => pad.top + plotH - (Math.max(0, Math.min(yMax, val)) / yMax) * plotH;
 
+  const uid = ++gradientSeq;
   const svg = el('svg', {
     viewBox: `0 0 ${W} ${H}`,
-    class: 'chart-svg',
+    class: 'chart-svg bklit-chart-svg',
     role: 'img',
     'aria-label': t('charts.titles.decompForecast'),
   });
 
-  // Gridlines & Y axis ticks
+  // Soft vertical linearGradient area defs (Bklit UI aesthetic)
+  const defs = el('defs');
+  const obsGrad = el('linearGradient', { id: `bklit-obs-${uid}`, x1: '0', y1: '0', x2: '0', y2: '1' });
+  obsGrad.appendChild(el('stop', { offset: '0%', 'stop-color': 'var(--chart-observed)', 'stop-opacity': '0.16' }));
+  obsGrad.appendChild(el('stop', { offset: '100%', 'stop-color': 'var(--chart-observed)', 'stop-opacity': '0' }));
+  defs.appendChild(obsGrad);
+
+  const trendGrad = el('linearGradient', { id: `bklit-trend-${uid}`, x1: '0', y1: '0', x2: '0', y2: '1' });
+  trendGrad.appendChild(el('stop', { offset: '0%', 'stop-color': 'var(--chart-trend)', 'stop-opacity': '0.18' }));
+  trendGrad.appendChild(el('stop', { offset: '100%', 'stop-color': 'var(--chart-trend)', 'stop-opacity': '0' }));
+  defs.appendChild(trendGrad);
+  svg.appendChild(defs);
+
+  // Subtle horizontal gridlines
   const ticks = 5;
   for (let i = 0; i <= ticks; i++) {
     const val = (yMax / ticks) * i;
@@ -133,11 +232,9 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
       x1: pad.left, x2: W - pad.right, y1: y, y2: y,
       stroke: 'var(--chart-grid)', 'stroke-width': i === 0 ? 1.2 : 1,
     }));
-    const lbl = el('text', {
-      x: pad.left - 8, y: y + 4,
-      'text-anchor': 'end', 'font-size': 10.5,
-    }, String(Math.round(val)));
-    svg.appendChild(lbl);
+    svg.appendChild(el('text', {
+      x: pad.left - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 10.5,
+    }, String(Math.round(val))));
   }
 
   // Subtle forecast zone backdrop
@@ -151,7 +248,7 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
       opacity: 0.45,
     }));
     svg.appendChild(el('line', {
-      x1: fxStart, x2: fxStart, y1: pad.top, y2: pad.top + plotH,
+      x1: fxStart, x2: fxStart, y1: pad.top, y2: baseY,
       stroke: 'var(--border-strong)', 'stroke-width': 1, 'stroke-dasharray': '3,3',
     }));
   }
@@ -161,16 +258,16 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
     const py = yOf(100);
     svg.appendChild(el('line', {
       x1: pad.left, x2: W - pad.right, y1: py, y2: py,
-      stroke: 'var(--chart-peak-100)', 'stroke-width': 1.2, 'stroke-dasharray': '5,4',
+      stroke: 'var(--chart-peak-100)', 'stroke-width': 1.1, 'stroke-dasharray': '5,4',
     }));
     svg.appendChild(el('text', {
       x: W - pad.right - 4, y: py - 5,
-      'text-anchor': 'end', 'font-size': 9.5, 'font-weight': 700,
+      'text-anchor': 'end', 'font-size': 9.5, 'font-weight': 600,
       style: 'fill: var(--chart-peak-100);',
     }, t('charts.layers.historicalPeak')));
   }
 
-  // Conformal bands (95% then 80%)
+  // Conformal bands
   if (nFc > 0 && layers.forecast) {
     const lastHistIdx = nHist - 1;
     const anchorY = Number.isFinite(histObserved[lastHistIdx]) ? histObserved[lastHistIdx] : histTrend[lastHistIdx];
@@ -179,52 +276,74 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
     if (layers.band95) {
       const up95 = [anchor, ...fcSeries.map((r, j) => ({ x: xOf(nHist + j), y: yOf(r.hi_95) }))];
       const lo95 = [anchor, ...fcSeries.map((r, j) => ({ x: xOf(nHist + j), y: yOf(r.lo_95) }))];
-      svg.appendChild(el('path', { d: buildBandPath(up95, lo95), fill: 'var(--chart-band-95)' }));
+      svg.appendChild(el('path', {
+        d: buildBandPath(up95, lo95),
+        fill: 'var(--chart-band-95)',
+        class: 'bklit-series',
+        'data-series': 'band95',
+      }));
     }
     if (layers.band80) {
       const up80 = [anchor, ...fcSeries.map((r, j) => ({ x: xOf(nHist + j), y: yOf(r.hi_80) }))];
       const lo80 = [anchor, ...fcSeries.map((r, j) => ({ x: xOf(nHist + j), y: yOf(r.lo_80) }))];
-      svg.appendChild(el('path', { d: buildBandPath(up80, lo80), fill: 'var(--chart-band-80)' }));
+      svg.appendChild(el('path', {
+        d: buildBandPath(up80, lo80),
+        fill: 'var(--chart-band-80)',
+        class: 'bklit-series',
+        'data-series': 'band80',
+      }));
     }
   }
 
-  // Historical Observed
+  // Historical Observed (monotone spline + fading vertical gradient area)
   if (layers.observed) {
     const pts = histObserved.map((v, i) => ({ x: xOf(i), y: Number.isFinite(v) ? yOf(v) : null }));
-    svg.appendChild(el('path', {
-      d: buildLinePath(pts),
-      fill: 'none', stroke: 'var(--chart-observed)', 'stroke-width': 1.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0.78,
+    const gObs = el('g', { class: 'bklit-series', 'data-series': 'observed' });
+    gObs.appendChild(el('path', { d: buildAreaFromSpline(pts, baseY), fill: `url(#bklit-obs-${uid})` }));
+    gObs.appendChild(el('path', {
+      d: buildMonotoneSplinePath(pts),
+      fill: 'none', stroke: 'var(--chart-observed)', 'stroke-width': 1.5,
+      'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0.85,
+      class: 'bklit-draw-path',
     }));
+    svg.appendChild(gObs);
   }
 
-  // Seasonal overlay (reconstructed around trend)
+  // Seasonal overlay (smooth monotone spline)
   if (layers.seasonal) {
     const pts = histSeasonalCurve.map((v, i) => ({ x: xOf(i), y: yOf(v) }));
     svg.appendChild(el('path', {
-      d: buildLinePath(pts),
-      fill: 'none', stroke: 'var(--chart-seasonal)', 'stroke-width': 1.6, 'stroke-dasharray': '2,2',
+      d: buildMonotoneSplinePath(pts),
+      fill: 'none', stroke: 'var(--chart-seasonal)', 'stroke-width': 1.7, 'stroke-dasharray': '3,3',
+      class: 'bklit-series bklit-draw-path', 'data-series': 'seasonal',
     }));
   }
 
-  // Holiday overlay (reconstructed around trend)
+  // Holiday overlay
   if (layers.holiday) {
     const pts = histHolidayCurve.map((v, i) => ({ x: xOf(i), y: yOf(v) }));
     svg.appendChild(el('path', {
-      d: buildLinePath(pts),
-      fill: 'none', stroke: 'var(--chart-holiday)', 'stroke-width': 1.6,
+      d: buildMonotoneSplinePath(pts),
+      fill: 'none', stroke: 'var(--chart-holiday)', 'stroke-width': 1.7,
+      class: 'bklit-series bklit-draw-path', 'data-series': 'holiday',
     }));
   }
 
-  // Robust STL Trend
+  // Robust STL Trend (smooth monotone spline + subtle gradient wash)
   if (layers.trend) {
     const pts = histTrend.map((v, i) => ({ x: xOf(i), y: yOf(v) }));
-    svg.appendChild(el('path', {
-      d: buildLinePath(pts),
-      fill: 'none', stroke: 'var(--chart-trend)', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+    const gTrend = el('g', { class: 'bklit-series', 'data-series': 'trend' });
+    gTrend.appendChild(el('path', { d: buildAreaFromSpline(pts, baseY), fill: `url(#bklit-trend-${uid})` }));
+    gTrend.appendChild(el('path', {
+      d: buildMonotoneSplinePath(pts),
+      fill: 'none', stroke: 'var(--chart-trend)', 'stroke-width': 2.5,
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      class: 'bklit-draw-path',
     }));
+    svg.appendChild(gTrend);
   }
 
-  // Forecast Point Curve
+  // Forecast monotone curve
   if (nFc > 0 && layers.forecast) {
     const lastHistIdx = nHist - 1;
     const anchorY = Number.isFinite(histObserved[lastHistIdx]) ? histObserved[lastHistIdx] : histTrend[lastHistIdx];
@@ -232,28 +351,29 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
       { x: xOf(lastHistIdx), y: yOf(anchorY) },
       ...fcSeries.map((r, j) => ({ x: xOf(nHist + j), y: yOf(r.point) })),
     ];
-    svg.appendChild(el('path', {
-      d: buildLinePath(pts),
+    const gFc = el('g', { class: 'bklit-series', 'data-series': 'forecast' });
+    gFc.appendChild(el('path', {
+      d: buildMonotoneSplinePath(pts),
       fill: 'none', stroke: 'var(--chart-forecast)', 'stroke-width': 2.2, 'stroke-dasharray': '6,4',
+      class: 'bklit-draw-path',
     }));
-
-    // Exceeds historical peak marker dots
     fcSeries.forEach((r, j) => {
       if (r.exceeds_historical_peak_flag) {
-        svg.appendChild(el('circle', {
+        gFc.appendChild(el('circle', {
           cx: xOf(nHist + j), cy: yOf(r.point), r: 3.5,
           fill: 'var(--chart-peak-100)', stroke: 'var(--bg-surface)', 'stroke-width': 1.2,
         }));
       }
     });
+    svg.appendChild(gFc);
   }
 
-  // X axis labels (~6 evenly spaced dates)
+  // X-axis date labels
   const labelSteps = Math.min(6, totalPts);
   for (let s = 0; s < labelSteps; s++) {
     const idx = Math.round((s / Math.max(1, labelSteps - 1)) * (totalPts - 1));
-    const dateStr = idx < nHist ? decomp.week_start_dates[idx] : fcSeries[idx - nHist]?.week_start_date;
-    const isoWk = idx < nHist ? decomp.iso_weeks[idx] : fcSeries[idx - nHist]?.iso_week;
+    const dateStr = idx < nHist ? weekDates[idx] : fcSeries[idx - nHist]?.week_start_date;
+    const isoWk = idx < nHist ? isoWeeks[idx] : fcSeries[idx - nHist]?.iso_week;
     const shortLbl = dateStr ? dateStr.slice(0, 7) : isoWk;
     svg.appendChild(el('text', {
       x: xOf(idx), y: H - 14,
@@ -262,21 +382,25 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
     }, shortLbl));
   }
 
-  // Interactive Crosshair & Tooltip
+  // Magnetic Vertical Crosshair + Halo Focus Ring
   const crosshair = el('line', {
-    x1: pad.left, x2: pad.left, y1: pad.top, y2: pad.top + plotH,
-    stroke: 'var(--chart-crosshair)', 'stroke-width': 1.2, 'stroke-dasharray': '3,3',
-    opacity: 0,
+    x1: pad.left, x2: pad.left, y1: pad.top, y2: baseY,
+    class: 'bklit-crosshair', opacity: 0,
+  });
+  const focusHalo = el('circle', {
+    cx: pad.left, cy: pad.top, r: 9,
+    class: 'bklit-focus-halo', opacity: 0,
   });
   const focusDot = el('circle', {
     cx: pad.left, cy: pad.top, r: 4.5,
-    fill: 'var(--chart-crosshair)', stroke: 'var(--bg-surface)', 'stroke-width': 1.8,
+    fill: 'var(--chart-crosshair)', stroke: 'var(--bg-surface)', 'stroke-width': 2,
     opacity: 0,
   });
   svg.appendChild(crosshair);
+  svg.appendChild(focusHalo);
   svg.appendChild(focusDot);
 
-  // Invisible full-plot overlay for mouse hover + keyboard focusable scrubber
+  // Accessible scrubber overlay
   const hitRect = el('rect', {
     x: pad.left, y: pad.top, width: plotW, height: plotH,
     fill: 'transparent', tabindex: 0,
@@ -290,18 +414,40 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
   svg.appendChild(hitRect);
 
   const tooltip = document.createElement('div');
-  tooltip.className = 'chart-tooltip';
+  tooltip.className = 'chart-tooltip bklit-tooltip';
   tooltip.setAttribute('role', 'status');
   tooltip.setAttribute('aria-live', 'polite');
 
   container.appendChild(svg);
   container.appendChild(tooltip);
 
+  // Baseline value for delta calculation in live header readout
+  const baselineVal = histTrend[0] || histObserved.find(Number.isFinite) || 1;
+  const renderReadout = (idx) => {
+    if (!readoutHost) return;
+    const isHist = idx < nHist;
+    const val = isHist
+      ? (Number.isFinite(histObserved[idx]) ? histObserved[idx] : histTrend[idx])
+      : fcSeries[idx - nHist]?.point;
+    const isoWk = isHist ? isoWeeks[idx] : fcSeries[idx - nHist]?.iso_week;
+    const dateStr = isHist ? weekDates[idx] : fcSeries[idx - nHist]?.week_start_date;
+    const deltaPct = baselineVal > 0 && Number.isFinite(val) ? ((val - baselineVal) / baselineVal) * 100 : null;
+    const deltaCls = deltaPct === null ? 'bklit-readout-delta--flat' : deltaPct >= 0 ? 'bklit-readout-delta--up' : 'bklit-readout-delta--down';
+    readoutHost.innerHTML = `
+      <span class="bklit-readout-val">${Number.isFinite(val) ? formatNumber(val, { maximumFractionDigits: 1 }) : '—'}</span>
+      <span class="bklit-readout-meta">${esc(isoWk || '')} · ${esc(formatDateShort(dateStr || ''))}${deltaPct !== null ? ` · <span class="${deltaCls}">${formatPct(deltaPct, 1, true)}</span>` : ''}</span>
+    `;
+  };
+
+  // Initialize live readout to latest observed week
+  renderReadout(nHist - 1);
+
   let activeIdx = -1;
   const showAtIndex = (idx) => {
     const clamped = Math.max(0, Math.min(totalPts - 1, idx));
     activeIdx = clamped;
     hitRect.setAttribute('aria-valuenow', String(clamped + 1));
+    renderReadout(clamped);
 
     const sx = xOf(clamped);
     let sy = yOf(50);
@@ -309,19 +455,17 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
 
     if (clamped < nHist) {
       const obs = histObserved[clamped];
-      const tr = decomp.trend[clamped];
-      const se = decomp.seasonal[clamped];
-      const ho = decomp.holiday[clamped];
-      const re = decomp.residual[clamped];
+      const se = rawSeasonal[clamped];
+      const ho = rawHoliday[clamped];
+      const re = rawResidual[clamped];
       sy = yOf(Number.isFinite(obs) ? obs : histTrend[clamped]);
-
       html = `
-        <div class="chart-tooltip-title">${esc(decomp.iso_weeks[clamped])} · ${esc(formatDateShort(decomp.week_start_dates[clamped]))}</div>
+        <div class="chart-tooltip-title">${esc(isoWeeks[clamped])} · ${esc(formatDateShort(weekDates[clamped]))}</div>
         <div class="chart-tooltip-row"><span>${esc(t('charts.tooltips.observed'))}</span><strong>${Number.isFinite(obs) ? formatNumber(obs, { maximumFractionDigits: 1 }) : '—'}</strong></div>
         <div class="chart-tooltip-row"><span>${esc(t('charts.tooltips.trend'))}</span><strong>${formatNumber(histTrend[clamped], { maximumFractionDigits: 1 })}</strong></div>
-        <div class="chart-tooltip-row"><span>${esc(t('charts.tooltips.seasonal'))} (log1p)</span><strong>${se >= 0 ? '+' : ''}${formatNumber(se, { maximumFractionDigits: 3 })}</strong></div>
-        <div class="chart-tooltip-row"><span>${esc(t('charts.tooltips.holiday'))} (log1p)</span><strong>${ho >= 0 ? '+' : ''}${formatNumber(ho, { maximumFractionDigits: 3 })}</strong></div>
-        <div class="chart-tooltip-row"><span>${esc(t('charts.tooltips.residual'))} (log1p)</span><strong>${re >= 0 ? '+' : ''}${formatNumber(re, { maximumFractionDigits: 3 })}</strong></div>
+        <div class="chart-tooltip-row"><span>${esc(t('charts.tooltips.seasonal'))}</span><strong>${se >= 0 ? '+' : ''}${formatNumber(se, { maximumFractionDigits: 3 })}</strong></div>
+        <div class="chart-tooltip-row"><span>${esc(t('charts.tooltips.holiday'))}</span><strong>${ho >= 0 ? '+' : ''}${formatNumber(ho, { maximumFractionDigits: 3 })}</strong></div>
+        <div class="chart-tooltip-row"><span>${esc(t('charts.tooltips.residual'))}</span><strong>${re >= 0 ? '+' : ''}${formatNumber(re, { maximumFractionDigits: 3 })}</strong></div>
       `;
     } else {
       const row = fcSeries[clamped - nHist];
@@ -338,6 +482,9 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
     crosshair.setAttribute('x1', sx.toFixed(1));
     crosshair.setAttribute('x2', sx.toFixed(1));
     crosshair.setAttribute('opacity', '1');
+    focusHalo.setAttribute('cx', sx.toFixed(1));
+    focusHalo.setAttribute('cy', sy.toFixed(1));
+    focusHalo.setAttribute('opacity', '1');
     focusDot.setAttribute('cx', sx.toFixed(1));
     focusDot.setAttribute('cy', sy.toFixed(1));
     focusDot.setAttribute('opacity', '1');
@@ -346,15 +493,15 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
     tooltip.classList.add('is-visible');
 
     const rect = svg.getBoundingClientRect();
-    const scaleX = rect.width / W;
-    const scaleY = rect.height / H;
-    positionTooltip(container, tooltip, sx * scaleX, sy * scaleY);
+    positionTooltip(container, tooltip, sx * (rect.width / W), sy * (rect.height / H));
   };
 
   const hide = () => {
     crosshair.setAttribute('opacity', '0');
+    focusHalo.setAttribute('opacity', '0');
     focusDot.setAttribute('opacity', '0');
     tooltip.classList.remove('is-visible');
+    renderReadout(nHist - 1);
   };
 
   hitRect.addEventListener('pointermove', (ev) => {
@@ -367,34 +514,40 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
   hitRect.addEventListener('focus', () => showAtIndex(activeIdx >= 0 ? activeIdx : totalPts - 1));
   hitRect.addEventListener('blur', hide);
   hitRect.addEventListener('keydown', (ev) => {
-    if (ev.key === 'ArrowLeft') {
-      ev.preventDefault();
-      showAtIndex((activeIdx >= 0 ? activeIdx : totalPts - 1) - 1);
-    } else if (ev.key === 'ArrowRight') {
-      ev.preventDefault();
-      showAtIndex((activeIdx >= 0 ? activeIdx : 0) + 1);
-    } else if (ev.key === 'Home') {
-      ev.preventDefault();
-      showAtIndex(0);
-    } else if (ev.key === 'End') {
-      ev.preventDefault();
-      showAtIndex(totalPts - 1);
-    } else if (ev.key === 'Escape') {
-      hide();
-    }
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); showAtIndex((activeIdx >= 0 ? activeIdx : totalPts - 1) - 1); }
+    else if (ev.key === 'ArrowRight') { ev.preventDefault(); showAtIndex((activeIdx >= 0 ? activeIdx : 0) + 1); }
+    else if (ev.key === 'Home') { ev.preventDefault(); showAtIndex(0); }
+    else if (ev.key === 'End') { ev.preventDefault(); showAtIndex(totalPts - 1); }
+    else if (ev.key === 'Escape') { hide(); }
   });
 }
 
-function parseIsoWeekOffset(startStr, targetStr) {
-  // Compute approximate week delta between YYYY-MM-DD dates using Monday starts
-  const a = new Date(`${startStr}T00:00:00Z`);
-  const b = new Date(`${targetStr}T00:00:00Z`);
-  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return 0;
-  return (b - a) / (7 * 86400000);
+/**
+ * Interactive Hover-Dimming Legend Helper (Bklit UI pattern).
+ */
+export function bindLegendHoverDimming(legendHost, chartHost) {
+  if (!legendHost || !chartHost) return;
+  const setHover = (layerKey) => {
+    const seriesEls = chartHost.querySelectorAll('.bklit-series');
+    seriesEls.forEach((node) => {
+      if (!layerKey) {
+        node.classList.remove('is-dimmed');
+      } else {
+        const match = node.getAttribute('data-series') === layerKey;
+        node.classList.toggle('is-dimmed', !match);
+      }
+    });
+  };
+  legendHost.addEventListener('pointerover', (ev) => {
+    const chip = ev.target.closest('[data-layer]');
+    if (!chip) return;
+    setHover(chip.getAttribute('data-layer'));
+  });
+  legendHost.addEventListener('pointerout', () => setHover(null));
 }
 
 /**
- * 2. 52-Week Dynamic Action Windows Gantt Ribbon
+ * 2. Legacy 52-week Action Gantt wrapper (delegated to kibo-gantt.js in views.js)
  */
 export function renderActionGantt(container, actionWindows) {
   container.innerHTML = '';
@@ -406,123 +559,14 @@ export function renderActionGantt(container, actionWindows) {
     container.appendChild(empty);
     return;
   }
-
-  // Derive 52-week timeline bounds from horizon start date or earliest window
-  let minDate = null;
-  for (const w of windows) {
-    if (w.date_start && (!minDate || w.date_start < minDate)) minDate = w.date_start;
-  }
-  const horizonStart = new Date(`${minDate}T00:00:00Z`);
-  horizonStart.setUTCDate(horizonStart.getUTCDate() - 14);
-  const startIso = horizonStart.toISOString().slice(0, 10);
-
-  const ranks = [...new Set(windows.map((w) => w.peak_rank))].sort((a, b) => a - b);
-  const W = 780;
-  const rowH = 54;
-  const pad = { top: 28, right: 20, bottom: 26, left: 108 };
-  const H = pad.top + ranks.length * rowH + pad.bottom;
-  const plotW = W - pad.left - pad.right;
-  const totalWeeks = 54;
-  const xOfWk = (wk) => pad.left + (Math.max(0, Math.min(totalWeeks, wk)) / totalWeeks) * plotW;
-
-  const svg = el('svg', {
-    viewBox: `0 0 ${W} ${H}`,
-    class: 'gantt-svg',
-    role: 'img',
-    'aria-label': t('windows.ganttTitle'),
-  });
-
-  // Month/quarter vertical ticks across 52 weeks
-  for (let w = 0; w <= 52; w += 4) {
-    const x = xOfWk(w);
-    const d = new Date(horizonStart.getTime() + w * 7 * 86400000);
-    const lbl = d.toISOString().slice(0, 7);
-    svg.appendChild(el('line', {
-      x1: x, x2: x, y1: pad.top - 4, y2: H - pad.bottom,
-      stroke: 'var(--chart-grid)', 'stroke-width': 1,
-    }));
-    if (w % 8 === 0 && w <= 48) {
-      svg.appendChild(el('text', {
-        x, y: pad.top - 10, 'text-anchor': 'middle', 'font-size': 10,
-      }, lbl));
-    }
-  }
-
-  const tooltip = document.createElement('div');
-  tooltip.className = 'chart-tooltip';
-
-  const typeClass = {
-    launch_prep: 'prep',
-    peak_surge: 'surge',
-    cooldown_validation: 'cooldown',
-  };
-
-  ranks.forEach((rank, rIdx) => {
-    const cy = pad.top + rIdx * rowH;
-    svg.appendChild(el('text', {
-      x: pad.left - 12, y: cy + rowH / 2 + 4,
-      'text-anchor': 'end', 'font-size': 11, 'font-weight': 700,
-    }, rank === 1 ? t('windows.primaryPeak') : t('windows.secondaryPeak')));
-
-    svg.appendChild(el('rect', {
-      x: pad.left, y: cy + 12, width: plotW, height: rowH - 24,
-      rx: 6, fill: 'var(--bg-subtle)',
-    }));
-
-    const rowWins = windows.filter((w) => w.peak_rank === rank);
-    rowWins.forEach((w) => {
-      const sWk = parseIsoWeekOffset(startIso, w.date_start);
-      const eWk = parseIsoWeekOffset(startIso, w.date_end) + 1;
-      const x1 = xOfWk(sWk);
-      const x2 = xOfWk(Math.max(sWk + 1.2, eWk));
-      const cls = typeClass[w.window_type] || 'prep';
-
-      const bar = el('rect', {
-        x: x1, y: cy + 12, width: Math.max(12, x2 - x1), height: rowH - 24,
-        rx: 5, class: `gantt-bar gantt-bar--${cls}`,
-        tabindex: 0,
-        role: 'button',
-        'aria-label': `${tWindowType(w.window_type)}: ${w.iso_week_start} - ${w.iso_week_end}`,
-      });
-
-      const showTip = () => {
-        const drivers = (w.driver_tags || []).map((d) => tHolidayTag(d)).join(', ');
-        tooltip.innerHTML = `
-          <div class="chart-tooltip-title">${esc(tWindowType(w.window_type))}</div>
-          <div class="chart-tooltip-row"><span>${esc(t('windows.weekPrefix'))}</span><strong>${esc(w.iso_week_start)} – ${esc(w.iso_week_end)}</strong></div>
-          <div class="chart-tooltip-row"><span>Date</span><strong>${esc(formatDateShort(w.date_start))} – ${esc(formatDateShort(w.date_end))}</strong></div>
-          <div class="chart-tooltip-row"><span>${esc(t('windows.expectedLift'))}</span><strong>${formatPct(w.expected_lift_pct, 1, true)}</strong></div>
-          <div class="chart-tooltip-row"><span>${esc(t('windows.confidenceLabel'))}</span><strong>${esc(t(`windows.confidence.${w.window_confidence_label}`))} (${formatNumber(w.window_confidence_score, { maximumFractionDigits: 2 })})</strong></div>
-          ${drivers ? `<div class="chart-tooltip-row"><span>${esc(t('windows.drivers'))}</span><strong>${esc(drivers)}</strong></div>` : ''}
-        `;
-        tooltip.classList.add('is-visible');
-        const svgRect = svg.getBoundingClientRect();
-        const scaleX = svgRect.width / W;
-        const scaleY = svgRect.height / H;
-        positionTooltip(container, tooltip, ((x1 + x2) / 2) * scaleX, (cy + 12) * scaleY);
-      };
-      const hideTip = () => tooltip.classList.remove('is-visible');
-
-      bar.addEventListener('pointerenter', showTip);
-      bar.addEventListener('pointerleave', hideTip);
-      bar.addEventListener('focus', showTip);
-      bar.addEventListener('blur', hideTip);
-
-      svg.appendChild(bar);
-    });
-  });
-
-  const scrollWrap = document.createElement('div');
-  scrollWrap.className = 'gantt-scroll';
-  scrollWrap.appendChild(svg);
-
-  container.style.position = 'relative';
-  container.appendChild(scrollWrap);
-  container.appendChild(tooltip);
+  const elNote = document.createElement('div');
+  elNote.className = 'empty-card';
+  elNote.textContent = `${windows.length} ${t('windows.sectionTitle')}`;
+  container.appendChild(elNote);
 }
 
 /**
- * 3. CCF Lag Profile Bar Chart (k in [-8, +8]) inside Lead-Lag drawer
+ * 3. CCF Lag Profile Bar Chart (k in [-8, +8])
  */
 export function renderCcfBarChart(container, pair) {
   container.innerHTML = '';
@@ -551,7 +595,6 @@ export function renderCcfBarChart(container, pair) {
     'aria-label': t('charts.titles.leadLagProfile'),
   });
 
-  // Zero line & +/- 0.15 threshold guides
   svg.appendChild(el('line', {
     x1: pad.left, x2: W - pad.right, y1: zeroY, y2: zeroY,
     stroke: 'var(--border-strong)', 'stroke-width': 1.2,
@@ -579,13 +622,12 @@ export function renderCcfBarChart(container, pair) {
     const fill = pt.ccf >= 0 ? 'var(--chart-lead-pos)' : 'var(--chart-lead-neg)';
 
     const rect = el('rect', {
-      x, y: barY, width: barW, height: barH, rx: 2,
+      x, y: barY, width: barW, height: barH, rx: 3,
       fill,
       stroke: isSig ? 'var(--chart-fdr-ring)' : 'none',
       'stroke-width': isSig ? 1.8 : 0,
     });
-    const title = el('title', {}, `k=${pt.lag >= 0 ? '+' : ''}${pt.lag}w | CCF=${formatNumber(pt.ccf, { maximumFractionDigits: 3 })} | q=${formatNumber(pt.q_value_bh, { maximumFractionDigits: 3 })}`);
-    rect.appendChild(title);
+    rect.appendChild(el('title', {}, `k=${pt.lag >= 0 ? '+' : ''}${pt.lag}w | CCF=${formatNumber(pt.ccf, { maximumFractionDigits: 3 })} | q=${formatNumber(pt.q_value_bh, { maximumFractionDigits: 3 })}`));
     svg.appendChild(rect);
 
     if (pt.lag % 2 === 0) {
@@ -599,7 +641,7 @@ export function renderCcfBarChart(container, pair) {
 }
 
 /**
- * 4. Horizontal Bar Comparator (used for World Bank WDI & UN Comtrade)
+ * 4. Horizontal Bar Comparator (World Bank WDI & UN Comtrade)
  */
 export function buildCompareBarsHtml(items, { valueFormatter, fillClass = 'bar-fill--export', maxVal = null } = {}) {
   const valid = items.filter((it) => it.value !== null && it.value !== undefined && Number.isFinite(Number(it.value)));

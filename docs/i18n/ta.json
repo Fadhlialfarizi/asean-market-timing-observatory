@@ -44,7 +44,23 @@
     "close": "மூடு",
     "retry": "மீண்டும்",
     "expand": "திற",
-    "collapse": "மூடு"
+    "collapse": "மூடு",
+    "searchCountry": "நாடு தேடு...",
+    "searchSector": "துறை தேடு...",
+    "noMatches": "முடிவு இல்லை",
+    "range1y": "1ஆ",
+    "range3y": "3ஆ",
+    "range5y": "5ஆ",
+    "zoom3m": "3மா",
+    "zoom6m": "6மா",
+    "zoom12m": "12மா",
+    "todayMarker": "இன்று",
+    "mapZoomIn": "பெரிதாக்கு",
+    "mapZoomOut": "சிறிதாக்கு",
+    "mapReset": "மீட்டமை",
+    "mapExploreCta": "ஆராய்க",
+    "mapArcHint": "ஒத்த குழு",
+    "mapFetched": "செயல் தொடர்"
   },
   "banners": {
     "disclaimerTitle": "தரவு அறிவிப்பு",
@@ -354,7 +370,11 @@
     "photoAltFashion": "ஆசியான் லினன் மற்றும் ஆடைகள்",
     "photoAltFb": "தென்கிழக்கு ஆசிய குளிர் காபி",
     "photoAltBeauty": "அம்பர் நிற skincare பாட்டில்கள்",
-    "photoAltTech": "எளிய லேப்டாப் மேசை"
+    "photoAltTech": "எளிய லேப்டாப் மேசை",
+    "mapTitle": "ஆசியான் வரைபடம்",
+    "mapSub": "நாட்டைக் கிளிக் செய்க.",
+    "roadmapTitle": "செயல் திட்டம்",
+    "roadmapSub": "செயலில் உள்ள காலங்கள்."
   },
   "explorer": {
     "title": "நாடு × துறை",

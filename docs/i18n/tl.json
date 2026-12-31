@@ -44,7 +44,23 @@
     "close": "Isara",
     "retry": "Ulitin",
     "expand": "Buksan",
-    "collapse": "Isara"
+    "collapse": "Isara",
+    "searchCountry": "Hanapin bansa...",
+    "searchSector": "Hanapin sektor...",
+    "noMatches": "Walang resulta",
+    "range1y": "1T",
+    "range3y": "3T",
+    "range5y": "5T",
+    "zoom3m": "3B",
+    "zoom6m": "6B",
+    "zoom12m": "12B",
+    "todayMarker": "Ngayon",
+    "mapZoomIn": "Palakihin",
+    "mapZoomOut": "Paliitin",
+    "mapReset": "I-reset mapa",
+    "mapExploreCta": "Buksan",
+    "mapArcHint": "Kasamang grupo",
+    "mapFetched": "Aktibong serye"
   },
   "banners": {
     "disclaimerTitle": "Paalala",
@@ -354,7 +370,11 @@
     "photoAltFashion": "Tela ng linen at fashion sa ASEAN",
     "photoAltFb": "Artisan iced coffee ng Timog-silangang Asya",
     "photoAltBeauty": "Minimalist na amber skincare bottles",
-    "photoAltTech": "Minimalist na laptop desk"
+    "photoAltTech": "Minimalist na laptop desk",
+    "mapTitle": "Mapa ng ASEAN",
+    "mapSub": "I-click ang bansa.",
+    "roadmapTitle": "Roadmap ng Aksyon",
+    "roadmapSub": "Aktibong timing lanes."
   },
   "explorer": {
     "title": "Bansa × Sektor",

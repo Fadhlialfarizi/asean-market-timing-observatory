@@ -44,7 +44,23 @@
     "close": "Taka",
     "retry": "Koko fali",
     "expand": "Loke",
-    "collapse": "Taka"
+    "collapse": "Taka",
+    "searchCountry": "Buka nasaun...",
+    "searchSector": "Buka setór...",
+    "noMatches": "La iha rezultadu",
+    "range1y": "1T",
+    "range3y": "3T",
+    "range5y": "5T",
+    "zoom3m": "3F",
+    "zoom6m": "6F",
+    "zoom12m": "12F",
+    "todayMarker": "Ohin",
+    "mapZoomIn": "Hasa’e",
+    "mapZoomOut": "Hameno",
+    "mapReset": "Reset mapa",
+    "mapExploreCta": "Loke setór",
+    "mapArcHint": "Grupu parseiru",
+    "mapFetched": "Série ativu"
   },
   "banners": {
     "disclaimerTitle": "Avizu Dadus",
@@ -354,7 +370,11 @@
     "photoAltFashion": "Hema linen no moda ASEAN",
     "photoAltFb": "Kafé malirin artisan Ázia Sudeste",
     "photoAltBeauty": "Botilha skincare amber minimalista",
-    "photoAltTech": "Meza servisu laptop minimalista"
+    "photoAltTech": "Meza servisu laptop minimalista",
+    "mapTitle": "Mapa Ritmu ASEAN",
+    "mapSub": "Klik nasaun ida.",
+    "roadmapTitle": "Roteiru Asaun",
+    "roadmapSub": "Janela sazonál ativu."
   },
   "explorer": {
     "title": "Nasaun × Setór",

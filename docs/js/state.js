@@ -30,6 +30,8 @@ export const state = {
   clusterMode: 'country_aggregate', // 'country_aggregate' | sector_id
   leadLagSigOnly: false,
   selectedLeadLagPair: null, // { country_code, sector_id }
+  chartRange: '5y', // '1y' | '3y' | '5y' (Bklit UI range switcher)
+  ganttZoom: 12, // 3 | 6 | 12 months (Kibo UI Gantt zoom)
 
   // Layer toggles for STL + Forecast chart
   chartLayers: {

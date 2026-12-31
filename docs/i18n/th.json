@@ -44,7 +44,23 @@
     "close": "ปิด",
     "retry": "ลองใหม่",
     "expand": "เปิด",
-    "collapse": "ปิด"
+    "collapse": "ปิด",
+    "searchCountry": "ค้นหาประเทศ...",
+    "searchSector": "ค้นหากลุ่ม...",
+    "noMatches": "ไม่พบผลลัพธ์",
+    "range1y": "1ป",
+    "range3y": "3ป",
+    "range5y": "5ป",
+    "zoom3m": "3ด",
+    "zoom6m": "6ด",
+    "zoom12m": "12ด",
+    "todayMarker": "วันนี้",
+    "mapZoomIn": "ขยาย",
+    "mapZoomOut": "ย่อ",
+    "mapReset": "รีเซ็ต",
+    "mapExploreCta": "เปิดดู",
+    "mapArcHint": "กลุ่มเดียวกัน",
+    "mapFetched": "ชุดข้อมูล"
   },
   "banners": {
     "disclaimerTitle": "ประกาศข้อมูล",
@@ -354,7 +370,11 @@
     "photoAltFashion": "ผ้าลินินและแฟชั่นอาเซียน",
     "photoAltFb": "กาแฟเย็นอาร์ทิซานเอเชียตะวันออกเฉียงใต้",
     "photoAltBeauty": "ขวดสกินแคร์สีอำพันมินิมอล",
-    "photoAltTech": "โต๊ะทำงานแล็ปท็อปมินิมอล"
+    "photoAltTech": "โต๊ะทำงานแล็ปท็อปมินิมอล",
+    "mapTitle": "แผนที่อาเซียน",
+    "mapSub": "คลิกเลือกประเทศ",
+    "roadmapTitle": "แผนดำเนินการ",
+    "roadmapSub": "ช่วงเวลาที่เปิดอยู่"
   },
   "explorer": {
     "title": "ประเทศ × กลุ่ม",

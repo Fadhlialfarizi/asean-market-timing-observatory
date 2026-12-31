@@ -1,21 +1,29 @@
 ﻿/**
- * Pure view renderers — Tidewell Editorial Minimalist aesthetic.
+ * Pure view renderers — Tidewell Editorial Minimalist + 5-Library Upgrade:
+ * - mapcn (asean-map.js)
+ * - Kibo UI Gantt/Roadmap (kibo-gantt.js)
+ * - coss ui Searchable Combobox & Segmented Controls (coss-controls.js)
+ * - Bklit UI Spline/Area Charts w/ Live Scrubbing Readout (charts.js)
+ * - Fancy Components subtle spring tilt (.fancy-tilt)
+ *
  * Zero mock data: renders strictly from real loaded docs/data/*.json payloads.
- * Ruthlessly decluttered: visual signals up front, technical tables inside <details class="tech-drawer">.
  */
 
 import {
   t, tCountry, tSector, tRegime, tRegimeExplain, tWindowType, tHolidayTag,
   formatNumber, formatPct, formatCompactUsd, formatDateShort,
 } from './i18n.js';
-import { getSectorIds, getOrderedCountries } from './state.js';
+import { getSectorIds, getOrderedCountries, selectCountryAndSector, emit } from './state.js';
 import {
   renderDecompForecastChart,
-  renderActionGantt,
+  bindLegendHoverDimming,
   renderCcfBarChart,
   buildCompareBarsHtml,
   formatMacroValue,
 } from './charts.js';
+import { renderAseanMap } from './asean-map.js';
+import { renderKiboGantt } from './kibo-gantt.js';
+import { buildSegmentedHtml, mountCombobox } from './coss-controls.js';
 
 export function esc(val) {
   return String(val ?? '')
@@ -72,8 +80,44 @@ function renderErrorCard(message, retryAction) {
   `;
 }
 
+function buildCountryOptions(manifest, countries) {
+  return countries.map((code) => {
+    const tier = manifest.countries?.[code]?.tier || 2;
+    return {
+      value: code,
+      label: `${code} — ${tCountry(code)}`,
+      badge: `T${tier}`,
+      dotClass: tier === 1 ? 'coss-status-dot--t1' : 'coss-status-dot--t2',
+    };
+  });
+}
+
+function buildSectorOptions(sectors, countryObj = null) {
+  return sectors.map((sid) => {
+    const elStatus = countryObj?.sectors?.[sid]?.quality_gate?.series_eligibility_status;
+    let dotClass = '';
+    if (elStatus === 'full_analytics') dotClass = 'coss-status-dot--full';
+    else if (elStatus === 'seasonal_only') dotClass = 'coss-status-dot--seasonal';
+    else if (elStatus === 'macro_only_sparse') dotClass = 'coss-status-dot--sparse';
+    return {
+      value: sid,
+      label: tSector(sid),
+      badge: elStatus === 'full_analytics' ? 'Full' : elStatus === 'seasonal_only' ? 'S+H' : '',
+      dotClass,
+    };
+  });
+}
+
+function zoomOptions() {
+  return [
+    { value: 3, label: t('controls.zoom3m', null, '3M') },
+    { value: 6, label: t('controls.zoom6m', null, '6M') },
+    { value: 12, label: t('controls.zoom12m', null, '12M') },
+  ];
+}
+
 /* ==========================================================================
-   TAB 1 — Overview (Tidewell Two-Tone Hero + Fanned Photo Deck + Dark Stage)
+   TAB 1 — Overview (Hero + Fanned Deck + mapcn + Kibo Dark Roadmap + Matrix)
    ========================================================================== */
 export function renderOverviewTab(container, state) {
   if (state.loading.bootstrap) {
@@ -104,7 +148,7 @@ export function renderOverviewTab(container, state) {
     ? `${manifest.target_action_year} · ${fetchedCount}/${totalSeries}`
     : `${t('brand.liveBadge')} · ${manifest.target_action_year}`;
 
-  // Interactive 4-Card Fanned Photo Deck (real bespoke WebP photography + live ID regime stickers)
+  // Interactive 4-Card Fanned Photo Deck (with Fancy Components .fancy-tilt)
   const deckSpec = [
     { sec: 'fashion_apparel', img: './assets/photos/sector-fashion.webp', altKey: 'overview.photoAltFashion', altFallback: 'ASEAN linen and fashion textiles', stickerCls: 'sticker--peach' },
     { sec: 'food_beverage', img: './assets/photos/sector-fb.webp', altKey: 'overview.photoAltFb', altFallback: 'Southeast Asian artisan iced coffee', stickerCls: 'sticker--sand' },
@@ -124,7 +168,7 @@ export function renderOverviewTab(container, state) {
       ? `${nextWin.iso_week_start} · ${tCountry('ID')}`
       : tCountry('ID');
     return `
-      <button type="button" class="deck-card" data-action="jump-pair" data-country="ID" data-sector="${esc(item.sec)}">
+      <button type="button" class="deck-card fancy-tilt" data-action="jump-pair" data-country="ID" data-sector="${esc(item.sec)}">
         <img class="deck-card-img" src="${esc(item.img)}" alt="${esc(t(item.altKey, null, item.altFallback))}" loading="eager" decoding="async">
         <span class="deck-card-scrim" aria-hidden="true"></span>
         <span class="sticker ${item.stickerCls}"><span class="sticker-dot" aria-hidden="true"></span>${esc(stickerText)}</span>
@@ -136,37 +180,13 @@ export function renderOverviewTab(container, state) {
     `;
   }).join('');
 
-  // Dark Obsidian Contrast Band: Top Upcoming Action Windows
-  const upcoming = Array.isArray(overview.top_upcoming_windows) ? overview.top_upcoming_windows.slice(0, 6) : [];
+  // Cluster pill in dark band header (if cross-country already loaded)
   const aggCluster = state.data.crossCountry?.clustering?.country_aggregate;
   const clusterPillHtml = (aggCluster && aggCluster.cluster_status === 'ok')
     ? `<span class="dark-stage-cluster-pill">${esc(t('crossCountry.clusteringTitle'))} · k=${formatNumber(aggCluster.k)}</span>`
     : '';
 
-  const darkBandHtml = upcoming.length
-    ? `<div class="dark-stage-grid">
-        ${upcoming.map((w) => {
-          const mod = windowModClass(w.window_type);
-          const confPct = Math.round((w.window_confidence_score || 0) * 100);
-          return `
-            <button type="button" class="dark-window-card" data-action="jump-pair" data-country="${esc(w.iso2)}" data-sector="${esc(w.sector_id)}">
-              <div class="dark-window-top">
-                <span class="sticker sticker--${mod}"><span class="sticker-dot" aria-hidden="true"></span>${esc(tWindowType(w.window_type))}</span>
-                <span class="dark-window-iso">${esc(w.iso2)}</span>
-              </div>
-              <div class="dark-window-sector">${esc(tSector(w.sector_id))}</div>
-              <div class="dark-window-dates">${esc(formatDateShort(w.date_start))} – ${esc(formatDateShort(w.date_end))}</div>
-              <div class="dark-window-foot">
-                <span>${esc(w.iso_week_start)} – ${esc(w.iso_week_end)}</span>
-                <span>${confPct}%</span>
-              </div>
-            </button>
-          `;
-        }).join('')}
-      </div>`
-    : `<p class="dark-stage-sub">${esc(t('overview.noUpcomingWindows'))}</p>`;
-
-  // Airy 11-Country Matrix
+  // Airy 11-Country Matrix with coss ui Segmented Control
   const allCountries = getOrderedCountries();
   const visibleCountries = allCountries.filter((cc) => {
     const tier = String(manifest.countries?.[cc]?.tier || 2);
@@ -235,6 +255,27 @@ export function renderOverviewTab(container, state) {
     `;
   };
 
+  const tierSegmentedHtml = buildSegmentedHtml({
+    ariaLabel: t('controls.tierFilter'),
+    options: [
+      { value: 'all', label: t('controls.tierAll') },
+      { value: '1', label: t('controls.tier1') },
+      { value: '2', label: t('controls.tier2') },
+    ],
+    value: tierFilter,
+    action: 'filter-tier',
+    dataAttr: 'tier',
+  });
+
+  const zoomSegmentedDark = buildSegmentedHtml({
+    ariaLabel: 'Gantt zoom',
+    options: zoomOptions(),
+    value: state.ganttZoom,
+    action: 'set-gantt-zoom',
+    dataAttr: 'zoom',
+    darkTheme: true,
+  });
+
   container.innerHTML = `
     <div class="section-block">
       <section class="editorial-hero">
@@ -275,25 +316,34 @@ export function renderOverviewTab(container, state) {
         </div>
       </section>
 
+      <section class="surface-card mapcn-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">${esc(t('overview.mapTitle', null, 'ASEAN Pulse Map'))}</h2>
+            <p class="chart-subtitle">${esc(t('overview.mapSub', null, 'Click any country.'))}</p>
+          </div>
+        </div>
+        <div id="overview-asean-map"></div>
+      </section>
+
       <section class="dark-stage-band">
         <div class="dark-stage-header">
           <div>
-            <h2 class="dark-stage-title">${esc(t('overview.darkBandTitle', null, t('overview.upcomingTitle')))}</h2>
-            <p class="dark-stage-sub">${esc(t('overview.darkBandSub', null, t('overview.upcomingSubtitle')))}</p>
+            <h2 class="dark-stage-title">${esc(t('overview.roadmapTitle', null, t('overview.darkBandTitle')))}</h2>
+            <p class="dark-stage-sub">${esc(t('overview.roadmapSub', null, t('overview.darkBandSub')))}</p>
           </div>
-          ${clusterPillHtml}
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            ${clusterPillHtml}
+            ${zoomSegmentedDark}
+          </div>
         </div>
-        ${darkBandHtml}
+        <div id="overview-kibo-roadmap"></div>
       </section>
 
       <section class="surface-card">
         <div class="chart-header">
           <h2 class="chart-title">${esc(t('overview.matrixTitle'))}</h2>
-          <div class="pill-group" role="group" aria-label="${esc(t('controls.tierFilter'))}">
-            <button type="button" class="filter-pill" data-action="filter-tier" data-tier="all" aria-pressed="${tierFilter === 'all'}">${esc(t('controls.tierAll'))}</button>
-            <button type="button" class="filter-pill" data-action="filter-tier" data-tier="1" aria-pressed="${tierFilter === '1'}">${esc(t('controls.tier1'))}</button>
-            <button type="button" class="filter-pill" data-action="filter-tier" data-tier="2" aria-pressed="${tierFilter === '2'}">${esc(t('controls.tier2'))}</button>
-          </div>
+          ${tierSegmentedHtml}
         </div>
         ${tier1List.length ? `<div class="asean-matrix">${tier1List.map(buildCountryCard).join('')}</div>` : ''}
         ${tier2List.length ? `
@@ -303,10 +353,51 @@ export function renderOverviewTab(container, state) {
       </section>
     </div>
   `;
+
+  // Hydrate mapcn Interactive ASEAN Map
+  const mapHost = container.querySelector('#overview-asean-map');
+  if (mapHost) {
+    renderAseanMap(mapHost, {
+      manifest,
+      countriesData: state.data.countries,
+      crossCountry: state.data.crossCountry,
+      selectedCountry: state.selectedCountry,
+      onExplore: (iso2) => selectCountryAndSector(iso2, null, true),
+    });
+  }
+
+  // Hydrate Kibo UI Multi-Sector Action Roadmap inside dark obsidian band
+  const roadmapHost = container.querySelector('#overview-kibo-roadmap');
+  if (roadmapHost) {
+    const upcoming = Array.isArray(overview.top_upcoming_windows) ? overview.top_upcoming_windows : [];
+    // Group upcoming windows into unique (iso2, sector_id) lanes (up to 8 clearest lanes)
+    const laneMap = new Map();
+    for (const w of upcoming) {
+      const key = `${w.iso2}::${w.sector_id}`;
+      if (!laneMap.has(key)) {
+        laneMap.set(key, {
+          id: key,
+          label: tSector(w.sector_id),
+          sublabel: `${w.iso2} · ${tCountry(w.iso2)}`,
+          badge: `${Math.round((w.window_confidence_score || 0) * 100)}%`,
+          statusMod: windowModClass(w.window_type),
+          items: [],
+          onClick: () => selectCountryAndSector(w.iso2, w.sector_id, true),
+        });
+      }
+      laneMap.get(key).items.push(w);
+    }
+    renderKiboGantt(roadmapHost, {
+      lanes: [...laneMap.values()].slice(0, 8),
+      zoomMonths: state.ganttZoom,
+      darkTheme: true,
+      emptyText: t('overview.noUpcomingWindows'),
+    });
+  }
 }
 
 /* ==========================================================================
-   TAB 2 — Eksplorator Negara × Sektor (Visual First, Tech in Drawer)
+   TAB 2 — Explorer (coss Combobox + Bklit Area Chart + Kibo Gantt + Drawer)
    ========================================================================== */
 export function renderExplorerTab(container, state) {
   const manifest = state.data.manifest;
@@ -323,36 +414,50 @@ export function renderExplorerTab(container, state) {
 
   const filterBarHtml = `
     <section class="filter-bar">
-      <div class="filter-field">
-        <label class="control-label" for="explorer-country">${esc(t('controls.countryLabel'))}</label>
-        <select id="explorer-country" class="control-select" data-action="change-explorer-country">
-          ${countries.map((code) => {
-            const tier = manifest.countries?.[code]?.tier;
-            return `<option value="${esc(code)}"${code === cc ? ' selected' : ''}>${esc(code)} — ${esc(tCountry(code))} (T${tier})</option>`;
-          }).join('')}
-        </select>
-      </div>
-      <div class="filter-field">
-        <label class="control-label" for="explorer-sector">${esc(t('controls.sectorLabel'))}</label>
-        <select id="explorer-sector" class="control-select" data-action="change-explorer-sector">
-          ${sectors.map((sid) => `<option value="${esc(sid)}"${sid === secId ? ' selected' : ''}>${esc(tSector(sid))}</option>`).join('')}
-        </select>
-      </div>
+      <div class="filter-field" id="explorer-country-cb"></div>
+      <div class="filter-field" id="explorer-sector-cb"></div>
     </section>
   `;
 
+  const hydrateCombos = () => {
+    mountCombobox(container.querySelector('#explorer-country-cb'), {
+      id: 'exp-country',
+      label: t('controls.countryLabel'),
+      items: buildCountryOptions(manifest, countries),
+      value: cc,
+      searchPlaceholder: t('controls.searchCountry', null, 'Search country...'),
+      emptyText: t('controls.noMatches', null, 'No matches'),
+      onSelect: (nextCc) => selectCountryAndSector(nextCc, null, false),
+    });
+    mountCombobox(container.querySelector('#explorer-sector-cb'), {
+      id: 'exp-sector',
+      label: t('controls.sectorLabel'),
+      items: buildSectorOptions(sectors, countryData),
+      value: secId,
+      searchPlaceholder: t('controls.searchSector', null, 'Search sector...'),
+      emptyText: t('controls.noMatches', null, 'No matches'),
+      onSelect: (nextSec) => {
+        state.selectedSector = nextSec;
+        emit('selection');
+      },
+    });
+  };
+
   if (state.loading.country === cc || (!countryData && !state.errors.country)) {
     container.innerHTML = `<div class="section-block">${filterBarHtml}${renderLoadingCard()}</div>`;
+    hydrateCombos();
     return;
   }
   if (state.errors.country && state.errors.country.iso2 === cc) {
     container.innerHTML = `<div class="section-block">${filterBarHtml}${renderErrorCard(state.errors.country.message, 'retry-country')}</div>`;
+    hydrateCombos();
     return;
   }
 
   const sectorObj = countryData?.sectors?.[secId];
   if (!sectorObj) {
     container.innerHTML = `<div class="section-block">${filterBarHtml}<div class="empty-card">${esc(t('states.noData'))}</div></div>`;
+    hydrateCombos();
     return;
   }
 
@@ -380,22 +485,10 @@ export function renderExplorerTab(container, state) {
 
   const macroTilesHtml = `
     <div class="metrics-mini-grid">
-      <div class="metric-tile">
-        <div class="metric-tile-label">${esc(t('tradeMacro.indicators.population'))} (${esc(macro.population?.year ?? '—')})</div>
-        <div class="metric-tile-val">${formatMacroValue('population', macro.population?.value)}</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-tile-label">${esc(t('tradeMacro.indicators.gdpPerCapita'))} (${esc(macro.gdp_per_capita_usd?.year ?? '—')})</div>
-        <div class="metric-tile-val">${formatMacroValue('gdp_per_capita_usd', macro.gdp_per_capita_usd?.value)}</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-tile-label">${esc(t('tradeMacro.indicators.householdConsumption'))} (${esc(macro.household_consumption_usd?.year ?? '—')})</div>
-        <div class="metric-tile-val">${formatMacroValue('household_consumption_usd', macro.household_consumption_usd?.value)}</div>
-      </div>
-      <div class="metric-tile">
-        <div class="metric-tile-label">${esc(t('tradeMacro.indicators.internetUsers'))} (${esc(macro.internet_users_pct?.year ?? '—')})</div>
-        <div class="metric-tile-val">${formatMacroValue('internet_users_pct', macro.internet_users_pct?.value)}</div>
-      </div>
+      <div class="metric-tile"><div class="metric-tile-label">${esc(t('tradeMacro.indicators.population'))} (${esc(macro.population?.year ?? '—')})</div><div class="metric-tile-val">${formatMacroValue('population', macro.population?.value)}</div></div>
+      <div class="metric-tile"><div class="metric-tile-label">${esc(t('tradeMacro.indicators.gdpPerCapita'))} (${esc(macro.gdp_per_capita_usd?.year ?? '—')})</div><div class="metric-tile-val">${formatMacroValue('gdp_per_capita_usd', macro.gdp_per_capita_usd?.value)}</div></div>
+      <div class="metric-tile"><div class="metric-tile-label">${esc(t('tradeMacro.indicators.householdConsumption'))} (${esc(macro.household_consumption_usd?.year ?? '—')})</div><div class="metric-tile-val">${formatMacroValue('household_consumption_usd', macro.household_consumption_usd?.value)}</div></div>
+      <div class="metric-tile"><div class="metric-tile-label">${esc(t('tradeMacro.indicators.internetUsers'))} (${esc(macro.internet_users_pct?.year ?? '—')})</div><div class="metric-tile-val">${formatMacroValue('internet_users_pct', macro.internet_users_pct?.value)}</div></div>
     </div>
   `;
 
@@ -421,17 +514,13 @@ export function renderExplorerTab(container, state) {
               <p class="honesty-desc">${esc(t('honestyGate.lockSubtitleSparse', { country: tCountry(cc), sector: tSector(secId) }))}</p>
             </div>
           </div>
-          <div class="honesty-reasons">
-            ${reasons.map((r) => `<span class="honesty-reason-pill">${esc(t(`honestyGate.reasons.${r}`, null, r))}</span>`).join('')}
-          </div>
+          <div class="honesty-reasons">${reasons.map((r) => `<span class="honesty-reason-pill">${esc(t(`honestyGate.reasons.${r}`, null, r))}</span>`).join('')}</div>
           ${macroTilesHtml}
           <div class="honesty-actions">
-            <button type="button" class="btn btn-primary" data-action="go-trade-sector" data-sector="${esc(secId)}">
-              ${esc(t('nav.tradeMacroShort', null, t('nav.tradeMacro')))} →
-            </button>
+            <button type="button" class="btn btn-primary" data-action="go-trade-sector" data-sector="${esc(secId)}">${esc(t('nav.tradeMacroShort', null, t('nav.tradeMacro')))} →</button>
           </div>
           <details class="tech-drawer">
-            <summary>${esc(t('overview.techDetailsToggle', null, 'Detail teknis'))}</summary>
+            <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
             <div class="tech-drawer-body">
               <div class="metrics-mini-grid">
                 <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.validWeeks'))}</div><div class="metric-tile-val">${formatNumber(gate.n_valid_weeks)}</div></div>
@@ -443,6 +532,7 @@ export function renderExplorerTab(container, state) {
         </article>
       </div>
     `;
+    hydrateCombos();
     return;
   }
 
@@ -454,6 +544,26 @@ export function renderExplorerTab(container, state) {
       <span>${esc(t(`charts.layers.${k}`))}</span>
     </button>
   `).join('');
+
+  const rangeSegmentedHtml = buildSegmentedHtml({
+    ariaLabel: 'Time range',
+    options: [
+      { value: '1y', label: t('controls.range1y', null, '1Y') },
+      { value: '3y', label: t('controls.range3y', null, '3Y') },
+      { value: '5y', label: t('controls.range5y', null, '5Y') },
+    ],
+    value: state.chartRange,
+    action: 'set-chart-range',
+    dataAttr: 'range',
+  });
+
+  const zoomSegmentedHtml = buildSegmentedHtml({
+    ariaLabel: 'Gantt zoom',
+    options: zoomOptions(),
+    value: state.ganttZoom,
+    action: 'set-gantt-zoom',
+    dataAttr: 'zoom',
+  });
 
   const aw = sectorObj.action_windows;
   const windowsCardsHtml = (aw && Array.isArray(aw.windows) && aw.windows.length > 0)
@@ -493,7 +603,6 @@ export function renderExplorerTab(container, state) {
       <div class="metric-tile"><div class="metric-tile-label">Spikes</div><div class="metric-tile-val">${formatNumber(metrics.spike_count)}</div></div>
     </div>
   `;
-
   if (fc) {
     const m26 = fc.cv_metrics?.h1_26 || {};
     const m13 = fc.cv_metrics?.h1_13 || {};
@@ -516,7 +625,6 @@ export function renderExplorerTab(container, state) {
   } else if (status === 'seasonal_only') {
     techDrawerBodyHtml += `<p class="chart-subtitle">${esc(t('honestyGate.lockSubtitleSeasonal'))}</p>`;
   }
-
   techDrawerBodyHtml += `
     <div style="padding-top:var(--space-2);border-top:1px solid var(--border-subtle);">${macroTilesHtml}</div>
     <p class="chart-footnote">${esc(t('explorer.trendsCaveat'))} ${esc(t('explorer.decompositionIdentityNote'))}</p>
@@ -528,42 +636,80 @@ export function renderExplorerTab(container, state) {
       ${statusHeaderHtml}
 
       <article class="chart-card">
-        <div class="chart-header">
-          <h2 class="chart-title">${esc(t('charts.titles.decompForecast'))}</h2>
-          <div class="layer-chips" role="group" aria-label="${esc(t('charts.legend'))}">${layerChipsHtml}</div>
+        <div class="bklit-chart-header">
+          <div>
+            <h2 class="chart-title">${esc(t('charts.titles.decompForecast'))}</h2>
+            <div class="bklit-readout" id="explorer-bklit-readout"></div>
+          </div>
+          ${rangeSegmentedHtml}
         </div>
+        <div class="layer-chips" id="explorer-layer-legend" role="group" aria-label="${esc(t('charts.legend'))}">${layerChipsHtml}</div>
         <div class="chart-stage" id="explorer-decomp-chart"></div>
       </article>
 
       <article class="chart-card">
         <div class="chart-header">
           <h2 class="chart-title">${esc(t('windows.sectionTitle'))}</h2>
-          <div class="gantt-legend">
-            <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--prep"></span>${esc(t('windows.types.launch_prep'))}</span>
-            <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--surge"></span>${esc(t('windows.types.peak_surge'))}</span>
-            <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--cooldown"></span>${esc(t('windows.types.cooldown_validation'))}</span>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <div class="gantt-legend">
+              <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--prep"></span>${esc(t('windows.types.launch_prep'))}</span>
+              <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--surge"></span>${esc(t('windows.types.peak_surge'))}</span>
+              <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--cooldown"></span>${esc(t('windows.types.cooldown_validation'))}</span>
+            </div>
+            ${zoomSegmentedHtml}
           </div>
         </div>
-        <div id="explorer-gantt-chart"></div>
+        <div id="explorer-kibo-gantt"></div>
         ${windowsCardsHtml}
       </article>
 
       <details class="tech-drawer">
-        <summary>${esc(t('overview.techDetailsToggle', null, 'Detail teknis & metodologi'))}</summary>
+        <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
         <div class="tech-drawer-body">${techDrawerBodyHtml}</div>
       </details>
     </div>
   `;
 
-  const decompEl = container.querySelector('#explorer-decomp-chart');
-  if (decompEl) renderDecompForecastChart(decompEl, sectorObj, state.chartLayers);
+  hydrateCombos();
 
-  const ganttEl = container.querySelector('#explorer-gantt-chart');
-  if (ganttEl) renderActionGantt(ganttEl, sectorObj.action_windows);
+  const decompEl = container.querySelector('#explorer-decomp-chart');
+  const readoutEl = container.querySelector('#explorer-bklit-readout');
+  const legendEl = container.querySelector('#explorer-layer-legend');
+  if (decompEl) {
+    renderDecompForecastChart(decompEl, sectorObj, state.chartLayers, {
+      range: state.chartRange,
+      readoutHost: readoutEl,
+    });
+    bindLegendHoverDimming(legendEl, decompEl);
+  }
+
+  const ganttEl = container.querySelector('#explorer-kibo-gantt');
+  if (ganttEl && aw && Array.isArray(aw.windows) && aw.windows.length > 0) {
+    const ranks = [...new Set(aw.windows.map((w) => w.peak_rank))].sort((a, b) => a - b);
+    const lanes = ranks.map((r) => {
+      const items = aw.windows.filter((w) => w.peak_rank === r);
+      const peak = items.find((w) => w.window_type === 'peak_surge') || items[0];
+      return {
+        id: `rank-${r}`,
+        label: r === 1 ? t('windows.primaryPeak') : t('windows.secondaryPeak'),
+        sublabel: peak ? `${peak.iso_week_start}` : '',
+        badge: peak ? formatPct(peak.expected_lift_pct, 0, true) : '',
+        statusMod: windowModClass(peak?.window_type),
+        items,
+      };
+    });
+    renderKiboGantt(ganttEl, {
+      lanes,
+      zoomMonths: state.ganttZoom,
+      darkTheme: state.theme === 'dark',
+    });
+  } else if (ganttEl) {
+    ganttEl.innerHTML = `<div class="empty-card"><p>${esc(t('windows.emptyEvergreen'))}</p></div>`;
+  }
 }
 
 /* ==========================================================================
-   TAB 3 — Pola Lintas Negara
+   TAB 3 — Cross-Country (coss Combobox + Cluster + Heatmap + CCF Profile)
    ========================================================================== */
 export function renderCrossCountryTab(container, state) {
   if (state.loading.crossCountry) {
@@ -611,14 +757,12 @@ export function renderCrossCountryTab(container, state) {
         ${groups.map((grp, i) => `
           <div class="cluster-card">
             <strong style="font-size:var(--text-sm);color:var(--brand-primary);">Cluster ${i + 1}</strong>
-            <div class="cluster-members">
-              ${(grp.members || grp.countries || []).map((m) => `<span class="cluster-member-chip">${esc(m)} · ${esc(tCountry(m))}</span>`).join('')}
-            </div>
+            <div class="cluster-members">${(grp.members || grp.countries || []).map((m) => `<span class="cluster-member-chip">${esc(m)} · ${esc(tCountry(m))}</span>`).join('')}</div>
           </div>
         `).join('')}
       </div>
       <details class="tech-drawer">
-        <summary>${esc(t('overview.techDetailsToggle', null, 'Detail teknis'))}</summary>
+        <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
         <div class="tech-drawer-body">
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <span class="trait-chip">k = <strong>${formatNumber(clusterObj.k)}</strong></span>
@@ -687,13 +831,7 @@ export function renderCrossCountryTab(container, state) {
       <section class="surface-card">
         <div class="chart-header">
           <h2 class="chart-title">${esc(t('crossCountry.clusteringTitle'))}</h2>
-          <div class="filter-field" style="min-width:200px;">
-            <label class="sr-only" for="cluster-mode-select">${esc(t('crossCountry.clusterModeLabel'))}</label>
-            <select id="cluster-mode-select" class="control-select" data-action="change-cluster-mode">
-              <option value="country_aggregate"${state.clusterMode === 'country_aggregate' ? ' selected' : ''}>${esc(t('crossCountry.countryAggregate'))}</option>
-              ${sectors.map((sid) => `<option value="${esc(sid)}"${state.clusterMode === sid ? ' selected' : ''}>${esc(tSector(sid))}</option>`).join('')}
-            </select>
-          </div>
+          <div style="min-width:220px;" id="cluster-mode-cb"></div>
         </div>
         ${clusterBodyHtml}
       </section>
@@ -702,9 +840,7 @@ export function renderCrossCountryTab(container, state) {
         <article class="chart-card">
           <div class="chart-header">
             <h2 class="chart-title">${esc(t('crossCountry.leadLagTitle'))}</h2>
-            <button type="button" class="filter-pill" data-action="toggle-fdr-only" aria-pressed="${state.leadLagSigOnly}">
-              ${esc(t('crossCountry.significantOnly'))}
-            </button>
+            <button type="button" class="filter-pill" data-action="toggle-fdr-only" aria-pressed="${state.leadLagSigOnly}">${esc(t('crossCountry.significantOnly'))}</button>
           </div>
           ${heatmapHtml}
         </article>
@@ -735,6 +871,21 @@ export function renderCrossCountryTab(container, state) {
     </div>
   `;
 
+  mountCombobox(container.querySelector('#cluster-mode-cb'), {
+    id: 'cluster-mode',
+    items: [
+      { value: 'country_aggregate', label: t('crossCountry.countryAggregate'), badge: 'ASEAN' },
+      ...buildSectorOptions(sectors),
+    ],
+    value: state.clusterMode,
+    searchPlaceholder: t('controls.searchSector', null, 'Search sector...'),
+    emptyText: t('controls.noMatches', null, 'No matches'),
+    onSelect: (val) => {
+      state.clusterMode = val;
+      emit('clusterMode');
+    },
+  });
+
   if (selectedPair) {
     const ccfEl = container.querySelector('#ccf-profile-chart');
     if (ccfEl) renderCcfBarChart(ccfEl, selectedPair);
@@ -742,7 +893,7 @@ export function renderCrossCountryTab(container, state) {
 }
 
 /* ==========================================================================
-   TAB 4 — Makro & Perdagangan
+   TAB 4 — Trade & Macro (coss Combobox + UN Comtrade + World Bank WDI)
    ========================================================================== */
 export function renderTradeMacroTab(container, state) {
   if (state.loading.tradeMacro) {
@@ -825,12 +976,7 @@ export function renderTradeMacroTab(container, state) {
   container.innerHTML = `
     <div class="section-block">
       <section class="filter-bar">
-        <div class="filter-field">
-          <label class="control-label" for="trade-sector-select">${esc(t('controls.sectorLabel'))}</label>
-          <select id="trade-sector-select" class="control-select" data-action="change-trade-sector">
-            ${sectorIds.map((sid) => `<option value="${esc(sid)}"${sid === secId ? ' selected' : ''}>${esc(tSector(sid))}</option>`).join('')}
-          </select>
-        </div>
+        <div class="filter-field" id="trade-sector-cb"></div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
           <span class="trade-mode-badge trade-mode--${modeClass}">${esc(t(`tradeMacro.tradeModes.${tradeMode}`))}</span>
           ${(comSec.hs_codes || []).length ? `<span class="trait-chip">HS ${(comSec.hs_codes || []).map(esc).join(', ')}</span>` : ''}
@@ -865,10 +1011,27 @@ export function renderTradeMacroTab(container, state) {
       </section>
     </div>
   `;
+
+  mountCombobox(container.querySelector('#trade-sector-cb'), {
+    id: 'trade-sec',
+    label: t('controls.sectorLabel'),
+    items: sectorIds.map((sid) => ({
+      value: sid,
+      label: tSector(sid),
+      badge: tm.comtrade_sectors?.[sid]?.trade_mode === 'not_applicable' ? 'N/A' : (tm.comtrade_sectors?.[sid]?.trade_mode === 'proxy_only' ? 'Proxy' : 'HS'),
+    })),
+    value: secId,
+    searchPlaceholder: t('controls.searchSector', null, 'Search sector...'),
+    emptyText: t('controls.noMatches', null, 'No matches'),
+    onSelect: (val) => {
+      state.tradeSector = val;
+      emit('tradeSector');
+    },
+  });
 }
 
 /* ==========================================================================
-   TAB 5 — Metodologi & Validasi (Clean Cards + Technical Drawer)
+   TAB 5 — Methodology & Retail Validation (Clean Cards + Technical Drawer)
    ========================================================================== */
 export function renderMethodologyTab(container, state) {
   const manifest = state.data.manifest;
@@ -968,7 +1131,7 @@ export function renderMethodologyTab(container, state) {
       </section>
 
       <details class="tech-drawer">
-        <summary>${esc(t('overview.techDetailsToggle', null, 'Detail teknis & kesegaran data'))}</summary>
+        <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
         <div class="tech-drawer-body">
           <div class="split-6-6">
             <div class="data-table-wrap">
