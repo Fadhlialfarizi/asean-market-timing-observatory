@@ -1,150 +1,203 @@
 /* ==========================================================================
    ASEAN Market Timing Observatory — Design Tokens
-   Visual Direction: Nusantara & ASEAN Maritime Trade Observatory
-   WCAG 2.2 AA Verified (Text >= 4.5:1, UI Components >= 3:1)
+   Visual Direction: Tidewell Editorial Minimalist (Warm Alabaster, Pastel
+   Editorial Accents, Obsidian Contrast Band, Local Inter Variable Font)
+   WCAG 2.2 AA Verified (Normal Text >= 4.5:1, Large Text & UI >= 3.0:1)
    ========================================================================== */
+
+/* --- 0. Local Self-Hosted Inter Variable Font (Zero CDN, Latin + Vietnamese) --- */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
 
-  /* --- 1. Surfaces & Canvas (Editorial Warm Paper) --- */
-  --bg-canvas: #F7F5EE;         /* Crisp Warm Alabaster */
-  --bg-surface: #FFFFFF;        /* Pure Ivory elevated cards */
-  --bg-elevated: #FFFDF8;       /* Subtle warm highlight surface */
-  --bg-subtle: #EFECE2;         /* Recessed wells, table headers, tracks */
-  --bg-inset: #E8E4D8;          /* Deep inset track / muted control fill */
-  --bg-topbar: rgba(247, 245, 238, 0.94);
+  /* --- 1. Tidewell Core Surfaces (Warm Alabaster Linen & Pure Ivory) --- */
+  --bg-canvas: #F1ECEA;                   /* Warm alabaster linen */
+  --bg-surface: #FBF9F8;                  /* Soft elevated ivory card */
+  --bg-surface-pure: #FFFFFF;             /* Pure paper highlight */
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #E8E1DD;                   /* Warm taupe recessed wells */
+  --bg-inset: #E1D9D4;                    /* Tracks & quiet pills */
+  --bg-topbar: rgba(241, 236, 234, 0.84); /* Floating frosted linen header */
 
-  /* --- 2. Borders & Hairlines --- */
-  --border-subtle: #EBE7DC;
-  --border-default: #E3DFD3;    /* Subtle Sandstone border */
-  --border-strong: #C9C3B2;     /* Emphasized dividers & inputs */
-  --border-dashed: #9C9488;     /* Tier 2 / Sparse honesty boundary (>= 3:1 UI) */
+  /* Tidewell Obsidian Contrast Band (Always dark spotlight stage) */
+  --bg-dark-stage: #12141B;
+  --bg-dark-card: #1A1D27;
+  --bg-dark-card-hover: #212532;
+  --border-dark-subtle: rgba(255, 255, 255, 0.10);
+  --border-dark-strong: rgba(255, 255, 255, 0.20);
+  --ink-dark-primary: #FFFFFF;
+  --ink-dark-secondary: #D4D6E0;
+  --ink-dark-muted: #A0A3B0;              /* 6.65:1 on #1A1D27 */
 
-  /* --- 3. Typography Ink Hierarchy --- */
-  --ink-primary: #121B1A;       /* Deep Archipelago Ink (15.8:1 on canvas) */
-  --ink-secondary: #3D4D4A;     /* Editorial slate-teal (8.0:1 on canvas) */
-  --ink-muted: #556460;         /* Metadata & captions (5.7:1 on canvas) */
-  --ink-inverse: #FFFFFF;       /* On dark brand fills */
+  /* --- 2. Hairlines & Inner Light Catch --- */
+  --border-subtle: rgba(31, 36, 48, 0.07);
+  --border-default: rgba(31, 36, 48, 0.11);
+  --border-strong: rgba(31, 36, 48, 0.22);
+  --border-dashed: #8E8782;               /* Subtle honest Tier 2 dashed boundary */
+  --hairline-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
 
-  /* --- 4. Brand Identity (Archipelago Emerald & Sea-Teal) --- */
-  --brand-primary: #0A4F4B;     /* Deep Archipelago Emerald-Teal (9.4:1 on white) */
-  --brand-primary-soft: #E3F2F0;/* Soft teal tint for active pills */
-  --brand-primary-border: #99D1CA;
-  --brand-accent: #0F766E;      /* Luminous Sea-Teal interactive accent (5.4:1) */
-  --brand-accent-hover: #115E59;/* Hover state (7.4:1) */
-  --brand-accent-active: #0D4B47;
-  --focus-ring: #0F766E;
-  --focus-ring-offset: #F7F5EE;
+  /* --- 3. Ink Hierarchy --- */
+  --ink-primary: #1F2430;                 /* Deep ink (13.5:1 on canvas) */
+  --ink-secondary: #5B5A62;               /* Editorial slate-taupe (5.8:1 on canvas) */
+  --ink-muted: #5F5B61;                   /* Quiet metadata (5.6:1 on canvas) */
+  --ink-display-muted: #7C747A;           /* Two-tone editorial hero <span class="g"> (3.9:1 large AA) */
+  --ink-inverse: #FFFFFF;
 
-  /* --- 5. Action Window Semantic Colors (Colorblind-Safe & Vivid) --- */
-  /* 5a. Launch / Prep Window (Rich Marigold-Amber) */
-  --win-prep-text: #92400E;     /* 6.2:1 on #FEF3C7, 6.8:1 on #FFFFFF */
-  --win-prep-stroke: #C2640A;   /* Rich Marigold-Amber stroke/icon */
-  --win-prep-soft: #FEF3C7;     /* Warm marigold wash */
-  --win-prep-border: #F59E0B;
-  --win-prep-bar: #F59E0B;      /* Vivid Gantt ribbon bar */
-  --win-prep-bar-ink: #291603;  /* 8.0:1 on #F59E0B */
+  /* --- 4. Tidewell Raw Editorial Pastel Palette --- */
+  --sky1: #C0C9D9;
+  --sky2: #EFCEBE;
+  --peach: #DDAD95;
+  --lav: #B0AEC6;
+  --harbour: #7DA3BB;
+  --sand: #EBC9AE;
+  --rose: #BF9FA5;
+  --slate: #4C6165;
+  --ice: #BAD9E6;
 
-  /* 5b. Peak Surge Window (Electric Vermilion-Coral) */
-  --win-surge-text: #BE123C;    /* 5.2:1 on #FFE4E6, 6.3:1 on #FFFFFF */
-  --win-surge-stroke: #BE123C;
-  --win-surge-soft: #FFE4E6;    /* Coral wash */
-  --win-surge-border: #FB7185;
-  --win-surge-bar: #E11D48;     /* Vivid Gantt ribbon bar */
-  --win-surge-bar-ink: #FFFFFF; /* 4.8:1 on #E11D48 */
+  /* Interactive Brand Accent (Deep Maritime Slate + Obsidian Squircle CTA) */
+  --brand-primary: #1F2430;               /* Obsidian squircle CTA & active ink */
+  --brand-primary-hover: #31384A;
+  --brand-primary-soft: #E5ECEC;          /* Quiet harbour-slate wash */
+  --brand-primary-border: #B3C6C9;
+  --brand-accent: #355358;                /* AA-verified deep Tidewell slate (7.5:1 on surface) */
+  --brand-accent-hover: #263E42;
+  --brand-accent-active: #1C2F32;
+  --focus-ring: #355358;
+  --focus-ring-offset: #F1ECEA;
 
-  /* 5c. Cool-Down / Validation Window (Deep Maritime Cobalt) */
-  --win-cool-text: #1D4ED8;     /* 5.6:1 on #DBEAFE, 6.7:1 on #FFFFFF */
-  --win-cool-stroke: #1D4ED8;
-  --win-cool-soft: #DBEAFE;     /* Maritime cobalt wash */
-  --win-cool-border: #60A5FA;
-  --win-cool-bar: #2563EB;      /* Vivid Gantt ribbon bar */
-  --win-cool-bar-ink: #FFFFFF;  /* 5.1:1 on #2563EB */
+  /* Tidewell Rotated Pastel Sticker Tokens (Always >= 9.5:1 ink contrast) */
+  --sticker-ink: #1F2430;
+  --sticker-peach: #EFCEBE;
+  --sticker-sand: #EBC9AE;
+  --sticker-ice: #BAD9E6;
+  --sticker-lav: #DCD9EA;
+  --sticker-rose: #F2D6DC;
+  --sticker-sky: #D5DCE8;
 
-  /* --- 6. Market Regime Semantic Colors --- */
-  --regime-growth-text: #047857;   /* Forest Jade (4.8:1 on soft, 5.5:1 on white) */
-  --regime-growth-soft: #D1FAE5;
-  --regime-growth-border: #34D399;
+  /* --- 5. Action Window Semantic Colors (Tidewell Pastel-Editorial, AA Verified) --- */
+  /* 5a. Launch / Prep Window (Warm Peach-Terracotta) */
+  --win-prep-soft: #F5E2D3;
+  --win-prep-text: #7A4121;               /* 6.5:1 on #F5E2D3, 7.6:1 on #FBF9F8 */
+  --win-prep-stroke: #C2744B;
+  --win-prep-border: #E2BBA0;
+  --win-prep-bar: #D98C64;
+  --win-prep-bar-ink: #1F2430;            /* 5.8:1 on #D98C64 */
 
-  --regime-seasonal-text: #3730A3; /* Royal Indigo-Blue (8.2:1 on soft) */
-  --regime-seasonal-soft: #E0E7FF;
-  --regime-seasonal-border: #818CF8;
+  /* 5b. Peak Surge Window (Editorial Rose-Crimson) */
+  --win-surge-soft: #F7DFE3;
+  --win-surge-text: #992D3F;              /* 6.0:1 on #F7DFE3, 7.1:1 on #FBF9F8 */
+  --win-surge-stroke: #C94B5E;
+  --win-surge-border: #E6B1BA;
+  --win-surge-bar: #C94B5E;
+  --win-surge-bar-ink: #FFFFFF;           /* 4.8:1 on #C94B5E */
 
-  --regime-hype-text: #B91C1C;     /* Vivid Terracotta-Crimson (5.3:1 on soft) */
-  --regime-hype-soft: #FEE2E2;
-  --regime-hype-border: #F87171;
+  /* 5c. Cool-Down / Validation Window (Harbour Ice-Blue) */
+  --win-cool-soft: #E1EFF6;
+  --win-cool-text: #225372;               /* 6.9:1 on #E1EFF6, 7.7:1 on #FBF9F8 */
+  --win-cool-stroke: #5588A8;
+  --win-cool-border: #B3D2E2;
+  --win-cool-bar: #5588A8;
+  --win-cool-bar-ink: #0B151C;            /* 4.8:1 on #5588A8 */
 
-  --regime-stable-text: #334155;   /* Slate Teal (9.4:1 on soft) */
-  --regime-stable-soft: #F1F5F9;
-  --regime-stable-border: #94A3B8;
+  /* --- 6. Market Regime Semantic Colors (AA Verified) --- */
+  --regime-growth-soft: #E1ECEB;
+  --regime-growth-text: #25474A;          /* 8.3:1 on #E1ECEB */
+  --regime-growth-border: #A8C5C3;
+  --regime-growth-stroke: #3F6A6E;
+
+  --regime-seasonal-soft: #EAE8F4;
+  --regime-seasonal-text: #433E68;        /* 8.1:1 on #EAE8F4 */
+  --regime-seasonal-border: #C1BDDB;
+  --regime-seasonal-stroke: #6E689B;
+
+  --regime-hype-soft: #F7DFE3;
+  --regime-hype-text: #992D3F;            /* 6.0:1 on #F7DFE3 */
+  --regime-hype-border: #E6B1BA;
+
+  --regime-stable-soft: #E6EBF3;
+  --regime-stable-text: #334155;          /* 8.6:1 on #E6EBF3 */
+  --regime-stable-border: #BFCADD;
 
   /* --- 7. Tier 2 / Sparse Honesty & Freshness States --- */
-  --sparse-text: #57534E;          /* Warm Ochre-Slate (7.0:1 on #F5F5F4) */
-  --sparse-soft: #F5F5F4;
-  --sparse-border: #A8A29E;
+  --sparse-soft: #EAE5E1;
+  --sparse-text: #4D4947;                 /* 7.0:1 on #EAE5E1 */
+  --sparse-border: #ABA39E;
 
-  --fresh-text: #065F46;
-  --fresh-soft: #DCFCE7;
-  --fresh-dot: #10B981;
+  --fresh-soft: #E1ECEB;
+  --fresh-text: #25474A;
+  --fresh-dot: #3F8B7A;
 
-  --stale-text: #92400E;
-  --stale-soft: #FEF3C7;
-  --stale-dot: #D97706;
+  --stale-soft: #F5E2D3;
+  --stale-text: #7A4121;
+  --stale-dot: #C97A42;
 
-  --cached-text: #475569;
-  --cached-soft: #E2E8F0;
-  --cached-dot: #64748B;
+  --cached-soft: #E6EBF3;
+  --cached-text: #334155;
+  --cached-dot: #6B7B90;
 
-  --danger-text: #991B1B;
-  --danger-soft: #FEE2E2;
-  --danger-dot: #DC2626;
+  --danger-soft: #F7DFE3;
+  --danger-text: #992D3F;
+  --danger-dot: #C94B5E;
 
-  /* Translation Transparency Banner */
-  --notice-bg: #FFFBEB;
-  --notice-border: #E6C775;
-  --notice-text: #78350F;          /* 8.3:1 on #FFFBEB */
+  /* Quiet Translation Transparency Banner */
+  --notice-bg: #F6ECE4;
+  --notice-border: #E2CBB9;
+  --notice-text: #6B3C22;                 /* 7.8:1 on #F6ECE4 */
 
-  /* --- 8. Interactive Chart Series Tokens --- */
-  --chart-observed: #1E293B;       /* Crisp dark charcoal-slate line */
-  --chart-trend: #0A4F4B;          /* Deep Archipelago Emerald-Teal */
-  --chart-seasonal: #3730A3;       /* Royal Indigo-Blue */
-  --chart-holiday: #C2640A;        /* Rich Marigold-Amber */
-  --chart-forecast: #E11D48;       /* Electric Vermilion-Coral */
-  --chart-band-80: rgba(225, 29, 72, 0.22);
-  --chart-band-95: rgba(225, 29, 72, 0.10);
-  --chart-peak-100: #B45309;       /* Historical 100 reference line */
-  --chart-grid: #E6E2D6;
-  --chart-axis: #556460;
-  --chart-crosshair: #0F766E;
-  --chart-export: #0F766E;         /* ID -> ASEAN bilateral export bar */
-  --chart-import: #1D4ED8;         /* Partner world import bar */
-  --chart-lead-pos: #0F766E;       /* Partner leads ID (+lag) */
-  --chart-lead-neg: #C2640A;       /* Partner lags ID (-lag) */
-  --chart-fdr-ring: #121B1A;       /* High-contrast BH-FDR significance ring */
+  /* --- 8. Interactive Chart Series Tokens (Harmonious Tidewell Editorial) --- */
+  --chart-observed: #1F2430;              /* Crisp primary obsidian ink */
+  --chart-trend: #3F6A6E;                 /* Calm Tidewell slate-jade */
+  --chart-seasonal: #6E689B;              /* Muted editorial lavender-indigo */
+  --chart-holiday: #C2744B;               /* Warm peach-ochre holiday impulse */
+  --chart-forecast: #C94B5E;              /* Editorial rose-crimson forecast */
+  --chart-band-80: rgba(201, 75, 94, 0.20);
+  --chart-band-95: rgba(201, 75, 94, 0.09);
+  --chart-peak-100: #9C5A34;              /* Historical 100 reference line */
+  --chart-grid: rgba(31, 36, 48, 0.08);
+  --chart-axis: #5F5B61;
+  --chart-crosshair: #3F6A6E;
+  --chart-export: #3F6A6E;                /* ID -> ASEAN bilateral export bar */
+  --chart-import: #5588A8;                /* Partner world import bar */
+  --chart-lead-pos: #3F6A6E;              /* Partner leads ID (+lag) */
+  --chart-lead-neg: #C2744B;              /* Partner lags ID (-lag) */
+  --chart-fdr-ring: #1F2430;              /* Crisp BH-FDR significance ring */
 
-  /* --- 9. Typography System --- */
-  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  /* Active UI body font (overridden per non-Latin [lang] below) */
+  /* --- 9. Typography System (Single-Family Inter Variable + Tabular Nums) --- */
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-ui: var(--font-sans);
 
-  /* Type Scale (Fluid + Editorial Contrast) */
-  --text-xs: 0.75rem;              /* 12px */
-  --text-sm: 0.875rem;             /* 14px */
-  --text-base: 0.9375rem;          /* 15px */
-  --text-md: 1.0625rem;            /* 17px */
-  --text-lg: 1.25rem;              /* 20px */
-  --text-xl: 1.5rem;               /* 24px */
-  --text-2xl: clamp(1.625rem, 2.8vw, 2.375rem);
-  --text-kpi: clamp(1.5rem, 2.4vw, 2.125rem);
+  /* Calm Editorial Type Scale */
+  --text-xs: 0.75rem;                     /* 12px */
+  --text-sm: 0.875rem;                    /* 14px */
+  --text-base: 0.9375rem;                 /* 15px */
+  --text-md: 1.0625rem;                   /* 17px */
+  --text-lg: 1.25rem;                     /* 20px */
+  --text-xl: clamp(1.35rem, 2.2vw, 1.65rem);
+  --text-2xl: clamp(2rem, 4.6vw, 3.35rem);
+  --text-kpi: clamp(1.65rem, 2.8vw, 2.35rem);
 
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-display: 540;                  /* Calm Tidewell 500-560 display weight */
+  --weight-semibold: 600;
+
+  --tracking-display: -0.032em;
+  --tracking-heading: -0.022em;
+  --tracking-tight: -0.012em;
+
+  --leading-hero: 1.06;
   --leading-tight: 1.18;
   --leading-snug: 1.35;
   --leading-normal: 1.55;
-  --leading-relaxed: 1.65;
 
   /* --- 10. Spacing Scale (0.25rem / 4px increments) --- */
   --space-1: 0.25rem;   /* 4px */
@@ -156,156 +209,172 @@
   --space-8: 2rem;      /* 32px */
   --space-10: 2.5rem;   /* 40px */
   --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
 
-  /* --- 11. Radii (Disciplined Editorial Geometry) --- */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* --- 11. Organic Tidewell Radii (Soft, Non-Rigid Geometry) --- */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
   --radius-pill: 9999px;
 
-  /* --- 12. Elevation & Shadows (Restrained, Flat-First) --- */
-  --shadow-xs: 0 1px 2px rgba(18, 27, 26, 0.05);
-  --shadow-sm: 0 2px 6px rgba(18, 27, 26, 0.06), 0 1px 2px rgba(18, 27, 26, 0.04);
-  --shadow-md: 0 8px 20px rgba(18, 27, 26, 0.08), 0 2px 6px rgba(18, 27, 26, 0.04);
-  --shadow-tooltip: 0 10px 26px rgba(10, 26, 25, 0.16), 0 2px 6px rgba(10, 26, 25, 0.08);
+  /* --- 12. Soft Airy Elevation (No Harsh Box Shadows) --- */
+  --shadow-xs: 0 1px 2px rgba(31, 36, 48, 0.04);
+  --shadow-sm: 0 4px 16px rgba(31, 36, 48, 0.05), 0 1px 2px rgba(31, 36, 48, 0.03);
+  --shadow-md: 0 14px 36px rgba(31, 36, 48, 0.09), 0 2px 8px rgba(31, 36, 48, 0.04);
+  --shadow-deck: 0 18px 40px rgba(31, 36, 48, 0.14), 0 4px 10px rgba(31, 36, 48, 0.06);
+  --shadow-tooltip: 0 14px 32px rgba(18, 20, 27, 0.16), 0 2px 6px rgba(18, 20, 27, 0.08);
 
-  /* --- 13. Motion & Easing --- */
+  /* --- 13. Smooth Organic Motion --- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --dur-fast: 140ms;
-  --dur-base: 220ms;
-  --dur-slow: 360ms;
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
 
   /* --- 14. Layout & Z-Index --- */
-  --container-max: 1320px;
-  --topbar-height: 60px;
+  --container-max: 1240px;
+  --topbar-height: 64px;
   --z-base: 1;
   --z-sticky: 20;
+  --z-disclaimer: 30;
   --z-topbar: 40;
   --z-tooltip: 60;
-  --z-disclaimer: 30;
 }
 
 /* ==========================================================================
-   Dark Theme — Deep Maritime Chart Mode ([data-theme="dark"])
-   High-contrast nautical obsidian-teal surfaces (Zero neon purple slop)
+   Dark Theme — Tidewell Obsidian Night Mode ([data-theme="dark"])
+   Clean charcoal-obsidian surfaces (#12141B / #1A1D27), crisp white ink,
+   pastel-editorial accents — zero neon purple slop
    ========================================================================== */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #0B1414;
-  --bg-surface: #111E1E;
-  --bg-elevated: #172928;
-  --bg-subtle: #152423;
-  --bg-inset: #0E1919;
-  --bg-topbar: rgba(11, 20, 20, 0.92);
+  --bg-canvas: #12141B;
+  --bg-surface: #1A1D27;
+  --bg-surface-pure: #202430;
+  --bg-elevated: #222633;
+  --bg-subtle: #1F232F;
+  --bg-inset: #161922;
+  --bg-topbar: rgba(18, 20, 27, 0.86);
 
-  --border-subtle: #1C2E2D;
-  --border-default: #243B39;
-  --border-strong: #375754;
-  --border-dashed: #6D7773;
+  --bg-dark-stage: #171A24;
+  --bg-dark-card: #202432;
+  --bg-dark-card-hover: #272C3D;
 
-  --ink-primary: #F2EFE6;       /* 14.5:1 on #111E1E */
-  --ink-secondary: #B8C7C4;     /* 9.5:1 on #111E1E */
-  --ink-muted: #8FA6A2;         /* 6.4:1 on #111E1E */
-  --ink-inverse: #071716;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-dashed: rgba(255, 255, 255, 0.28);
+  --hairline-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 
-  --brand-primary: #2DD4BF;     /* Luminous Seafoam-Teal (9.1:1 on #111E1E) */
-  --brand-primary-soft: rgba(45, 212, 191, 0.14);
-  --brand-primary-border: rgba(45, 212, 191, 0.38);
-  --brand-accent: #14B8A6;
-  --brand-accent-hover: #2DD4BF;
-  --brand-accent-active: #5EEAD4;
-  --focus-ring: #2DD4BF;
-  --focus-ring-offset: #0B1414;
+  --ink-primary: #F7F5F4;                 /* 15.6:1 on #1A1D27 */
+  --ink-secondary: #C1C4D0;               /* 9.6:1 on #1A1D27 */
+  --ink-muted: #A0A3B0;                   /* 6.65:1 on #1A1D27 */
+  --ink-display-muted: #8E92A1;           /* 5.5:1 on #12141B */
+  --ink-inverse: #12141B;
 
-  /* Action Windows (Dark) */
-  --win-prep-text: #FCD34D;     /* 10.5:1 on #332106 */
-  --win-prep-stroke: #F59E0B;
-  --win-prep-soft: #332106;
-  --win-prep-border: #B45309;
-  --win-prep-bar: #F59E0B;
-  --win-prep-bar-ink: #1F1102;
+  --brand-primary: #FFFFFF;               /* Dark mode squircle CTA flips to crisp white */
+  --brand-primary-hover: #EAE6E4;
+  --brand-primary-soft: rgba(186, 217, 230, 0.14);
+  --brand-primary-border: rgba(186, 217, 230, 0.32);
+  --brand-accent: #9EC7D9;                /* Luminous harbour-ice (9.4:1 on #1A1D27) */
+  --brand-accent-hover: #BAD9E6;
+  --brand-accent-active: #D4E8F1;
+  --focus-ring: #BAD9E6;
+  --focus-ring-offset: #12141B;
 
-  --win-surge-text: #FDA4AF;    /* 8.4:1 on #3B0D18 */
-  --win-surge-stroke: #FB7185;
-  --win-surge-soft: #3B0D18;
-  --win-surge-border: #BE123C;
-  --win-surge-bar: #E11D48;
+  /* Action Windows (Dark — High-Contrast Pastel on Deep Tints) */
+  --win-prep-soft: #2E2119;
+  --win-prep-text: #F5CCB0;               /* 9.7:1 on #2E2119 */
+  --win-prep-stroke: #E4A47D;
+  --win-prep-border: rgba(239, 206, 190, 0.34);
+  --win-prep-bar: #E29B73;
+  --win-prep-bar-ink: #17120E;
+
+  --win-surge-soft: #311A20;
+  --win-surge-text: #F7BAC4;              /* 8.8:1 on #311A20 */
+  --win-surge-stroke: #E57A8C;
+  --win-surge-border: rgba(242, 180, 190, 0.34);
+  --win-surge-bar: #D95B6E;
   --win-surge-bar-ink: #FFFFFF;
 
-  --win-cool-text: #93C5FD;     /* 8.8:1 on #0E2244 */
-  --win-cool-stroke: #60A5FA;
-  --win-cool-soft: #0E2244;
-  --win-cool-border: #1D4ED8;
-  --win-cool-bar: #2563EB;
-  --win-cool-bar-ink: #FFFFFF;
+  --win-cool-soft: #172532;
+  --win-cool-text: #BAD9E6;               /* 10.6:1 on #172532 */
+  --win-cool-stroke: #7DA3BB;
+  --win-cool-border: rgba(186, 217, 230, 0.34);
+  --win-cool-bar: #6E9EBC;
+  --win-cool-bar-ink: #0B141B;
 
   /* Market Regimes (Dark) */
-  --regime-growth-text: #6EE7B7;
-  --regime-growth-soft: #062C22;
-  --regime-growth-border: #059669;
+  --regime-growth-soft: #17282A;
+  --regime-growth-text: #A5D5D2;          /* 9.9:1 on #17282A */
+  --regime-growth-border: rgba(165, 213, 210, 0.32);
+  --regime-growth-stroke: #79B6B2;
 
-  --regime-seasonal-text: #A5B4FC;
-  --regime-seasonal-soft: #1B1A4B;
-  --regime-seasonal-border: #4F46E5;
+  --regime-seasonal-soft: #222136;
+  --regime-seasonal-text: #CBC6EB;        /* 9.4:1 on #222136 */
+  --regime-seasonal-border: rgba(176, 174, 198, 0.34);
+  --regime-seasonal-stroke: #A7A2D4;
 
-  --regime-hype-text: #FCA5A5;
-  --regime-hype-soft: #3B1010;
-  --regime-hype-border: #DC2626;
+  --regime-hype-soft: #311A20;
+  --regime-hype-text: #F7BAC4;
+  --regime-hype-border: rgba(242, 180, 190, 0.34);
 
-  --regime-stable-text: #CBD5E1;
-  --regime-stable-soft: #1E293B;
-  --regime-stable-border: #475569;
+  --regime-stable-soft: #1F2633;
+  --regime-stable-text: #CBD5E1;          /* 10.3:1 on #1F2633 */
+  --regime-stable-border: rgba(192, 201, 217, 0.28);
 
   /* Tier 2 / Sparse & Freshness (Dark) */
-  --sparse-text: #D6D3D1;
-  --sparse-soft: #1E1D1B;
-  --sparse-border: #78716C;
+  --sparse-soft: #20222A;
+  --sparse-text: #C8C4C0;                 /* 9.2:1 on #20222A */
+  --sparse-border: rgba(255, 255, 255, 0.26);
 
-  --fresh-text: #6EE7B7;
-  --fresh-soft: #062C22;
-  --fresh-dot: #34D399;
+  --fresh-soft: #17282A;
+  --fresh-text: #A5D5D2;
+  --fresh-dot: #65C3B0;
 
-  --stale-text: #FCD34D;
-  --stale-soft: #332106;
-  --stale-dot: #FBBF24;
+  --stale-soft: #2E2119;
+  --stale-text: #F5CCB0;
+  --stale-dot: #E29B73;
 
+  --cached-soft: #1F2633;
   --cached-text: #CBD5E1;
-  --cached-soft: #1E293B;
   --cached-dot: #94A3B8;
 
-  --danger-text: #FCA5A5;
-  --danger-soft: #3B1010;
-  --danger-dot: #F87171;
+  --danger-soft: #311A20;
+  --danger-text: #F7BAC4;
+  --danger-dot: #E57A8C;
 
-  --notice-bg: #2B210B;
-  --notice-border: #785513;
-  --notice-text: #FDE68A;
+  --notice-bg: #261E18;
+  --notice-border: rgba(239, 206, 190, 0.26);
+  --notice-text: #F2D2BC;
 
   /* Chart Series (Dark) */
-  --chart-observed: #E2E8F0;
-  --chart-trend: #2DD4BF;
-  --chart-seasonal: #818CF8;
-  --chart-holiday: #FBBF24;
-  --chart-forecast: #FB7185;
-  --chart-band-80: rgba(251, 113, 133, 0.26);
-  --chart-band-95: rgba(251, 113, 133, 0.12);
-  --chart-peak-100: #FBBF24;
-  --chart-grid: #223534;
-  --chart-axis: #8FA6A2;
-  --chart-crosshair: #2DD4BF;
-  --chart-export: #2DD4BF;
-  --chart-import: #60A5FA;
-  --chart-lead-pos: #2DD4BF;
-  --chart-lead-neg: #FBBF24;
-  --chart-fdr-ring: #F2EFE6;
+  --chart-observed: #F0EEF2;
+  --chart-trend: #8AC2BD;
+  --chart-seasonal: #B3ADE0;
+  --chart-holiday: #E6A984;
+  --chart-forecast: #E87B8D;
+  --chart-band-80: rgba(232, 123, 141, 0.24);
+  --chart-band-95: rgba(232, 123, 141, 0.11);
+  --chart-peak-100: #E6A984;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-axis: #A0A3B0;
+  --chart-crosshair: #BAD9E6;
+  --chart-export: #8AC2BD;
+  --chart-import: #82B3CE;
+  --chart-lead-pos: #8AC2BD;
+  --chart-lead-neg: #E6A984;
+  --chart-fdr-ring: #FFFFFF;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.42);
-  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.50);
-  --shadow-tooltip: 0 14px 32px rgba(0, 0, 0, 0.65);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.48);
+  --shadow-deck: 0 22px 46px rgba(0, 0, 0, 0.56);
+  --shadow-tooltip: 0 16px 36px rgba(0, 0, 0, 0.65);
 }
 
 /* ==========================================================================
@@ -314,37 +383,43 @@
    i18n.js injects Noto Sans <link> dynamically ONLY when lang matches below.
    ========================================================================== */
 :root[lang="my"] {
-  --font-ui: 'Noto Sans Myanmar', 'Myanmar Text', 'Padauk', var(--font-sans);
-  --font-display: 'Noto Sans Myanmar', 'Myanmar Text', var(--font-sans);
+  --font-ui: "Noto Sans Myanmar", "Myanmar Text", "Padauk", var(--font-sans);
+  --font-display: "Noto Sans Myanmar", "Myanmar Text", var(--font-sans);
   --leading-normal: 1.72;
+  --tracking-display: 0;
 }
 
 :root[lang="km"] {
-  --font-ui: 'Noto Sans Khmer', 'Khmer UI', 'Leelawadee UI', var(--font-sans);
-  --font-display: 'Noto Sans Khmer', 'Khmer UI', var(--font-sans);
+  --font-ui: "Noto Sans Khmer", "Khmer UI", "Leelawadee UI", var(--font-sans);
+  --font-display: "Noto Sans Khmer", "Khmer UI", var(--font-sans);
   --leading-normal: 1.75;
+  --tracking-display: 0;
 }
 
 :root[lang="lo"] {
-  --font-ui: 'Noto Sans Lao', 'Lao UI', 'DokChampa', var(--font-sans);
-  --font-display: 'Noto Sans Lao', 'Lao UI', var(--font-sans);
-  --leading-normal: 1.7;
+  --font-ui: "Noto Sans Lao", "Lao UI", "DokChampa", var(--font-sans);
+  --font-display: "Noto Sans Lao", "Lao UI", var(--font-sans);
+  --leading-normal: 1.70;
+  --tracking-display: 0;
 }
 
 :root[lang="zh"] {
-  --font-ui: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', var(--font-sans);
-  --font-display: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', var(--font-sans);
+  --font-ui: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", var(--font-sans);
+  --font-display: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", var(--font-sans);
   --leading-normal: 1.65;
+  --tracking-display: -0.01em;
 }
 
 :root[lang="ta"] {
-  --font-ui: 'Noto Sans Tamil', 'Nirmala UI', 'Latha', var(--font-sans);
-  --font-display: 'Noto Sans Tamil', 'Nirmala UI', var(--font-sans);
+  --font-ui: "Noto Sans Tamil", "Nirmala UI", "Latha", var(--font-sans);
+  --font-display: "Noto Sans Tamil", "Nirmala UI", var(--font-sans);
   --leading-normal: 1.68;
+  --tracking-display: 0;
 }
 
 :root[lang="th"] {
-  --font-ui: 'Noto Sans Thai', 'Leelawadee UI', 'Tahoma', var(--font-sans);
-  --font-display: 'Noto Sans Thai', 'Leelawadee UI', var(--font-sans);
+  --font-ui: "Noto Sans Thai", "Leelawadee UI", "Tahoma", var(--font-sans);
+  --font-display: "Noto Sans Thai", "Leelawadee UI", var(--font-sans);
   --leading-normal: 1.68;
+  --tracking-display: 0;
 }

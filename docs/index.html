@@ -24,13 +24,36 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand-lockup" href="#overview" id="brand-home">
-          <span class="brand-mark" aria-hidden="true">AM</span>
-          <div class="brand-text">
-            <span class="brand-title" id="brand-title">ASEAN Market Timing Observatory</span>
-            <span class="brand-sub" id="brand-subtitle">11 Negara ASEAN · 16 Sektor · Open-Data</span>
+        <div class="topbar-brand">
+          <a class="brand-lockup" href="#overview" id="brand-home">
+            <svg class="brand-logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="19.5" cy="9" r="3.2" fill="#D98C64"></circle>
+              <path d="M3 16.5C6.5 13 10.5 13 14 16.5C17.5 20 21.5 20 25 16.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"></path>
+              <path d="M3 21.2C6.5 17.7 10.5 17.7 14 21.2C17.5 24.7 21.5 24.7 25 21.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"></path>
+            </svg>
+            <span class="brand-title" id="brand-title">ASEAN Timing</span>
+          </a>
+        </div>
+
+        <nav class="tab-nav" id="tab-nav" aria-label="Navigasi observatorium">
+          <div class="tab-nav-inner" role="tablist" id="tablist">
+            <button class="tab-btn" type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">
+              <span class="tab-btn-label" id="tab-label-overview">Ringkasan</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-explorer" data-tab="explorer" aria-controls="panel-explorer" aria-selected="false" tabindex="-1">
+              <span class="tab-btn-label" id="tab-label-explorer">Eksplorator</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-crossCountry" data-tab="crossCountry" aria-controls="panel-crossCountry" aria-selected="false" tabindex="-1">
+              <span class="tab-btn-label" id="tab-label-crossCountry">Lintas Negara</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-tradeMacro" data-tab="tradeMacro" aria-controls="panel-tradeMacro" aria-selected="false" tabindex="-1">
+              <span class="tab-btn-label" id="tab-label-tradeMacro">Makro &amp; Ekspor</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-methodology" data-tab="methodology" aria-controls="panel-methodology" aria-selected="false" tabindex="-1">
+              <span class="tab-btn-label" id="tab-label-methodology">Metodologi</span>
+            </button>
           </div>
-        </a>
+        </nav>
 
         <div class="topbar-controls">
           <label class="sr-only" for="lang-select" id="lang-label">Bahasa</label>
@@ -51,48 +74,16 @@
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </button>
+          <button id="nav-cta" class="nav-cta" type="button" data-action="go-explorer">Jelajahi</button>
         </div>
       </div>
-
-      <nav class="tab-nav" id="tab-nav" aria-label="Navigasi bagian observatorium">
-        <div class="container tab-nav-inner" role="tablist" id="tablist">
-          <button class="tab-btn" type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">
-            <span class="tab-btn-index" aria-hidden="true">1</span>
-            <span class="tab-btn-label" id="tab-label-overview">Ringkasan ASEAN</span>
-          </button>
-          <button class="tab-btn" type="button" role="tab" id="tab-explorer" data-tab="explorer" aria-controls="panel-explorer" aria-selected="false" tabindex="-1">
-            <span class="tab-btn-index" aria-hidden="true">2</span>
-            <span class="tab-btn-label" id="tab-label-explorer">Negara × Sektor</span>
-          </button>
-          <button class="tab-btn" type="button" role="tab" id="tab-crossCountry" data-tab="crossCountry" aria-controls="panel-crossCountry" aria-selected="false" tabindex="-1">
-            <span class="tab-btn-index" aria-hidden="true">3</span>
-            <span class="tab-btn-label" id="tab-label-crossCountry">Pola Lintas Negara</span>
-          </button>
-          <button class="tab-btn" type="button" role="tab" id="tab-tradeMacro" data-tab="tradeMacro" aria-controls="panel-tradeMacro" aria-selected="false" tabindex="-1">
-            <span class="tab-btn-index" aria-hidden="true">4</span>
-            <span class="tab-btn-label" id="tab-label-tradeMacro">Makro &amp; Ekspor</span>
-          </button>
-          <button class="tab-btn" type="button" role="tab" id="tab-methodology" data-tab="methodology" aria-controls="panel-methodology" aria-selected="false" tabindex="-1">
-            <span class="tab-btn-index" aria-hidden="true">5</span>
-            <span class="tab-btn-label" id="tab-label-methodology">Metodologi &amp; Validasi</span>
-          </button>
-        </div>
-      </nav>
     </header>
 
-    <!-- Translation transparency notice: shown ONLY for the 10 non-ID/EN languages -->
+    <!-- Ultra-slim translation transparency strip: shown ONLY for the 10 non-ID/EN languages -->
     <div id="translation-banner" class="translation-banner" role="status" aria-live="polite" hidden>
       <div class="container">
-        <span class="translation-banner-badge" id="translation-banner-badge">Terjemahan Berbantuan AI</span>
+        <span class="translation-banner-badge" id="translation-banner-badge">AI-Assisted</span>
         <span class="translation-banner-text" id="translation-banner-text"></span>
-      </div>
-    </div>
-
-    <!-- Partial refresh notice: shown when manifest.partial_refresh is true -->
-    <div id="partial-banner" class="translation-banner" role="status" hidden>
-      <div class="container">
-        <span class="translation-banner-badge" id="partial-banner-badge">Partial Refresh</span>
-        <span class="translation-banner-text" id="partial-banner-text"></span>
       </div>
     </div>
 
@@ -111,7 +102,7 @@
       </div>
     </main>
 
-    <!-- Persistent disclaimer bar (always visible standalone & embedded) -->
+    <!-- Persistent concise disclaimer strip (always visible standalone & embedded) -->
     <aside class="disclaimer-bar" id="disclaimer-bar" aria-label="Pemberitahuan batasan data">
       <div class="container disclaimer-bar-inner">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -119,14 +110,14 @@
           <path d="M12 16v-4M12 8h.01"></path>
         </svg>
         <p id="disclaimer-text">
-          <strong>Disclaimer:</strong> Alat bantu riset pasar berbasis data terbuka. Google Trends (0–100) bukan omzet/GMV, korelasi lead-lag bukan hubungan kausalitas, dan bukan nasihat keuangan atau jaminan profit.
+          <strong>Disclaimer:</strong> Data terbuka; Trends bukan omzet, lead-lag bukan kausalitas, bukan nasihat keuangan.
         </p>
       </div>
     </aside>
 
     <footer class="site-footer">
       <div class="container site-footer-inner">
-        <span id="footer-open-note">100% Open-Data · Zero Mock Data</span>
+        <span id="footer-open-note">Open-Data · Zero Mock</span>
         <span id="footer-meta">—</span>
       </div>
     </footer>

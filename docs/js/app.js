@@ -1,6 +1,7 @@
 /**
- * Application entry point — wires embed bridge, 12-language A-Z i18n,
- * light/dark theme toggle, WAI-ARIA 5-tab navigation, and reactive rendering.
+ * Application entry point — Tidewell Editorial Minimalist shell.
+ * Wires embed bridge, 12-language A-Z i18n, theme toggle, WAI-ARIA 5-tab nav,
+ * and reactive rendering across docs/data/*.json.
  */
 
 import { initEmbedBridge } from './embed.js';
@@ -41,9 +42,9 @@ function syncChromeText() {
   };
 
   setText('skip-link', t('nav.skipToContent'));
-  setText('brand-title', t('brand.title'));
-  setText('brand-subtitle', t('brand.subtitle'));
+  setText('brand-title', t('brand.shortTitle', null, t('brand.title')));
   setText('lang-label', t('controls.languageLabel'));
+  setText('nav-cta', t('nav.ctaExplore', null, 'Jelajahi'));
   document.title = t('brand.title');
 
   const nav = document.getElementById('tab-nav');
@@ -56,20 +57,20 @@ function syncChromeText() {
   }
 
   for (const id of TAB_IDS) {
-    setText(`tab-label-${id}`, t(`nav.${id}`));
+    setText(`tab-label-${id}`, t(`nav.${id}Short`, null, t(`nav.${id}`)));
   }
 
-  // Persistent disclaimer (always visible standalone & embedded)
+  // Concise persistent disclaimer (always visible standalone & embedded)
   const discEl = document.getElementById('disclaimer-text');
   if (discEl) {
     discEl.innerHTML = '';
     const strong = document.createElement('strong');
     strong.textContent = `${t('banners.disclaimerTitle')}: `;
     discEl.appendChild(strong);
-    discEl.appendChild(document.createTextNode(t('banners.disclaimerBody')));
+    discEl.appendChild(document.createTextNode(t('banners.disclaimerShort', null, t('banners.disclaimerBody'))));
   }
 
-  // Translation transparency badge for ALL 10 non-ID/EN languages
+  // Ultra-slim translation transparency badge for ALL 10 non-ID/EN languages
   const transBanner = document.getElementById('translation-banner');
   if (transBanner) {
     const showAi = isAiAssistedLang();
@@ -77,16 +78,6 @@ function syncChromeText() {
     if (showAi) {
       setText('translation-banner-badge', t('banners.translationAiTitle'));
       setText('translation-banner-text', t('banners.translationAiBody'));
-    }
-  }
-
-  // Partial refresh banner if pipeline hit circuit breaker
-  const partialBanner = document.getElementById('partial-banner');
-  if (partialBanner) {
-    const isPartial = Boolean(state.data.manifest?.partial_refresh);
-    partialBanner.hidden = !isPartial;
-    if (isPartial) {
-      setText('partial-banner-text', t('banners.partialRefreshNotice'));
     }
   }
 
@@ -125,7 +116,6 @@ function syncTabSelection() {
       panel.hidden = !active;
       if (active) {
         panel.classList.remove('panel-enter');
-        // Force reflow so smooth enter animation triggers once per tab switch
         void panel.offsetWidth;
         panel.classList.add('panel-enter');
       }
@@ -166,7 +156,6 @@ function renderAll(reason) {
 }
 
 function bindEvents() {
-  // Language switcher (strict A-Z dropdown)
   const langSelect = document.getElementById('lang-select');
   if (langSelect) {
     langSelect.addEventListener('change', async (ev) => {
@@ -182,13 +171,16 @@ function bindEvents() {
     });
   }
 
-  // Light / Dark theme toggle
   const themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
     themeBtn.addEventListener('click', toggleTheme);
   }
 
-  // Brand home link
+  const navCta = document.getElementById('nav-cta');
+  if (navCta) {
+    navCta.addEventListener('click', () => setActiveTab('explorer'));
+  }
+
   const brandHome = document.getElementById('brand-home');
   if (brandHome) {
     brandHome.addEventListener('click', (ev) => {
@@ -197,7 +189,6 @@ function bindEvents() {
     });
   }
 
-  // WAI-ARIA Tablist clicks & arrow-key navigation
   const tablist = document.getElementById('tablist');
   if (tablist) {
     tablist.addEventListener('click', (ev) => {
@@ -223,7 +214,6 @@ function bindEvents() {
     });
   }
 
-  // Delegated click actions inside <main>
   const main = document.getElementById('main-content');
   if (main) {
     main.addEventListener('click', (ev) => {
@@ -241,6 +231,8 @@ function bindEvents() {
         const cc = el.getAttribute('data-country');
         const sec = el.getAttribute('data-sector');
         if (cc) selectCountryAndSector(cc, sec, true);
+      } else if (action === 'go-explorer') {
+        setActiveTab('explorer');
       } else if (action === 'go-trade-sector') {
         const sec = el.getAttribute('data-sector');
         if (sec) state.tradeSector = sec;
@@ -310,7 +302,6 @@ async function init() {
   syncTabSelection();
   await bootstrapData();
 
-  // If deep-linked directly to a lazy tab, fetch its dataset right away
   if (state.activeTab === 'crossCountry') ensureCrossCountryLoaded();
   else if (state.activeTab === 'tradeMacro') ensureTradeMacroLoaded();
   else if (state.activeTab === 'methodology') ensureValidationRetailLoaded();

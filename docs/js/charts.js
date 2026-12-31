@@ -193,7 +193,7 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
     const pts = histObserved.map((v, i) => ({ x: xOf(i), y: Number.isFinite(v) ? yOf(v) : null }));
     svg.appendChild(el('path', {
       d: buildLinePath(pts),
-      fill: 'none', stroke: 'var(--chart-observed)', 'stroke-width': 1.5, 'stroke-linejoin': 'round', opacity: 0.85,
+      fill: 'none', stroke: 'var(--chart-observed)', 'stroke-width': 1.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0.78,
     }));
   }
 
@@ -220,7 +220,7 @@ export function renderDecompForecastChart(container, sectorObj, layers) {
     const pts = histTrend.map((v, i) => ({ x: xOf(i), y: yOf(v) }));
     svg.appendChild(el('path', {
       d: buildLinePath(pts),
-      fill: 'none', stroke: 'var(--chart-trend)', 'stroke-width': 2.4, 'stroke-linecap': 'round',
+      fill: 'none', stroke: 'var(--chart-trend)', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
     }));
   }
 

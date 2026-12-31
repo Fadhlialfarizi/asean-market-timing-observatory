@@ -1,6 +1,7 @@
 ﻿/**
- * Pure view renderers for all 5 WAI-ARIA tabs.
+ * Pure view renderers — Tidewell Editorial Minimalist aesthetic.
  * Zero mock data: renders strictly from real loaded docs/data/*.json payloads.
+ * Ruthlessly decluttered: visual signals up front, technical tables inside <details class="tech-drawer">.
  */
 
 import {
@@ -54,7 +55,7 @@ function windowModClass(type) {
 function renderLoadingCard() {
   return `
     <div class="surface-card" role="status" aria-live="polite">
-      <div class="skeleton skeleton-line" style="max-width: 240px;"></div>
+      <div class="skeleton skeleton-line" style="max-width: 220px;"></div>
       <div class="skeleton skeleton-chart"></div>
       <span class="sr-only">${esc(t('states.loading'))}</span>
     </div>
@@ -72,7 +73,7 @@ function renderErrorCard(message, retryAction) {
 }
 
 /* ==========================================================================
-   TAB 1 — Ringkasan Eksekutif ASEAN
+   TAB 1 — Overview (Tidewell Two-Tone Hero + Fanned Photo Deck + Dark Stage)
    ========================================================================== */
 export function renderOverviewTab(container, state) {
   if (state.loading.bootstrap) {
@@ -94,68 +95,119 @@ export function renderOverviewTab(container, state) {
   const kpis = overview.headline_kpis || {};
   const stats = manifest.stats_summary || {};
   const counts = manifest.counts || {};
+  const idSectors = state.data.countries.ID?.sectors || {};
   const tierFilter = state.tierFilter;
+
+  const totalSeries = counts.total_series || 176;
+  const fetchedCount = (stats.full_analytics_count || 0) + (stats.seasonal_only_count || 0);
+  const statusChipLabel = manifest.partial_refresh
+    ? `${manifest.target_action_year} · ${fetchedCount}/${totalSeries}`
+    : `${t('brand.liveBadge')} · ${manifest.target_action_year}`;
+
+  // Interactive 4-Card Fanned Photo Deck (real bespoke WebP photography + live ID regime stickers)
+  const deckSpec = [
+    { sec: 'fashion_apparel', img: './assets/photos/sector-fashion.webp', altKey: 'overview.photoAltFashion', altFallback: 'ASEAN linen and fashion textiles', stickerCls: 'sticker--peach' },
+    { sec: 'food_beverage', img: './assets/photos/sector-fb.webp', altKey: 'overview.photoAltFb', altFallback: 'Southeast Asian artisan iced coffee', stickerCls: 'sticker--sand' },
+    { sec: 'beauty_personal_care', img: './assets/photos/sector-beauty.webp', altKey: 'overview.photoAltBeauty', altFallback: 'Minimal amber skincare bottles', stickerCls: 'sticker--ice' },
+    { sec: 'tech_electronics', img: './assets/photos/sector-tech.webp', altKey: 'overview.photoAltTech', altFallback: 'Minimal studio laptop desk', stickerCls: 'sticker--lav' },
+  ];
+
+  const deckHtml = deckSpec.map((item) => {
+    const sObj = idSectors[item.sec];
+    const regime = sObj?.pattern_classification?.market_regime;
+    const stickerText = regime && regime !== 'insufficient_data'
+      ? tRegime(regime)
+      : t(`sectors.${item.sec}`, null, item.sec);
+    const nextWin = sObj?.action_windows?.windows?.find((w) => w.window_type === 'peak_surge')
+      || sObj?.action_windows?.windows?.[0];
+    const metaText = nextWin
+      ? `${nextWin.iso_week_start} · ${tCountry('ID')}`
+      : tCountry('ID');
+    return `
+      <button type="button" class="deck-card" data-action="jump-pair" data-country="ID" data-sector="${esc(item.sec)}">
+        <img class="deck-card-img" src="${esc(item.img)}" alt="${esc(t(item.altKey, null, item.altFallback))}" loading="eager" decoding="async">
+        <span class="deck-card-scrim" aria-hidden="true"></span>
+        <span class="sticker ${item.stickerCls}"><span class="sticker-dot" aria-hidden="true"></span>${esc(stickerText)}</span>
+        <span class="deck-card-content">
+          <span class="deck-card-title">${esc(tSector(item.sec))}</span>
+          <span class="deck-card-meta">${esc(metaText)}</span>
+        </span>
+      </button>
+    `;
+  }).join('');
+
+  // Dark Obsidian Contrast Band: Top Upcoming Action Windows
+  const upcoming = Array.isArray(overview.top_upcoming_windows) ? overview.top_upcoming_windows.slice(0, 6) : [];
+  const aggCluster = state.data.crossCountry?.clustering?.country_aggregate;
+  const clusterPillHtml = (aggCluster && aggCluster.cluster_status === 'ok')
+    ? `<span class="dark-stage-cluster-pill">${esc(t('crossCountry.clusteringTitle'))} · k=${formatNumber(aggCluster.k)}</span>`
+    : '';
+
+  const darkBandHtml = upcoming.length
+    ? `<div class="dark-stage-grid">
+        ${upcoming.map((w) => {
+          const mod = windowModClass(w.window_type);
+          const confPct = Math.round((w.window_confidence_score || 0) * 100);
+          return `
+            <button type="button" class="dark-window-card" data-action="jump-pair" data-country="${esc(w.iso2)}" data-sector="${esc(w.sector_id)}">
+              <div class="dark-window-top">
+                <span class="sticker sticker--${mod}"><span class="sticker-dot" aria-hidden="true"></span>${esc(tWindowType(w.window_type))}</span>
+                <span class="dark-window-iso">${esc(w.iso2)}</span>
+              </div>
+              <div class="dark-window-sector">${esc(tSector(w.sector_id))}</div>
+              <div class="dark-window-dates">${esc(formatDateShort(w.date_start))} – ${esc(formatDateShort(w.date_end))}</div>
+              <div class="dark-window-foot">
+                <span>${esc(w.iso_week_start)} – ${esc(w.iso_week_end)}</span>
+                <span>${confPct}%</span>
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </div>`
+    : `<p class="dark-stage-sub">${esc(t('overview.noUpcomingWindows'))}</p>`;
+
+  // Airy 11-Country Matrix
   const allCountries = getOrderedCountries();
   const visibleCountries = allCountries.filter((cc) => {
     const tier = String(manifest.countries?.[cc]?.tier || 2);
     return tierFilter === 'all' || tier === tierFilter;
   });
-
   const tier1List = visibleCountries.filter((cc) => manifest.countries?.[cc]?.tier === 1);
   const tier2List = visibleCountries.filter((cc) => manifest.countries?.[cc]?.tier === 2);
-
-  // Quick-jump chips: pick up to 5 featured markets dynamically
-  const quickTargets = [
-    { cc: 'ID', sec: 'fashion_apparel' },
-    { cc: 'ID', sec: 'food_beverage' },
-    { cc: 'MY', sec: 'beauty_personal_care' },
-    { cc: 'SG', sec: 'tech_electronics' },
-    { cc: 'VN', sec: 'home_living' },
-  ];
-  const validSectors = getSectorIds();
-  const quickHtml = quickTargets
-    .filter((qt) => manifest.countries?.[qt.cc] && (validSectors.length === 0 || validSectors.includes(qt.sec)))
-    .map((qt) => `
-      <button type="button" class="quick-chip" data-action="jump-pair" data-country="${esc(qt.cc)}" data-sector="${esc(qt.sec)}">
-        <span class="quick-chip-code">${esc(qt.cc)}</span>
-        <span>${esc(tSector(qt.sec))}</span>
-      </button>
-    `).join('');
 
   const buildCountryCard = (cc) => {
     const meta = manifest.countries[cc];
     const isT1 = meta.tier === 1;
     const isSelected = state.selectedCountry === cc;
     const totalPerCountry = counts.sectors || 16;
-    const freshPct = totalPerCountry > 0 ? Math.min(100, (meta.fresh_series_count / totalPerCountry) * 100) : 0;
-    const stalePct = totalPerCountry > 0 ? Math.min(100 - freshPct, (meta.stale_series_count / totalPerCountry) * 100) : 0;
-    const restPct = Math.max(0, 100 - freshPct - stalePct);
-
-    // If country data already loaded, display real regime mix mini-bar
     const loadedCountry = state.data.countries[cc];
+
     let miniBarHtml = '';
     if (loadedCountry && loadedCountry.sectors) {
-      const countsByReg = { growth: 0, seasonal: 0, hype: 0, stable: 0, sparse: 0 };
+      const cReg = { growth: 0, seasonal: 0, hype: 0, stable: 0, sparse: 0 };
       const secs = Object.values(loadedCountry.sectors);
       for (const s of secs) {
         const reg = s?.pattern_classification?.market_regime;
-        if (reg === 'structural_growth') countsByReg.growth++;
-        else if (reg === 'strong_seasonal') countsByReg.seasonal++;
-        else if (reg === 'hype_volatile') countsByReg.hype++;
-        else if (reg === 'stable') countsByReg.stable++;
-        else countsByReg.sparse++;
+        if (reg === 'structural_growth') cReg.growth++;
+        else if (reg === 'strong_seasonal') cReg.seasonal++;
+        else if (reg === 'hype_volatile') cReg.hype++;
+        else if (reg === 'stable') cReg.stable++;
+        else cReg.sparse++;
       }
       const n = Math.max(1, secs.length);
       miniBarHtml = `
         <div class="regime-mini-bar" aria-hidden="true">
-          ${countsByReg.growth ? `<span class="regime-mini-seg--growth" style="width:${(countsByReg.growth / n) * 100}%"></span>` : ''}
-          ${countsByReg.seasonal ? `<span class="regime-mini-seg--seasonal" style="width:${(countsByReg.seasonal / n) * 100}%"></span>` : ''}
-          ${countsByReg.hype ? `<span class="regime-mini-seg--hype" style="width:${(countsByReg.hype / n) * 100}%"></span>` : ''}
-          ${countsByReg.stable ? `<span class="regime-mini-seg--stable" style="width:${(countsByReg.stable / n) * 100}%"></span>` : ''}
-          ${countsByReg.sparse ? `<span class="regime-mini-seg--sparse" style="width:${(countsByReg.sparse / n) * 100}%"></span>` : ''}
+          ${cReg.growth ? `<span class="regime-mini-seg--growth" style="width:${(cReg.growth / n) * 100}%"></span>` : ''}
+          ${cReg.seasonal ? `<span class="regime-mini-seg--seasonal" style="width:${(cReg.seasonal / n) * 100}%"></span>` : ''}
+          ${cReg.hype ? `<span class="regime-mini-seg--hype" style="width:${(cReg.hype / n) * 100}%"></span>` : ''}
+          ${cReg.stable ? `<span class="regime-mini-seg--stable" style="width:${(cReg.stable / n) * 100}%"></span>` : ''}
+          ${cReg.sparse ? `<span class="regime-mini-seg--sparse" style="width:${(cReg.sparse / n) * 100}%"></span>` : ''}
         </div>
       `;
     } else {
+      const freshPct = totalPerCountry > 0 ? Math.min(100, (meta.fresh_series_count / totalPerCountry) * 100) : 0;
+      const stalePct = totalPerCountry > 0 ? Math.min(100 - freshPct, (meta.stale_series_count / totalPerCountry) * 100) : 0;
+      const restPct = Math.max(0, 100 - freshPct - stalePct);
       miniBarHtml = `
         <div class="regime-mini-bar" aria-hidden="true">
           ${freshPct ? `<span class="regime-mini-seg--growth" style="width:${freshPct}%"></span>` : ''}
@@ -172,168 +224,89 @@ export function renderOverviewTab(container, state) {
             <span class="country-iso">${esc(cc)}</span>
             <span class="country-name">${esc(tCountry(cc))}</span>
           </div>
-          <span class="tier-pill ${isT1 ? 'tier-pill--t1' : 'tier-pill--t2'}">
-            ${esc(isT1 ? t('tiers.tier1Badge') : t('tiers.tier2SparseBadge'))}
-          </span>
+          <span class="tier-pill ${isT1 ? 'tier-pill--t1' : 'tier-pill--t2'}">${esc(isT1 ? 'T1' : 'T2')}</span>
         </div>
         ${miniBarHtml}
         <div class="country-foot">
-          <span>${esc(t('freshness.columns.freshCount'))}: <strong>${formatNumber(meta.fresh_series_count)}</strong>/${formatNumber(totalPerCountry)}</span>
-          <span>${meta.oldest_fetch_utc ? esc(formatDateShort(meta.oldest_fetch_utc)) : esc(t('freshness.labels.not_yet_fetched'))}</span>
+          <span>${formatNumber(meta.fresh_series_count)}/${formatNumber(totalPerCountry)}</span>
+          <span>${meta.oldest_fetch_utc ? esc(formatDateShort(meta.oldest_fetch_utc)) : '—'}</span>
         </div>
       </button>
     `;
   };
 
-  const upcoming = Array.isArray(overview.top_upcoming_windows) ? overview.top_upcoming_windows.slice(0, 9) : [];
-  const upcomingHtml = upcoming.length
-    ? `<div class="window-cards-grid">
-        ${upcoming.map((w) => {
-          const mod = windowModClass(w.window_type);
-          const confPct = Math.round((w.window_confidence_score || 0) * 100);
-          return `
-            <article class="window-card window-card--${mod}">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                <span class="window-type-label">${esc(tWindowType(w.window_type))}</span>
-                <span class="country-iso">${esc(w.iso2)}</span>
-              </div>
-              <strong style="font-size:var(--text-sm);color:var(--ink-primary);">${esc(tSector(w.sector_id))}</strong>
-              <div class="window-dates">${esc(formatDateShort(w.date_start))} – ${esc(formatDateShort(w.date_end))}</div>
-              <div class="window-weeks">${esc(w.iso_week_start)} – ${esc(w.iso_week_end)}</div>
-              <div class="confidence-row">
-                <span>${esc(t('windows.confidenceLabel'))}</span>
-                <div class="confidence-meter" aria-hidden="true"><div class="confidence-fill" style="width:${confPct}%"></div></div>
-                <strong>${confPct}%</strong>
-              </div>
-              <button type="button" class="btn btn-ghost" style="align-self:flex-start;min-height:36px;padding:0 var(--space-2);font-size:var(--text-xs);" data-action="jump-pair" data-country="${esc(w.iso2)}" data-sector="${esc(w.sector_id)}">
-                ${esc(t('overview.viewDetail'))} →
-              </button>
-            </article>
-          `;
-        }).join('')}
-      </div>`
-    : `<div class="empty-card"><p>${esc(t('overview.noUpcomingWindows'))}</p></div>`;
-
-  // Regime distribution summary across Tier 1 & Tier 2
-  const regDist = overview.regime_distribution || {};
-  const regEntries = Object.entries(regDist).map(([tierKey, bucket]) => {
-    const chips = Object.entries(bucket || {}).map(([reg, cnt]) => `
-      <span class="regime-badge ${regimeCssClass(reg)}">${esc(tRegime(reg))}: ${formatNumber(cnt)}</span>
-    `).join('');
-    return `
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <span class="tier-group-heading"><span>${esc(tierKey.replace('_', ' ').toUpperCase())}</span></span>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">${chips || `<span class="trait-chip">—</span>`}</div>
-      </div>
-    `;
-  }).join('');
-
   container.innerHTML = `
     <div class="section-block">
-      <section class="hero-strip">
-        <div class="hero-split">
-          <div class="hero-lead">
-            <div class="hero-meta-row">
-              <span class="hero-pulse-badge"><span class="live-dot" aria-hidden="true"></span>${esc(t('brand.liveBadge'))}</span>
-              <span class="trait-chip">${esc(t('freshness.targetYear'))}: <strong>${esc(manifest.target_action_year)}</strong></span>
-            </div>
-            <h1 class="hero-headline">${esc(t('overview.heroTitle'))}</h1>
-            <p class="hero-summary">${esc(t('overview.heroLead'))}</p>
-          </div>
-          <div class="hero-pulse-panel">
-            <span class="hero-panel-title">${esc(t('overview.quickJumpTitle'))}</span>
-            <div class="quick-jumper-list">${quickHtml}</div>
-            <div class="metrics-mini-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
-              <div class="metric-tile">
-                <div class="metric-tile-label">${esc(t('kpis.fullAnalytics'))}</div>
-                <div class="metric-tile-val">${formatNumber(stats.full_analytics_count)}</div>
-              </div>
-              <div class="metric-tile">
-                <div class="metric-tile-label">${esc(t('kpis.seasonalOnly'))}</div>
-                <div class="metric-tile-val">${formatNumber(stats.seasonal_only_count)}</div>
-              </div>
-              <div class="metric-tile">
-                <div class="metric-tile-label">${esc(t('kpis.macroOnlySparse'))}</div>
-                <div class="metric-tile-val">${formatNumber(stats.macro_only_sparse_count)}</div>
-              </div>
-            </div>
-          </div>
+      <section class="editorial-hero">
+        <div class="editorial-hero-meta">
+          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span>${esc(statusChipLabel)}</span>
+        </div>
+        <h1 class="editorial-hero-title">
+          <span class="g">${esc(t('overview.heroLine1Muted', null, 'Ritme pasar'))}</span>
+          ${esc(t('overview.heroLine1Ink', null, 'ASEAN'))}
+          <span class="hero-chip"><img src="./assets/photos/harbour-chip.webp" alt="${esc(t('overview.photoAltHarbour', null, 'Southeast Asian harbour at dawn'))}" loading="eager" decoding="async"></span>
+          <br>
+          <span class="g">${esc(t('overview.heroLine2Muted', null, 'terbaca sebelum'))}</span>
+          ${esc(t('overview.heroLine2Ink', null, 'musim dimulai'))}
+        </h1>
+        <p class="editorial-hero-sub">${esc(t('overview.heroLead'))}</p>
+      </section>
+
+      <section class="photo-deck" aria-label="${esc(t('overview.quickJumpTitle'))}">
+        ${deckHtml}
+      </section>
+
+      <section class="kpi-strip" aria-label="KPI">
+        <div class="kpi-item">
+          <span class="kpi-label">${esc(t('kpis.activeSurges'))}</span>
+          <span class="kpi-value">${formatNumber(kpis.active_surges_count)}</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">${esc(t('kpis.upcomingPrep'))}</span>
+          <span class="kpi-value">${formatNumber(kpis.upcoming_prep_windows_count)}</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">${esc(t('kpis.tier1Coverage'))}</span>
+          <span class="kpi-value">${formatPct(kpis.tier1_coverage_pct, 1)}</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">${esc(t('kpis.fullAnalytics'))}</span>
+          <span class="kpi-value">${formatNumber(stats.full_analytics_count)}</span>
         </div>
       </section>
 
-      <section class="kpi-grid" aria-label="KPI">
-        <article class="kpi-card kpi-card--coral">
-          <span class="kpi-label">${esc(t('kpis.activeSurges'))}</span>
-          <span class="kpi-value">${formatNumber(kpis.active_surges_count)}</span>
-          <div class="kpi-meta"><span>${esc(t('kpis.activeSurgesSub'))}</span></div>
-        </article>
-        <article class="kpi-card kpi-card--amber">
-          <span class="kpi-label">${esc(t('kpis.upcomingPrep'))}</span>
-          <span class="kpi-value">${formatNumber(kpis.upcoming_prep_windows_count)}</span>
-          <div class="kpi-meta"><span>${esc(t('kpis.upcomingPrepSub'))}</span></div>
-        </article>
-        <article class="kpi-card kpi-card--teal">
-          <span class="kpi-label">${esc(t('kpis.tier1Coverage'))}</span>
-          <span class="kpi-value">${formatPct(kpis.tier1_coverage_pct, 1)}</span>
-          <div class="kpi-meta"><span>${esc(t('kpis.tier1CoverageSub'))}</span></div>
-        </article>
-        <article class="kpi-card kpi-card--jade">
-          <span class="kpi-label">${esc(t('kpis.tier2Unlocked'))}</span>
-          <span class="kpi-value">${formatNumber(kpis.tier2_unlocked_series)}</span>
-          <div class="kpi-meta"><span>${esc(t('kpis.tier2UnlockedSub'))}</span></div>
-        </article>
+      <section class="dark-stage-band">
+        <div class="dark-stage-header">
+          <div>
+            <h2 class="dark-stage-title">${esc(t('overview.darkBandTitle', null, t('overview.upcomingTitle')))}</h2>
+            <p class="dark-stage-sub">${esc(t('overview.darkBandSub', null, t('overview.upcomingSubtitle')))}</p>
+          </div>
+          ${clusterPillHtml}
+        </div>
+        ${darkBandHtml}
       </section>
 
       <section class="surface-card">
         <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('overview.matrixTitle'))}</h2>
-            <p class="chart-subtitle">${esc(t('overview.matrixSubtitle'))}</p>
-          </div>
+          <h2 class="chart-title">${esc(t('overview.matrixTitle'))}</h2>
           <div class="pill-group" role="group" aria-label="${esc(t('controls.tierFilter'))}">
             <button type="button" class="filter-pill" data-action="filter-tier" data-tier="all" aria-pressed="${tierFilter === 'all'}">${esc(t('controls.tierAll'))}</button>
             <button type="button" class="filter-pill" data-action="filter-tier" data-tier="1" aria-pressed="${tierFilter === '1'}">${esc(t('controls.tier1'))}</button>
             <button type="button" class="filter-pill" data-action="filter-tier" data-tier="2" aria-pressed="${tierFilter === '2'}">${esc(t('controls.tier2'))}</button>
           </div>
         </div>
-
-        ${tier1List.length ? `
-          <div class="tier-group-heading">
-            <span>${esc(t('overview.tier1Group'))}</span>
-            <span>${tier1List.length}</span>
-          </div>
-          <div class="asean-matrix">${tier1List.map(buildCountryCard).join('')}</div>
-        ` : ''}
-
+        ${tier1List.length ? `<div class="asean-matrix">${tier1List.map(buildCountryCard).join('')}</div>` : ''}
         ${tier2List.length ? `
-          <div class="tier-group-heading" style="margin-top:var(--space-2);">
-            <span>${esc(t('overview.tier2Group'))}</span>
-            <span>${tier2List.length}</span>
-          </div>
+          <div class="tier-group-heading"><span>${esc(t('overview.tier2Group'))}</span><span>${tier2List.length}</span></div>
           <div class="asean-matrix">${tier2List.map(buildCountryCard).join('')}</div>
         ` : ''}
-      </section>
-
-      <section class="surface-card">
-        <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('overview.upcomingTitle'))}</h2>
-            <p class="chart-subtitle">${esc(t('overview.upcomingSubtitle'))}</p>
-          </div>
-        </div>
-        ${upcomingHtml}
-      </section>
-
-      <section class="surface-card">
-        <h2 class="chart-title">${esc(t('overview.regimeDistTitle'))}</h2>
-        <div class="split-6-6">${regEntries}</div>
       </section>
     </div>
   `;
 }
 
 /* ==========================================================================
-   TAB 2 — Eksplorator Negara × Sektor
+   TAB 2 — Eksplorator Negara × Sektor (Visual First, Tech in Drawer)
    ========================================================================== */
 export function renderExplorerTab(container, state) {
   const manifest = state.data.manifest;
@@ -392,6 +365,19 @@ export function renderExplorerTab(container, state) {
   const metrics = pattern.metrics || {};
   const isT2 = countryData.tier === 2;
 
+  const statusHeaderHtml = `
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);">
+        <span class="tier-pill ${isT2 ? 'tier-pill--t2' : 'tier-pill--t1'}">${esc(isT2 ? t('tiers.tier2SparseBadge') : t('tiers.tier1Badge'))}</span>
+        <span class="regime-badge ${regimeCssClass(regime)}">${esc(tRegime(regime))}</span>
+      </div>
+      <span class="freshness-pill ${freshnessCssClass(fresh.fetch_status, fresh.stale_flag)}">
+        ${esc(t(`freshness.labels.${fresh.fetch_status}`, null, fresh.fetch_status || 'unknown'))}
+        ${fresh.data_through_date ? `· ${esc(formatDateShort(fresh.data_through_date))}` : ''}
+      </span>
+    </div>
+  `;
+
   const macroTilesHtml = `
     <div class="metrics-mini-grid">
       <div class="metric-tile">
@@ -413,21 +399,7 @@ export function renderExplorerTab(container, state) {
     </div>
   `;
 
-  const statusHeaderHtml = `
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);">
-        <span class="tier-pill ${isT2 ? 'tier-pill--t2' : 'tier-pill--t1'}">${esc(isT2 ? t('tiers.tier2SparseBadge') : t('tiers.tier1Badge'))}</span>
-        <span class="regime-badge ${regimeCssClass(regime)}">${esc(tRegime(regime))}</span>
-        <span class="trait-chip">${esc(t(`honestyGate.statusLabels.${status}`))}</span>
-      </div>
-      <span class="freshness-pill ${freshnessCssClass(fresh.fetch_status, fresh.stale_flag)}">
-        ${esc(t(`freshness.labels.${fresh.fetch_status}`, null, fresh.fetch_status || 'unknown'))}
-        ${fresh.data_through_date ? `· ${esc(formatDateShort(fresh.data_through_date))}` : ''}
-      </span>
-    </div>
-  `;
-
-  // Honest Lock Card when series is macro_only_sparse
+  // Honest Lock Card for macro_only_sparse
   if (status === 'macro_only_sparse') {
     const reasons = Array.isArray(gate.gate_failed_reasons) && gate.gate_failed_reasons.length
       ? gate.gate_failed_reasons
@@ -452,40 +424,30 @@ export function renderExplorerTab(container, state) {
           <div class="honesty-reasons">
             ${reasons.map((r) => `<span class="honesty-reason-pill">${esc(t(`honestyGate.reasons.${r}`, null, r))}</span>`).join('')}
           </div>
-          <div class="metrics-mini-grid">
-            <div class="metric-tile">
-              <div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.validWeeks'))}</div>
-              <div class="metric-tile-val">${formatNumber(gate.n_valid_weeks)}</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.zeroRatio'))}</div>
-              <div class="metric-tile-val">${gate.zero_week_ratio !== null ? formatPct(gate.zero_week_ratio * 100, 1) : '—'}</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.iqr'))}</div>
-              <div class="metric-tile-val">${gate.iqr !== null ? formatNumber(gate.iqr, { maximumFractionDigits: 1 }) : '—'}</div>
-            </div>
-          </div>
-          <div>
-            <h3 class="tier-group-heading" style="margin-bottom:var(--space-2);"><span>${esc(t('honestyGate.macroContextAvailable'))}</span></h3>
-            ${macroTilesHtml}
-          </div>
+          ${macroTilesHtml}
           <div class="honesty-actions">
             <button type="button" class="btn btn-primary" data-action="go-trade-sector" data-sector="${esc(secId)}">
-              ${esc(t('nav.tradeMacro'))} →
+              ${esc(t('nav.tradeMacroShort', null, t('nav.tradeMacro')))} →
             </button>
           </div>
+          <details class="tech-drawer">
+            <summary>${esc(t('overview.techDetailsToggle', null, 'Detail teknis'))}</summary>
+            <div class="tech-drawer-body">
+              <div class="metrics-mini-grid">
+                <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.validWeeks'))}</div><div class="metric-tile-val">${formatNumber(gate.n_valid_weeks)}</div></div>
+                <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.zeroRatio'))}</div><div class="metric-tile-val">${gate.zero_week_ratio !== null ? formatPct(gate.zero_week_ratio * 100, 1) : '—'}</div></div>
+                <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.iqr'))}</div><div class="metric-tile-val">${gate.iqr !== null ? formatNumber(gate.iqr, { maximumFractionDigits: 1 }) : '—'}</div></div>
+              </div>
+            </div>
+          </details>
         </article>
       </div>
     `;
     return;
   }
 
-  // Build Layer Chips for STL + Forecast Chart
   const layerList = ['observed', 'trend', 'seasonal', 'holiday'];
-  if (sectorObj.forecast) {
-    layerList.push('forecast', 'band80', 'band95');
-  }
+  if (sectorObj.forecast) layerList.push('forecast', 'band80', 'band95');
   const layerChipsHtml = layerList.map((k) => `
     <button type="button" class="layer-chip" data-action="toggle-layer" data-layer="${k}" aria-pressed="${state.chartLayers[k] ? 'true' : 'false'}">
       <span class="layer-swatch layer-swatch--${k}" aria-hidden="true"></span>
@@ -493,12 +455,9 @@ export function renderExplorerTab(container, state) {
     </button>
   `).join('');
 
-  // Action Windows Cards
   const aw = sectorObj.action_windows;
-  let windowsCardsHtml = '';
-  if (aw && Array.isArray(aw.windows) && aw.windows.length > 0) {
-    windowsCardsHtml = `
-      <div class="window-cards-grid">
+  const windowsCardsHtml = (aw && Array.isArray(aw.windows) && aw.windows.length > 0)
+    ? `<div class="window-cards-grid">
         ${aw.windows.map((w) => {
           const mod = windowModClass(w.window_type);
           const confPct = Math.round((w.window_confidence_score || 0) * 100);
@@ -507,8 +466,7 @@ export function renderExplorerTab(container, state) {
             <article class="window-card window-card--${mod}">
               <span class="window-type-label">${esc(tWindowType(w.window_type))}</span>
               <div class="window-dates">${esc(formatDateShort(w.date_start))} – ${esc(formatDateShort(w.date_end))}</div>
-              <div class="window-weeks">${esc(w.iso_week_start)} – ${esc(w.iso_week_end)} · ${esc(t('windows.expectedLift'))}: <strong>${formatPct(w.expected_lift_pct, 1, true)}</strong></div>
-              <p style="font-size:var(--text-xs);color:var(--ink-secondary);">${esc(t(`windows.descriptions.${w.window_type}`))}</p>
+              <div class="window-weeks">${esc(w.iso_week_start)} – ${esc(w.iso_week_end)} · <strong>${formatPct(w.expected_lift_pct, 1, true)}</strong></div>
               ${drivers ? `<div class="driver-tags">${drivers}</div>` : ''}
               <div class="confidence-row">
                 <span>${esc(t(`windows.confidence.${w.window_confidence_label}`))}</span>
@@ -518,73 +476,51 @@ export function renderExplorerTab(container, state) {
             </article>
           `;
         }).join('')}
-      </div>
-    `;
-  } else {
-    windowsCardsHtml = `<div class="empty-card"><p>${esc(t('windows.emptyEvergreen'))}</p></div>`;
-  }
+      </div>`
+    : `<div class="empty-card"><p>${esc(t('windows.emptyEvergreen'))}</p></div>`;
 
-  // Forecast Summary Card
   const fc = sectorObj.forecast;
-  let forecastHtml = '';
+  const traits = Array.isArray(pattern.secondary_traits) ? pattern.secondary_traits : [];
+  let techDrawerBodyHtml = `
+    <p style="font-size:var(--text-sm);color:var(--ink-secondary);">${esc(tRegimeExplain(regime))}</p>
+    ${traits.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">${traits.map((tr) => `<span class="trait-chip">${esc(t(`regimes.traits.${tr}`, null, tr))}</span>`).join('')}</div>` : ''}
+    <div class="metrics-mini-grid">
+      <div class="metric-tile"><div class="metric-tile-label">F<sub>Trend</sub></div><div class="metric-tile-val">${formatNumber(metrics.f_trend, { maximumFractionDigits: 2 })}</div></div>
+      <div class="metric-tile"><div class="metric-tile-label">F<sub>S+H</sub></div><div class="metric-tile-val">${formatNumber(metrics.f_seasonal_holiday, { maximumFractionDigits: 2 })}</div></div>
+      <div class="metric-tile"><div class="metric-tile-label">Growth/yr</div><div class="metric-tile-val">${metrics.annualized_growth_rate !== undefined && metrics.annualized_growth_rate !== null ? formatPct(metrics.annualized_growth_rate * 100, 1, true) : '—'}</div></div>
+      <div class="metric-tile"><div class="metric-tile-label">Peak / Trough</div><div class="metric-tile-val">${formatNumber(metrics.peak_to_trough_ratio, { maximumFractionDigits: 2 })}×</div></div>
+      <div class="metric-tile"><div class="metric-tile-label">MK p-val</div><div class="metric-tile-val">${formatNumber(metrics.mk_p_value, { maximumFractionDigits: 3 })}</div></div>
+      <div class="metric-tile"><div class="metric-tile-label">Spikes</div><div class="metric-tile-val">${formatNumber(metrics.spike_count)}</div></div>
+    </div>
+  `;
+
   if (fc) {
     const m26 = fc.cv_metrics?.h1_26 || {};
     const m13 = fc.cv_metrics?.h1_13 || {};
     const warn = Boolean(fc.conformal_calibration?.calibration_warning);
-    const exceedsAny = (fc.series || []).some((pt) => pt.exceeds_historical_peak_flag);
-    forecastHtml = `
-      <div class="surface-card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">${esc(t('forecast.sectionTitle'))}</h3>
-            <p class="chart-subtitle">${esc(t('forecast.modelSelected'))}: <strong>${esc(t(`forecast.models.${fc.selected_model}`, null, fc.selected_model))}</strong></p>
-          </div>
-          <span class="conformal-badge ${warn ? 'conformal-badge--warn' : 'conformal-badge--pass'}">
-            ${esc(warn ? t('forecast.calibrationWarning') : t('forecast.calibrationOk'))}
-          </span>
-        </div>
-        <div class="trait-chip" style="align-self:flex-start;">
-          ${esc(fc.beat_baseline ? t('forecast.beatBaselineTrue') : t('forecast.beatBaselineFalse'))}
-        </div>
-        <div class="metrics-mini-grid">
-          <div class="metric-tile">
-            <div class="metric-tile-label">MASE (${esc(t('forecast.metrics.horizon26'))})</div>
-            <div class="metric-tile-val">${formatNumber(m26.mase, { maximumFractionDigits: 3 })}</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-tile-label">RelMAE (${esc(t('forecast.metrics.horizon26'))})</div>
-            <div class="metric-tile-val">${formatNumber(m26.rel_mae, { maximumFractionDigits: 3 })}</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-tile-label">sMAPE (${esc(t('forecast.metrics.horizon13'))})</div>
-            <div class="metric-tile-val">${formatPct(m13.smape, 1)}</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-tile-label">${esc(t('forecast.metrics.skillScore'))} (26w)</div>
-            <div class="metric-tile-val">${formatNumber(m26.skill_score, { maximumFractionDigits: 3 })}</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-tile-label">RMSE (26w)</div>
-            <div class="metric-tile-val">${formatNumber(m26.rmse, { maximumFractionDigits: 2 })}</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-tile-label">MASE (13w)</div>
-            <div class="metric-tile-val">${formatNumber(m13.mase, { maximumFractionDigits: 3 })}</div>
-          </div>
-        </div>
-        ${exceedsAny ? `<p class="chart-footnote">${esc(t('forecast.exceedsPeakNote'))}</p>` : ''}
+    techDrawerBodyHtml += `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:var(--space-2);border-top:1px solid var(--border-subtle);">
+        <span class="trait-chip">${esc(t('forecast.modelSelected'))}: <strong>${esc(t(`forecast.models.${fc.selected_model}`, null, fc.selected_model))}</strong></span>
+        <span class="conformal-badge ${warn ? 'conformal-badge--warn' : 'conformal-badge--pass'}">${esc(warn ? t('forecast.calibrationWarning') : t('forecast.calibrationOk'))}</span>
+        <span class="trait-chip">${esc(fc.beat_baseline ? t('forecast.beatBaselineTrue') : t('forecast.beatBaselineFalse'))}</span>
+      </div>
+      <div class="metrics-mini-grid">
+        <div class="metric-tile"><div class="metric-tile-label">MASE (26w)</div><div class="metric-tile-val">${formatNumber(m26.mase, { maximumFractionDigits: 3 })}</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">RelMAE (26w)</div><div class="metric-tile-val">${formatNumber(m26.rel_mae, { maximumFractionDigits: 3 })}</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">sMAPE (13w)</div><div class="metric-tile-val">${formatPct(m13.smape, 1)}</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">Skill (26w)</div><div class="metric-tile-val">${formatNumber(m26.skill_score, { maximumFractionDigits: 3 })}</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">RMSE (26w)</div><div class="metric-tile-val">${formatNumber(m26.rmse, { maximumFractionDigits: 2 })}</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">MASE (13w)</div><div class="metric-tile-val">${formatNumber(m13.mase, { maximumFractionDigits: 3 })}</div></div>
       </div>
     `;
   } else if (status === 'seasonal_only') {
-    forecastHtml = `
-      <div class="honesty-card" style="padding:var(--space-4);">
-        <h3 class="honesty-title" style="font-size:var(--text-base);">${esc(t('honestyGate.statusLabels.seasonal_only'))}</h3>
-        <p class="honesty-desc">${esc(t('honestyGate.lockSubtitleSeasonal'))}</p>
-      </div>
-    `;
+    techDrawerBodyHtml += `<p class="chart-subtitle">${esc(t('honestyGate.lockSubtitleSeasonal'))}</p>`;
   }
 
-  const traits = Array.isArray(pattern.secondary_traits) ? pattern.secondary_traits : [];
+  techDrawerBodyHtml += `
+    <div style="padding-top:var(--space-2);border-top:1px solid var(--border-subtle);">${macroTilesHtml}</div>
+    <p class="chart-footnote">${esc(t('explorer.trendsCaveat'))} ${esc(t('explorer.decompositionIdentityNote'))}</p>
+  `;
 
   container.innerHTML = `
     <div class="section-block">
@@ -593,24 +529,15 @@ export function renderExplorerTab(container, state) {
 
       <article class="chart-card">
         <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('charts.titles.decompForecast'))}</h2>
-            <p class="chart-subtitle">${esc(t('charts.subtitles.decompForecast'))}</p>
-          </div>
-          <div class="layer-chips" role="group" aria-label="${esc(t('charts.legend'))}">
-            ${layerChipsHtml}
-          </div>
+          <h2 class="chart-title">${esc(t('charts.titles.decompForecast'))}</h2>
+          <div class="layer-chips" role="group" aria-label="${esc(t('charts.legend'))}">${layerChipsHtml}</div>
         </div>
         <div class="chart-stage" id="explorer-decomp-chart"></div>
-        <p class="chart-footnote">${esc(t('explorer.trendsCaveat'))} ${esc(t('explorer.decompositionIdentityNote'))}</p>
       </article>
 
       <article class="chart-card">
         <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('windows.sectionTitle'))}</h2>
-            <p class="chart-subtitle">${esc(t('windows.subtitle'))}</p>
-          </div>
+          <h2 class="chart-title">${esc(t('windows.sectionTitle'))}</h2>
           <div class="gantt-legend">
             <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--prep"></span>${esc(t('windows.types.launch_prep'))}</span>
             <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--surge"></span>${esc(t('windows.types.peak_surge'))}</span>
@@ -621,33 +548,13 @@ export function renderExplorerTab(container, state) {
         ${windowsCardsHtml}
       </article>
 
-      <div class="split-7-5">
-        <article class="surface-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <h3 class="chart-title">${esc(t('explorer.regimeCardTitle'))}</h3>
-            <span class="regime-badge ${regimeCssClass(regime)}">${esc(tRegime(regime))}</span>
-          </div>
-          <p style="font-size:var(--text-sm);color:var(--ink-secondary);">${esc(tRegimeExplain(regime))}</p>
-          ${traits.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">${traits.map((tr) => `<span class="trait-chip">${esc(t(`regimes.traits.${tr}`, null, tr))}</span>`).join('')}</div>` : ''}
-          <div class="metrics-mini-grid">
-            <div class="metric-tile"><div class="metric-tile-label">F<sub>Trend</sub></div><div class="metric-tile-val">${formatNumber(metrics.f_trend, { maximumFractionDigits: 2 })}</div></div>
-            <div class="metric-tile"><div class="metric-tile-label">F<sub>S+H</sub></div><div class="metric-tile-val">${formatNumber(metrics.f_seasonal_holiday, { maximumFractionDigits: 2 })}</div></div>
-            <div class="metric-tile"><div class="metric-tile-label">Growth/yr</div><div class="metric-tile-val">${metrics.annualized_growth_rate !== undefined && metrics.annualized_growth_rate !== null ? formatPct(metrics.annualized_growth_rate * 100, 1, true) : '—'}</div></div>
-            <div class="metric-tile"><div class="metric-tile-label">Peak / Trough</div><div class="metric-tile-val">${formatNumber(metrics.peak_to_trough_ratio, { maximumFractionDigits: 2 })}×</div></div>
-            <div class="metric-tile"><div class="metric-tile-label">MK p-val</div><div class="metric-tile-val">${formatNumber(metrics.mk_p_value, { maximumFractionDigits: 3 })}</div></div>
-            <div class="metric-tile"><div class="metric-tile-label">Spikes</div><div class="metric-tile-val">${formatNumber(metrics.spike_count)}</div></div>
-          </div>
-          <div style="margin-top:var(--space-2);">
-            <h4 class="tier-group-heading" style="margin-bottom:var(--space-2);"><span>${esc(t('explorer.macroSnapshotTitle'))}</span></h4>
-            ${macroTilesHtml}
-          </div>
-        </article>
-        ${forecastHtml}
-      </div>
+      <details class="tech-drawer">
+        <summary>${esc(t('overview.techDetailsToggle', null, 'Detail teknis & metodologi'))}</summary>
+        <div class="tech-drawer-body">${techDrawerBodyHtml}</div>
+      </details>
     </div>
   `;
 
-  // Hydrate interactive SVG charts after DOM mount
   const decompEl = container.querySelector('#explorer-decomp-chart');
   if (decompEl) renderDecompForecastChart(decompEl, sectorObj, state.chartLayers);
 
@@ -656,7 +563,7 @@ export function renderExplorerTab(container, state) {
 }
 
 /* ==========================================================================
-   TAB 3 — Pola Lintas Negara (Clustering & Pre-Whitened Lead-Lag BH-FDR)
+   TAB 3 — Pola Lintas Negara
    ========================================================================== */
 export function renderCrossCountryTab(container, state) {
   if (state.loading.crossCountry) {
@@ -685,7 +592,6 @@ export function renderCrossCountryTab(container, state) {
     ? allPairs.filter((p) => p.is_significant_fdr)
     : allPairs;
 
-  // Pivot heatmap: rows = partner countries present, cols = sectors present
   const pairCountries = [...new Set(allPairs.map((p) => p.country_code))].sort();
   const pairSectors = [...new Set(allPairs.map((p) => p.sector_id))];
   const pairLookup = new Map(allPairs.map((p) => [`${p.country_code}::${p.sector_id}`, p]));
@@ -701,11 +607,6 @@ export function renderCrossCountryTab(container, state) {
   } else {
     const groups = Array.isArray(clusterObj.clusters) ? clusterObj.clusters : [];
     clusterBodyHtml = `
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--space-2);">
-        <span class="trait-chip">k = <strong>${formatNumber(clusterObj.k)}</strong></span>
-        <span class="trait-chip">${esc(t('crossCountry.silhouetteLabel'))}: <strong>${formatNumber(clusterObj.silhouette_score, { maximumFractionDigits: 3 })}</strong></span>
-        <span class="trait-chip">${esc(t('crossCountry.ariLabel'))}: <strong>${formatNumber(clusterObj.bootstrap_ari_mean, { maximumFractionDigits: 3 })}</strong> (${esc(t(`crossCountry.stabilityLabels.${clusterObj.stability_label}`, null, clusterObj.stability_label || '—'))})</span>
-      </div>
       <div class="cluster-grid">
         ${groups.map((grp, i) => `
           <div class="cluster-card">
@@ -716,6 +617,16 @@ export function renderCrossCountryTab(container, state) {
           </div>
         `).join('')}
       </div>
+      <details class="tech-drawer">
+        <summary>${esc(t('overview.techDetailsToggle', null, 'Detail teknis'))}</summary>
+        <div class="tech-drawer-body">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="trait-chip">k = <strong>${formatNumber(clusterObj.k)}</strong></span>
+            <span class="trait-chip">${esc(t('crossCountry.silhouetteLabel'))}: <strong>${formatNumber(clusterObj.silhouette_score, { maximumFractionDigits: 3 })}</strong></span>
+            <span class="trait-chip">${esc(t('crossCountry.ariLabel'))}: <strong>${formatNumber(clusterObj.bootstrap_ari_mean, { maximumFractionDigits: 3 })}</strong> (${esc(t(`crossCountry.stabilityLabels.${clusterObj.stability_label}`, null, clusterObj.stability_label || '—'))})</span>
+          </div>
+        </div>
+      </details>
     `;
   }
 
@@ -770,19 +681,13 @@ export function renderCrossCountryTab(container, state) {
     <div class="section-block">
       <div class="non-causal-banner" role="note">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
-        <div>
-          <strong>${esc(t('crossCountry.leadLagGuardrailTitle'))}:</strong>
-          ${esc(t('crossCountry.leadLagGuardrailBody'))}
-        </div>
+        <div><strong>${esc(t('crossCountry.leadLagGuardrailTitle'))}:</strong> ${esc(t('crossCountry.leadLagGuardrailBody'))}</div>
       </div>
 
       <section class="surface-card">
         <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('crossCountry.clusteringTitle'))}</h2>
-            <p class="chart-subtitle">${esc(t('crossCountry.clusteringSubtitle'))}</p>
-          </div>
-          <div class="filter-field" style="min-width:210px;">
+          <h2 class="chart-title">${esc(t('crossCountry.clusteringTitle'))}</h2>
+          <div class="filter-field" style="min-width:200px;">
             <label class="sr-only" for="cluster-mode-select">${esc(t('crossCountry.clusterModeLabel'))}</label>
             <select id="cluster-mode-select" class="control-select" data-action="change-cluster-mode">
               <option value="country_aggregate"${state.clusterMode === 'country_aggregate' ? ' selected' : ''}>${esc(t('crossCountry.countryAggregate'))}</option>
@@ -796,10 +701,7 @@ export function renderCrossCountryTab(container, state) {
       <section class="split-7-5">
         <article class="chart-card">
           <div class="chart-header">
-            <div>
-              <h2 class="chart-title">${esc(t('crossCountry.leadLagTitle'))}</h2>
-              <p class="chart-subtitle">${esc(t('charts.subtitles.leadLagHeatmap'))} · ${esc(t('crossCountry.fdrTotalTested', { n: formatNumber(leadLag.total_hypotheses_tested || 0) }))}</p>
-            </div>
+            <h2 class="chart-title">${esc(t('crossCountry.leadLagTitle'))}</h2>
             <button type="button" class="filter-pill" data-action="toggle-fdr-only" aria-pressed="${state.leadLagSigOnly}">
               ${esc(t('crossCountry.significantOnly'))}
             </button>
@@ -817,17 +719,16 @@ export function renderCrossCountryTab(container, state) {
             <div class="metrics-mini-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:var(--space-3);">
               <div class="metric-tile"><div class="metric-tile-label">${esc(t('crossCountry.bestLag'))}</div><div class="metric-tile-val">${selectedPair.best_lag_weeks > 0 ? '+' : ''}${selectedPair.best_lag_weeks}w</div></div>
               <div class="metric-tile"><div class="metric-tile-label">CCF</div><div class="metric-tile-val">${formatNumber(selectedPair.ccf, { maximumFractionDigits: 3 })}</div></div>
-              <div class="metric-tile"><div class="metric-tile-label">${esc(t('crossCountry.qValueBh'))}</div><div class="metric-tile-val">${formatNumber(selectedPair.q_value_bh, { maximumFractionDigits: 3 })}</div></div>
-              <div class="metric-tile"><div class="metric-tile-label">${esc(t('crossCountry.arOrder'))}</div><div class="metric-tile-val">AR(${formatNumber(selectedPair.prewhitening_ar_order)})</div></div>
             </div>
-            <p style="font-size:var(--text-xs);color:var(--ink-secondary);margin-bottom:var(--space-2);">
+            <div id="ccf-profile-chart"></div>
+            <p class="chart-footnote" style="margin-top:var(--space-2);">
               ${esc(selectedPair.best_lag_weeks > 0
                 ? t('crossCountry.lagPositiveExplain', { country: tCountry(selectedPair.country_code), weeks: selectedPair.best_lag_weeks })
                 : selectedPair.best_lag_weeks < 0
                   ? t('crossCountry.lagNegativeExplain', { country: tCountry(selectedPair.country_code), weeks: Math.abs(selectedPair.best_lag_weeks) })
                   : t('crossCountry.lagZeroExplain'))}
+              · q=${formatNumber(selectedPair.q_value_bh, { maximumFractionDigits: 3 })} · AR(${formatNumber(selectedPair.prewhitening_ar_order)})
             </p>
-            <div id="ccf-profile-chart"></div>
           ` : `<p class="chart-subtitle">${esc(t('charts.tooltips.clickCellHint'))}</p>`}
         </aside>
       </section>
@@ -841,7 +742,7 @@ export function renderCrossCountryTab(container, state) {
 }
 
 /* ==========================================================================
-   TAB 4 — Makro & Perdagangan (World Bank WDI + UN Comtrade)
+   TAB 4 — Makro & Perdagangan
    ========================================================================== */
 export function renderTradeMacroTab(container, state) {
   if (state.loading.tradeMacro) {
@@ -863,22 +764,19 @@ export function renderTradeMacroTab(container, state) {
   const comSec = tm.comtrade_sectors?.[secId] || {};
   const tradeMode = comSec.trade_mode || 'not_applicable';
 
-  // World Bank WDI latest per country
   const wdiPanel = tm.world_bank_panel || {};
   const countries = getOrderedCountries();
-  const buildWdiSeriesItems = (indCode, key) => countries.map((code) => {
+  const buildWdiSeriesItems = (indCode) => countries.map((code) => {
     const rows = wdiPanel[code]?.[indCode] || [];
     const latest = [...rows].filter((r) => r.value !== null && r.value !== undefined).sort((a, b) => b.year - a.year)[0];
     return {
       code,
       title: tCountry(code),
       value: latest ? latest.value : null,
-      sub: latest ? `${t('tradeMacro.latestYearLabel')}: ${latest.year}` : '',
-      key,
+      sub: latest ? `${latest.year}` : '',
     };
   });
 
-  // Comtrade bilateral exports (latest year per partner)
   const expByPartner = new Map();
   for (const r of (comSec.id_exports_to_asean || [])) {
     const cur = expByPartner.get(r.partner_iso2);
@@ -890,7 +788,7 @@ export function renderTradeMacroTab(container, state) {
       code: r.partner_iso2,
       title: tCountry(r.partner_iso2),
       value: r.export_usd,
-      sub: `${r.year}${r.yoy_pct !== null && r.yoy_pct !== undefined ? ` · YoY ${formatPct(r.yoy_pct, 1, true)}` : ''}`,
+      sub: `${r.year}${r.yoy_pct !== null && r.yoy_pct !== undefined ? ` · ${formatPct(r.yoy_pct, 1, true)}` : ''}`,
     }));
 
   const impItems = (comSec.partner_world_imports || [])
@@ -901,24 +799,18 @@ export function renderTradeMacroTab(container, state) {
       title: tCountry(r.iso2),
       value: r.import_usd,
       sub: r.latest_reported_year
-        ? `${r.latest_reported_year}${r.reporting_lag_years ? ` (lag ${r.reporting_lag_years}y)` : ''}${r.mirror_fallback_used ? ` · ${t('tradeMacro.mirrorFallbackBadge')}` : ''}`
+        ? `${r.latest_reported_year}${r.reporting_lag_years ? ` (lag ${r.reporting_lag_years}y)` : ''}`
         : t('states.notAvailable'),
     }));
 
   const modeClass = tradeMode === 'merchandise_direct' ? 'direct' : tradeMode === 'proxy_only' ? 'proxy' : 'na';
 
-  let comtradeBodyHtml = '';
-  if (tradeMode === 'not_applicable') {
-    comtradeBodyHtml = `
-      <div class="honesty-card" style="padding:var(--space-5);">
+  const comtradeBodyHtml = tradeMode === 'not_applicable'
+    ? `<div class="honesty-card" style="padding:var(--space-5);">
         <h3 class="honesty-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.notApplicableTitle'))}</h3>
         <p class="honesty-desc">${esc(t('tradeMacro.notApplicableBody'))}</p>
-        ${comSec.trade_scope_note ? `<span class="trait-chip" style="align-self:flex-start;">${esc(comSec.trade_scope_note)}</span>` : ''}
-      </div>
-    `;
-  } else {
-    comtradeBodyHtml = `
-      ${tradeMode === 'proxy_only' ? `<div class="non-causal-banner" style="margin-bottom:var(--space-3);">${esc(t('tradeMacro.proxyOnlyNote'))}</div>` : ''}
+      </div>`
+    : `${tradeMode === 'proxy_only' ? `<div class="non-causal-banner" style="margin-bottom:var(--space-3);">${esc(t('tradeMacro.proxyOnlyNote'))}</div>` : ''}
       <div class="split-6-6">
         <div class="surface-card">
           <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.exportsTitle'))}</h3>
@@ -928,9 +820,7 @@ export function renderTradeMacroTab(container, state) {
           <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.importsTitle'))}</h3>
           ${impItems.length ? buildCompareBarsHtml(impItems, { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' }) : `<p class="chart-subtitle">${esc(t('tradeMacro.noComtradeData'))}</p>`}
         </div>
-      </div>
-    `;
-  }
+      </div>`;
 
   container.innerHTML = `
     <div class="section-block">
@@ -943,43 +833,33 @@ export function renderTradeMacroTab(container, state) {
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
           <span class="trade-mode-badge trade-mode--${modeClass}">${esc(t(`tradeMacro.tradeModes.${tradeMode}`))}</span>
-          ${(comSec.hs_codes || []).length ? `<span class="trait-chip">${esc(t('tradeMacro.hsCodesLabel'))}: ${(comSec.hs_codes || []).map(esc).join(', ')}</span>` : ''}
+          ${(comSec.hs_codes || []).length ? `<span class="trait-chip">HS ${(comSec.hs_codes || []).map(esc).join(', ')}</span>` : ''}
         </div>
       </section>
 
       <section class="surface-card">
-        <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('tradeMacro.comtradeTitle'))}</h2>
-            <p class="chart-subtitle">${esc(t('tradeMacro.comtradeSubtitle'))} · ${esc(t('tradeMacro.nonAdditiveNote'))}</p>
-          </div>
-        </div>
+        <h2 class="chart-title">${esc(t('tradeMacro.comtradeTitle'))}</h2>
         ${comtradeBodyHtml}
       </section>
 
       <section class="surface-card">
-        <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('tradeMacro.wdiTitle'))}</h2>
-            <p class="chart-subtitle">${esc(t('tradeMacro.wdiSubtitle'))} · ${esc(t('tradeMacro.wdiLagNote'))}</p>
-          </div>
-        </div>
+        <h2 class="chart-title">${esc(t('tradeMacro.wdiTitle'))}</h2>
         <div class="split-6-6">
           <div class="surface-card">
             <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.indicators.gdpPerCapita'))}</h3>
-            ${buildCompareBarsHtml(buildWdiSeriesItems('NY.GDP.PCAP.CD', 'gdp_per_capita_usd'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--export' })}
+            ${buildCompareBarsHtml(buildWdiSeriesItems('NY.GDP.PCAP.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--export' })}
           </div>
           <div class="surface-card">
             <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.indicators.internetUsers'))}</h3>
-            ${buildCompareBarsHtml(buildWdiSeriesItems('IT.NET.USER.ZS', 'internet_users_pct'), { valueFormatter: (v) => formatPct(v, 1), fillClass: 'bar-fill--import', maxVal: 100 })}
+            ${buildCompareBarsHtml(buildWdiSeriesItems('IT.NET.USER.ZS'), { valueFormatter: (v) => formatPct(v, 1), fillClass: 'bar-fill--import', maxVal: 100 })}
           </div>
           <div class="surface-card">
             <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.indicators.population'))}</h3>
-            ${buildCompareBarsHtml(buildWdiSeriesItems('SP.POP.TOTL', 'population'), { valueFormatter: (v) => formatMacroValue('population', v), fillClass: 'bar-fill--export' })}
+            ${buildCompareBarsHtml(buildWdiSeriesItems('SP.POP.TOTL'), { valueFormatter: (v) => formatMacroValue('population', v), fillClass: 'bar-fill--export' })}
           </div>
           <div class="surface-card">
             <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.indicators.householdConsumption'))}</h3>
-            ${buildCompareBarsHtml(buildWdiSeriesItems('NE.CON.PRVT.CD', 'household_consumption_usd'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' })}
+            ${buildCompareBarsHtml(buildWdiSeriesItems('NE.CON.PRVT.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' })}
           </div>
         </div>
       </section>
@@ -988,7 +868,7 @@ export function renderTradeMacroTab(container, state) {
 }
 
 /* ==========================================================================
-   TAB 5 — Metodologi, Validasi Ritel & Kesegaran Data
+   TAB 5 — Metodologi & Validasi (Clean Cards + Technical Drawer)
    ========================================================================== */
 export function renderMethodologyTab(container, state) {
   const manifest = state.data.manifest;
@@ -1004,7 +884,7 @@ export function renderMethodologyTab(container, state) {
     const st = item?.validation_status || 'unavailable';
     const isVal = st === 'validated';
     const results = Array.isArray(item?.results) ? item.results : [];
-    const topRes = results.slice(0, 3);
+    const topRes = results.slice(0, 2);
 
     return `
       <article class="validation-card ${isVal ? 'validation-card--validated' : 'validation-card--unavailable'}">
@@ -1018,19 +898,18 @@ export function renderMethodologyTab(container, state) {
           </span>
         </div>
         ${item?.source_name ? `<div class="chart-subtitle">${esc(item.source_name)}${item.data_through_month ? ` · ${esc(item.data_through_month)}` : ''}</div>` : ''}
-        <p style="font-size:var(--text-xs);color:var(--ink-secondary);">${esc(t(`retail.statusNotes.${st}`, null, ''))}</p>
         ${topRes.length ? topRes.map((r) => {
           const rPct = Math.min(100, Math.abs(r.pearson_r || 0) * 100);
           return `
-            <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border-subtle);font-size:var(--text-xs);">
+            <div style="margin-top:4px;font-size:var(--text-xs);">
               <div style="display:flex;justify-content:space-between;gap:6px;">
-                <strong>${esc(tSector(r.sector_id))} (L${r.lag_months})</strong>
-                <span>r=${formatNumber(r.pearson_r, { maximumFractionDigits: 2 })} · ρ=${formatNumber(r.spearman_rho, { maximumFractionDigits: 2 })}</span>
+                <span>${esc(tSector(r.sector_id))} (L${r.lag_months})</span>
+                <strong>r=${formatNumber(r.pearson_r, { maximumFractionDigits: 2 })}</strong>
               </div>
               <div class="corr-meter" style="margin-top:4px;" aria-hidden="true"><div class="corr-fill" style="width:${rPct.toFixed(0)}%;"></div></div>
             </div>
           `;
-        }).join('') : ''}
+        }).join('') : `<p class="chart-subtitle">${esc(t(`retail.statusNotes.${st}`, null, ''))}</p>`}
       </article>
     `;
   }).join('');
@@ -1044,7 +923,7 @@ export function renderMethodologyTab(container, state) {
         <td><span class="tier-pill ${m.tier === 1 ? 'tier-pill--t1' : 'tier-pill--t2'}">T${m.tier}</span></td>
         <td>${formatNumber(m.fresh_series_count)}</td>
         <td>${formatNumber(m.stale_series_count)}</td>
-        <td>${m.oldest_fetch_utc ? esc(formatDateShort(m.oldest_fetch_utc)) : esc(t('freshness.labels.not_yet_fetched'))}</td>
+        <td>${m.oldest_fetch_utc ? esc(formatDateShort(m.oldest_fetch_utc)) : '—'}</td>
       </tr>
     `;
   }).join('');
@@ -1063,81 +942,71 @@ export function renderMethodologyTab(container, state) {
     <div class="section-block">
       <section class="surface-card">
         <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('retail.title'))}</h2>
-            <p class="chart-subtitle">${esc(t('retail.subtitle'))} · ${esc(t('retail.caveatScopeMismatch'))}</p>
-          </div>
+          <h2 class="chart-title">${esc(t('retail.title'))}</h2>
+          <span class="trait-chip">${esc(t('freshness.statsVersion'))}: <strong>${esc(stats.stats_engine_version || '—')}</strong></span>
         </div>
         <div class="validation-grid">${retailCardsHtml}</div>
       </section>
 
-      <section class="surface-card">
-        <div class="chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('freshness.title'))}</h2>
-            <p class="chart-subtitle">${esc(t('freshness.subtitle'))}</p>
-          </div>
-          <span class="trait-chip">${esc(t('freshness.statsVersion'))}: <strong>${esc(stats.stats_engine_version || '—')}</strong></span>
+      <section class="kpi-strip" aria-label="Calibration summary">
+        <div class="kpi-item">
+          <span class="kpi-label">${esc(t('kpis.beatBaselineRate'))}</span>
+          <span class="kpi-value">${stats.forecast_beat_baseline_rate !== null && stats.forecast_beat_baseline_rate !== undefined ? formatPct(stats.forecast_beat_baseline_rate * 100, 1) : '—'}</span>
         </div>
-        <div class="metrics-mini-grid" style="margin-bottom:var(--space-2);">
-          <div class="metric-tile">
-            <div class="metric-tile-label">${esc(t('kpis.beatBaselineRate'))}</div>
-            <div class="metric-tile-val">${stats.forecast_beat_baseline_rate !== null && stats.forecast_beat_baseline_rate !== undefined ? formatPct(stats.forecast_beat_baseline_rate * 100, 1) : '—'}</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-tile-label">${esc(t('kpis.conformalCoverage80'))}</div>
-            <div class="metric-tile-val">${stats.global_conformal_coverage_80 !== null && stats.global_conformal_coverage_80 !== undefined ? formatPct(stats.global_conformal_coverage_80 * 100, 1) : '—'}</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-tile-label">${esc(t('kpis.conformalCoverage95'))}</div>
-            <div class="metric-tile-val">${stats.global_conformal_coverage_95 !== null && stats.global_conformal_coverage_95 !== undefined ? formatPct(stats.global_conformal_coverage_95 * 100, 1) : '—'}</div>
-          </div>
+        <div class="kpi-item">
+          <span class="kpi-label">${esc(t('kpis.conformalCoverage80'))}</span>
+          <span class="kpi-value">${stats.global_conformal_coverage_80 !== null && stats.global_conformal_coverage_80 !== undefined ? formatPct(stats.global_conformal_coverage_80 * 100, 1) : '—'}</span>
         </div>
-        <div class="split-6-6">
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>${esc(t('freshness.columns.country'))}</th>
-                  <th>Tier</th>
-                  <th>${esc(t('freshness.columns.freshCount'))}</th>
-                  <th>${esc(t('freshness.columns.staleCount'))}</th>
-                  <th>${esc(t('freshness.columns.lastFetch'))}</th>
-                </tr>
-              </thead>
-              <tbody>${telemetryRows}</tbody>
-            </table>
-          </div>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>${esc(t('freshness.columns.source'))}</th>
-                  <th>${esc(t('freshness.columns.status'))}</th>
-                  <th>${esc(t('freshness.columns.lastFetch'))}</th>
-                </tr>
-              </thead>
-              <tbody>${sourcesRows}</tbody>
-            </table>
-          </div>
+        <div class="kpi-item">
+          <span class="kpi-label">${esc(t('kpis.conformalCoverage95'))}</span>
+          <span class="kpi-value">${stats.global_conformal_coverage_95 !== null && stats.global_conformal_coverage_95 !== undefined ? formatPct(stats.global_conformal_coverage_95 * 100, 1) : '—'}</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">${esc(t('kpis.totalSeries'))}</span>
+          <span class="kpi-value">${formatNumber(manifest?.counts?.total_series || 176)}</span>
         </div>
       </section>
 
-      <section class="surface-card">
-        <h2 class="chart-title">${esc(t('methodology.title'))}</h2>
-        <p class="chart-subtitle">${esc(t('methodology.subtitle'))}</p>
-        <div class="split-6-6">
-          <div class="cluster-card"><strong>${esc(t('methodology.layers.l1Title'))}</strong><p style="font-size:var(--text-xs);color:var(--ink-secondary);">${esc(t('methodology.layers.l1Body'))}</p></div>
-          <div class="cluster-card"><strong>${esc(t('methodology.layers.l2Title'))}</strong><p style="font-size:var(--text-xs);color:var(--ink-secondary);">${esc(t('methodology.layers.l2Body'))}</p></div>
-          <div class="cluster-card"><strong>${esc(t('methodology.layers.l3Title'))}</strong><p style="font-size:var(--text-xs);color:var(--ink-secondary);">${esc(t('methodology.layers.l3Body'))}</p></div>
-          <div class="cluster-card"><strong>${esc(t('methodology.layers.l4Title'))}</strong><p style="font-size:var(--text-xs);color:var(--ink-secondary);">${esc(t('methodology.layers.l4Body'))}</p></div>
+      <details class="tech-drawer">
+        <summary>${esc(t('overview.techDetailsToggle', null, 'Detail teknis & kesegaran data'))}</summary>
+        <div class="tech-drawer-body">
+          <div class="split-6-6">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>${esc(t('freshness.columns.country'))}</th>
+                    <th>Tier</th>
+                    <th>${esc(t('freshness.columns.freshCount'))}</th>
+                    <th>${esc(t('freshness.columns.staleCount'))}</th>
+                    <th>${esc(t('freshness.columns.lastFetch'))}</th>
+                  </tr>
+                </thead>
+                <tbody>${telemetryRows}</tbody>
+              </table>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>${esc(t('freshness.columns.source'))}</th>
+                    <th>${esc(t('freshness.columns.status'))}</th>
+                    <th>${esc(t('freshness.columns.lastFetch'))}</th>
+                  </tr>
+                </thead>
+                <tbody>${sourcesRows}</tbody>
+              </table>
+            </div>
+          </div>
+          <div class="split-6-6">
+            <div class="cluster-card"><strong>${esc(t('methodology.layers.l1Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l1Body'))}</p></div>
+            <div class="cluster-card"><strong>${esc(t('methodology.layers.l2Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l2Body'))}</p></div>
+            <div class="cluster-card"><strong>${esc(t('methodology.layers.l3Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l3Body'))}</p></div>
+            <div class="cluster-card"><strong>${esc(t('methodology.layers.l4Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l4Body'))}</p></div>
+          </div>
+          <p class="chart-footnote">${esc(t('methodology.translationBody'))} · ${esc(t('methodology.hijriCaveat'))}</p>
         </div>
-        <div class="cluster-card" style="margin-top:var(--space-2);">
-          <strong>${esc(t('methodology.translationTitle'))}</strong>
-          <p style="font-size:var(--text-xs);color:var(--ink-secondary);">${esc(t('methodology.translationBody'))}</p>
-          <p style="font-size:var(--text-xs);color:var(--ink-muted);">${esc(t('methodology.hijriCaveat'))}</p>
-        </div>
-      </section>
+      </details>
     </div>
   `;
 }

@@ -1,5 +1,5 @@
 /**
- * Node.js frontend & i18n contract test suite (PRD §7 AC-10, AC-11, AC-12).
+ * Node.js frontend, assets & i18n contract test suite (PRD §7 AC-10, AC-11, AC-12).
  * Zero external deps — uses built-in fs, path, assert.
  */
 
@@ -13,6 +13,8 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const DOCS_DIR = path.join(REPO_ROOT, 'docs');
 const I18N_DIR = path.join(DOCS_DIR, 'i18n');
+const FONTS_DIR = path.join(DOCS_DIR, 'fonts');
+const PHOTOS_DIR = path.join(DOCS_DIR, 'assets', 'photos');
 
 const EXPECTED_LANGS_AZ = [
   { code: 'id', label: 'Bahasa Indonesia', quality: 'curated' },
@@ -30,6 +32,14 @@ const EXPECTED_LANGS_AZ = [
 ];
 
 const NON_LATIN_CODES = ['my', 'km', 'lo', 'zh', 'ta', 'th'];
+const EXPECTED_PHOTOS = [
+  'harbour-chip.webp',
+  'harbour-cover.webp',
+  'sector-fashion.webp',
+  'sector-fb.webp',
+  'sector-beauty.webp',
+  'sector-tech.webp',
+];
 
 function flattenKeys(obj, prefix = '') {
   const keys = [];
@@ -103,7 +113,6 @@ await test('i18n.js LANGUAGES matches exact A-Z dropdown order from PRD §6.3', 
   const actual = mod.LANGUAGES.map((l) => ({ code: l.code, label: l.label, quality: l.quality }));
   assert.deepEqual(actual, EXPECTED_LANGS_AZ, 'LANGUAGES order or metadata does not match PRD §6.3');
 
-  // Verify strict A-Z alphabetical sorting by label
   const labels = actual.map((l) => l.label);
   const sorted = [...labels].sort((a, b) => a.localeCompare(b, 'en'));
   assert.deepEqual(labels, sorted, `Labels are not strictly sorted A-Z: ${labels.join(' | ')}`);
@@ -119,6 +128,23 @@ await test('Non-Latin font lazy map covers my, km, lo, zh, ta, th with zero eage
   assert.ok(!/fonts\.googleapis\.com/i.test(html), 'index.html must NOT eagerly link Google Fonts');
   for (const fontName of ['Myanmar', 'Khmer', 'Lao', 'Noto+Sans+SC', 'Tamil', 'Thai']) {
     assert.ok(!html.includes(fontName), `index.html must NOT eagerly reference ${fontName}`);
+  }
+});
+
+await test('Local Inter variable font (wOF2) and all 6 curated WebP photos exist', () => {
+  const fontPath = path.join(FONTS_DIR, 'inter-var.woff2');
+  assert.ok(fs.existsSync(fontPath), 'docs/fonts/inter-var.woff2 must exist');
+  const header = fs.readFileSync(fontPath).subarray(0, 4).toString('ascii');
+  assert.equal(header, 'wOF2', `inter-var.woff2 must start with wOF2 signature, got "${header}"`);
+
+  const tokensCss = fs.readFileSync(path.join(DOCS_DIR, 'css', 'tokens.css'), 'utf8');
+  assert.ok(tokensCss.includes('../fonts/inter-var.woff2'), 'tokens.css must load local ../fonts/inter-var.woff2');
+
+  for (const name of EXPECTED_PHOTOS) {
+    const p = path.join(PHOTOS_DIR, name);
+    assert.ok(fs.existsSync(p), `Missing curated photo: ${name}`);
+    const stat = fs.statSync(p);
+    assert.ok(stat.size > 1000, `Photo ${name} appears unexpectedly small (${stat.size} bytes)`);
   }
 });
 
@@ -145,7 +171,6 @@ await test('index.html loads CSS in exact cascade order and has zero heavy CDN J
 });
 
 const failed = results.filter((r) => !r.ok);
-// Give async tests a brief tick if needed (note: sync wrapper ran above, verify async properly below)
 if (failed.length > 0) {
   console.error(`\nSummary: ${results.length - failed.length}/${results.length} passed, ${failed.length} failed`);
   process.exit(1);

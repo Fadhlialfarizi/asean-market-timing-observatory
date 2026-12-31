@@ -1,10 +1,10 @@
 /* ==========================================================================
-   ASEAN Market Timing Observatory — Responsive Layout & Embed Protocol
-   Tested structurally for: 360px–430px mobile, 768px tablet, 1280px+ desktop
-   Guarantees: Zero horizontal overflow, compact embed chrome, rAF/CSS pause
+   ASEAN Market Timing Observatory — Tidewell Editorial Layout & Embed System
+   Responsive Guarantee: 360px–430px mobile, 768px tablet, 1280px+ desktop
+   Zero horizontal overflow, single-row floating topbar, hard embed pause
    ========================================================================== */
 
-/* --- 1. Base Reset & Overflow Safeguard --- */
+/* --- 1. Clean Base Reset & Overflow Safeguard --- */
 *,
 *::before,
 *::after {
@@ -25,8 +25,10 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-ui);
   font-size: var(--text-base);
+  font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
   display: flex;
@@ -60,7 +62,7 @@ ul, ol {
 a {
   color: var(--brand-accent);
   text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 a:hover {
@@ -73,7 +75,6 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* Utility Classes */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -96,7 +97,6 @@ a:hover {
   display: none !important;
 }
 
-/* Skip Navigation Link */
 .skip-link {
   position: fixed;
   top: -100px;
@@ -105,8 +105,9 @@ a:hover {
   padding: var(--space-2) var(--space-4);
   background: var(--brand-primary);
   color: var(--ink-inverse);
-  border-radius: var(--radius-sm);
-  font-weight: 600;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
   text-decoration: none;
   transition: top var(--dur-fast) var(--ease-out);
 }
@@ -115,7 +116,7 @@ a:hover {
   top: var(--space-3);
 }
 
-/* --- 2. App Shell & Container --- */
+/* --- 2. App Shell & Airy Container --- */
 .app-shell {
   display: flex;
   flex-direction: column;
@@ -143,72 +144,97 @@ a:hover {
   }
 }
 
-/* --- 3. Sticky Compact Topbar & 5-Tab Pill Navigation --- */
+/* --- 3. Single-Row Floating Tidewell Topbar --- */
 .topbar {
   position: sticky;
   top: 0;
   z-index: var(--z-topbar);
   background: var(--bg-topbar);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-default);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .topbar-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand controls"
+    "nav nav";
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: var(--topbar-height);
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
   padding-block: var(--space-2);
 }
 
+.topbar-brand {
+  grid-area: brand;
+  min-width: 0;
+}
+
 .topbar-controls {
+  grid-area: controls;
   display: flex;
   align-items: center;
   gap: var(--space-2);
   flex-shrink: 0;
 }
 
-/* 5-Tab Navigation Bar (Scroll-safe on 360px mobile, crisp row on desktop) */
 .tab-nav {
-  border-top: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  grid-area: nav;
+  min-width: 0;
 }
 
 .tab-nav-inner {
   display: flex;
   align-items: center;
+  gap: var(--space-1);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
-  gap: var(--space-1);
-  padding-block: var(--space-2);
+  padding-block: 2px;
 }
 
 .tab-nav-inner::-webkit-scrollbar {
   display: none;
 }
 
-/* --- 4. Main Content Area & Tab Panels --- */
+/* Single-Row Floating Header on Desktop (>= 1024px) */
+@media (min-width: 1024px) {
+  .topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav controls";
+    min-height: var(--topbar-height);
+    column-gap: var(--space-5);
+    row-gap: 0;
+    padding-block: var(--space-2);
+  }
+
+  .tab-nav-inner {
+    justify-content: center;
+    gap: var(--space-2);
+  }
+}
+
+/* --- 4. Main Content Canvas & Airy Section Rhythm --- */
 .main-content {
   flex: 1 0 auto;
-  padding-block: var(--space-5) var(--space-8);
+  padding-block: var(--space-6) var(--space-10);
   min-width: 0;
 }
 
 @media (min-width: 768px) {
   .main-content {
-    padding-block: var(--space-6) var(--space-10);
+    padding-block: var(--space-8) var(--space-12);
   }
 }
 
 .tab-panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-8);
   min-width: 0;
 }
 
@@ -219,7 +245,7 @@ a:hover {
 .section-block {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
   min-width: 0;
 }
 
@@ -234,9 +260,9 @@ a:hover {
 .section-title {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 600;
+  font-weight: var(--weight-display);
   line-height: var(--leading-tight);
-  letter-spacing: -0.015em;
+  letter-spacing: var(--tracking-heading);
   color: var(--ink-primary);
 }
 
@@ -244,37 +270,34 @@ a:hover {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   color: var(--ink-secondary);
-  max-width: 70ch;
+  max-width: 58ch;
 }
 
-/* --- 5. Purpose-Driven Editorial Grid Layouts --- */
+/* --- 5. Tidewell Editorial Layout Patterns --- */
 
-/* 5a. Hero Executive Asymmetric Split (7/5 on desktop) */
-.hero-split {
+/* 5a. Frameless KPI Strip (Hairline Dividers, Zero Boxed Cards) */
+.kpi-strip {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-  align-items: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-5);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
 }
 
-@media (min-width: 1024px) {
-  .hero-split {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-6);
+@media (min-width: 900px) {
+  .kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding-block: var(--space-6);
   }
 }
 
-/* 5b. KPI Stat Row (1-col tiny / 2-col mobile+tablet / 4-col desktop) */
+/* Back-compat KPI grid for inner sub-views */
 .kpi-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
-}
-
-@media (min-width: 390px) {
-  .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 1024px) {
@@ -284,7 +307,47 @@ a:hover {
   }
 }
 
-/* 5c. 11-Country ASEAN Interactive Matrix */
+/* 5b. Interactive Fanned 4-Card Photo Deck */
+.photo-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding-block: var(--space-2) var(--space-4);
+  max-width: 1040px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .photo-deck {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding-block: var(--space-4) var(--space-6);
+    align-items: end;
+  }
+}
+
+/* 5c. Dark Obsidian Spotlight Band Grid */
+.dark-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 680px) {
+  .dark-stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .dark-stage-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+/* 5d. Airy 11-Country ASEAN Matrix */
 .asean-matrix {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -303,14 +366,14 @@ a:hover {
   }
 }
 
-@media (min-width: 1180px) {
+@media (min-width: 1120px) {
   .asean-matrix {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-4);
   }
 }
 
-/* 5d. Asymmetric 2-Column Editorial Splits (7/5 & 6/6) */
+/* 5e. Asymmetric Editorial Splits */
 .split-7-5 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -339,17 +402,17 @@ a:hover {
   }
 }
 
-/* 5e. Explorer Filter Control Bar */
+/* 5f. Filter Control Pill Bar */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: var(--space-3);
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-5);
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xs);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--hairline-inner), var(--shadow-xs);
 }
 
 .filter-field {
@@ -360,7 +423,7 @@ a:hover {
   min-width: 0;
 }
 
-/* 5f. 3 Action Window Cards Grid */
+/* 5g. 3 Action Window Cards Grid */
 .window-cards-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -374,7 +437,7 @@ a:hover {
   }
 }
 
-/* 5g. Retail Validation 11-Country Cards Grid */
+/* 5h. Retail Validation Cards Grid */
 .validation-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -394,32 +457,44 @@ a:hover {
   }
 }
 
-/* --- 6. Persistent Disclaimer Bar & Footer --- */
+/* --- 6. Minimalist Persistent Disclaimer Bar & Quiet Footer --- */
 .disclaimer-bar {
   position: sticky;
   bottom: 0;
   z-index: var(--z-disclaimer);
-  background: var(--bg-surface);
-  border-top: 2px solid var(--brand-primary);
-  box-shadow: 0 -2px 10px rgba(18, 27, 26, 0.06);
+  background: var(--bg-topbar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-default);
 }
 
 .disclaimer-bar-inner {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-2);
-  padding-block: var(--space-2);
-  font-size: var(--text-xs);
-  line-height: 1.45;
+  padding-block: 7px;
+  font-size: 0.72rem;
+  line-height: 1.4;
   color: var(--ink-secondary);
 }
 
+.disclaimer-bar-inner p {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .disclaimer-bar-inner p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 .site-footer {
-  background: var(--bg-subtle);
-  border-top: 1px solid var(--border-default);
   padding-block: var(--space-5);
   color: var(--ink-muted);
   font-size: var(--text-xs);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .site-footer-inner {
@@ -435,7 +510,7 @@ a:hover {
    Matches Muhamad-Fadhli-Alfarizi.github.io iframe integration contract
    ========================================================================== */
 html.is-embedded {
-  --topbar-height: 48px;
+  --topbar-height: 52px;
 }
 
 html.is-embedded .container {
@@ -452,7 +527,6 @@ html.is-embedded .topbar-inner {
   padding-block: var(--space-1);
 }
 
-html.is-embedded .brand-sub,
 html.is-embedded .site-footer {
   display: none;
 }
@@ -462,16 +536,21 @@ html.is-embedded .main-content {
 }
 
 html.is-embedded .tab-panel {
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
-html.is-embedded .hero-strip {
-  padding: var(--space-4);
+html.is-embedded .editorial-hero {
+  padding-block: var(--space-3) var(--space-2);
+}
+
+html.is-embedded .dark-stage-band {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
 }
 
 html.is-embedded .disclaimer-bar-inner {
-  padding-block: var(--space-1) var(--space-2);
-  font-size: 0.7rem;
+  padding-block: 5px;
+  font-size: 0.69rem;
 }
 
 /* Hard Pause When Iframe Is Off-Screen / Hidden (Zero CPU/Battery Drain) */
