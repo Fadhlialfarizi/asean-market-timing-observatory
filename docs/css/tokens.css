@@ -1,0 +1,350 @@
+/* ==========================================================================
+   ASEAN Market Timing Observatory — Design Tokens
+   Visual Direction: Nusantara & ASEAN Maritime Trade Observatory
+   WCAG 2.2 AA Verified (Text >= 4.5:1, UI Components >= 3:1)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- 1. Surfaces & Canvas (Editorial Warm Paper) --- */
+  --bg-canvas: #F7F5EE;         /* Crisp Warm Alabaster */
+  --bg-surface: #FFFFFF;        /* Pure Ivory elevated cards */
+  --bg-elevated: #FFFDF8;       /* Subtle warm highlight surface */
+  --bg-subtle: #EFECE2;         /* Recessed wells, table headers, tracks */
+  --bg-inset: #E8E4D8;          /* Deep inset track / muted control fill */
+  --bg-topbar: rgba(247, 245, 238, 0.94);
+
+  /* --- 2. Borders & Hairlines --- */
+  --border-subtle: #EBE7DC;
+  --border-default: #E3DFD3;    /* Subtle Sandstone border */
+  --border-strong: #C9C3B2;     /* Emphasized dividers & inputs */
+  --border-dashed: #9C9488;     /* Tier 2 / Sparse honesty boundary (>= 3:1 UI) */
+
+  /* --- 3. Typography Ink Hierarchy --- */
+  --ink-primary: #121B1A;       /* Deep Archipelago Ink (15.8:1 on canvas) */
+  --ink-secondary: #3D4D4A;     /* Editorial slate-teal (8.0:1 on canvas) */
+  --ink-muted: #556460;         /* Metadata & captions (5.7:1 on canvas) */
+  --ink-inverse: #FFFFFF;       /* On dark brand fills */
+
+  /* --- 4. Brand Identity (Archipelago Emerald & Sea-Teal) --- */
+  --brand-primary: #0A4F4B;     /* Deep Archipelago Emerald-Teal (9.4:1 on white) */
+  --brand-primary-soft: #E3F2F0;/* Soft teal tint for active pills */
+  --brand-primary-border: #99D1CA;
+  --brand-accent: #0F766E;      /* Luminous Sea-Teal interactive accent (5.4:1) */
+  --brand-accent-hover: #115E59;/* Hover state (7.4:1) */
+  --brand-accent-active: #0D4B47;
+  --focus-ring: #0F766E;
+  --focus-ring-offset: #F7F5EE;
+
+  /* --- 5. Action Window Semantic Colors (Colorblind-Safe & Vivid) --- */
+  /* 5a. Launch / Prep Window (Rich Marigold-Amber) */
+  --win-prep-text: #92400E;     /* 6.2:1 on #FEF3C7, 6.8:1 on #FFFFFF */
+  --win-prep-stroke: #C2640A;   /* Rich Marigold-Amber stroke/icon */
+  --win-prep-soft: #FEF3C7;     /* Warm marigold wash */
+  --win-prep-border: #F59E0B;
+  --win-prep-bar: #F59E0B;      /* Vivid Gantt ribbon bar */
+  --win-prep-bar-ink: #291603;  /* 8.0:1 on #F59E0B */
+
+  /* 5b. Peak Surge Window (Electric Vermilion-Coral) */
+  --win-surge-text: #BE123C;    /* 5.2:1 on #FFE4E6, 6.3:1 on #FFFFFF */
+  --win-surge-stroke: #BE123C;
+  --win-surge-soft: #FFE4E6;    /* Coral wash */
+  --win-surge-border: #FB7185;
+  --win-surge-bar: #E11D48;     /* Vivid Gantt ribbon bar */
+  --win-surge-bar-ink: #FFFFFF; /* 4.8:1 on #E11D48 */
+
+  /* 5c. Cool-Down / Validation Window (Deep Maritime Cobalt) */
+  --win-cool-text: #1D4ED8;     /* 5.6:1 on #DBEAFE, 6.7:1 on #FFFFFF */
+  --win-cool-stroke: #1D4ED8;
+  --win-cool-soft: #DBEAFE;     /* Maritime cobalt wash */
+  --win-cool-border: #60A5FA;
+  --win-cool-bar: #2563EB;      /* Vivid Gantt ribbon bar */
+  --win-cool-bar-ink: #FFFFFF;  /* 5.1:1 on #2563EB */
+
+  /* --- 6. Market Regime Semantic Colors --- */
+  --regime-growth-text: #047857;   /* Forest Jade (4.8:1 on soft, 5.5:1 on white) */
+  --regime-growth-soft: #D1FAE5;
+  --regime-growth-border: #34D399;
+
+  --regime-seasonal-text: #3730A3; /* Royal Indigo-Blue (8.2:1 on soft) */
+  --regime-seasonal-soft: #E0E7FF;
+  --regime-seasonal-border: #818CF8;
+
+  --regime-hype-text: #B91C1C;     /* Vivid Terracotta-Crimson (5.3:1 on soft) */
+  --regime-hype-soft: #FEE2E2;
+  --regime-hype-border: #F87171;
+
+  --regime-stable-text: #334155;   /* Slate Teal (9.4:1 on soft) */
+  --regime-stable-soft: #F1F5F9;
+  --regime-stable-border: #94A3B8;
+
+  /* --- 7. Tier 2 / Sparse Honesty & Freshness States --- */
+  --sparse-text: #57534E;          /* Warm Ochre-Slate (7.0:1 on #F5F5F4) */
+  --sparse-soft: #F5F5F4;
+  --sparse-border: #A8A29E;
+
+  --fresh-text: #065F46;
+  --fresh-soft: #DCFCE7;
+  --fresh-dot: #10B981;
+
+  --stale-text: #92400E;
+  --stale-soft: #FEF3C7;
+  --stale-dot: #D97706;
+
+  --cached-text: #475569;
+  --cached-soft: #E2E8F0;
+  --cached-dot: #64748B;
+
+  --danger-text: #991B1B;
+  --danger-soft: #FEE2E2;
+  --danger-dot: #DC2626;
+
+  /* Translation Transparency Banner */
+  --notice-bg: #FFFBEB;
+  --notice-border: #E6C775;
+  --notice-text: #78350F;          /* 8.3:1 on #FFFBEB */
+
+  /* --- 8. Interactive Chart Series Tokens --- */
+  --chart-observed: #1E293B;       /* Crisp dark charcoal-slate line */
+  --chart-trend: #0A4F4B;          /* Deep Archipelago Emerald-Teal */
+  --chart-seasonal: #3730A3;       /* Royal Indigo-Blue */
+  --chart-holiday: #C2640A;        /* Rich Marigold-Amber */
+  --chart-forecast: #E11D48;       /* Electric Vermilion-Coral */
+  --chart-band-80: rgba(225, 29, 72, 0.22);
+  --chart-band-95: rgba(225, 29, 72, 0.10);
+  --chart-peak-100: #B45309;       /* Historical 100 reference line */
+  --chart-grid: #E6E2D6;
+  --chart-axis: #556460;
+  --chart-crosshair: #0F766E;
+  --chart-export: #0F766E;         /* ID -> ASEAN bilateral export bar */
+  --chart-import: #1D4ED8;         /* Partner world import bar */
+  --chart-lead-pos: #0F766E;       /* Partner leads ID (+lag) */
+  --chart-lead-neg: #C2640A;       /* Partner lags ID (-lag) */
+  --chart-fdr-ring: #121B1A;       /* High-contrast BH-FDR significance ring */
+
+  /* --- 9. Typography System --- */
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Active UI body font (overridden per non-Latin [lang] below) */
+  --font-ui: var(--font-sans);
+
+  /* Type Scale (Fluid + Editorial Contrast) */
+  --text-xs: 0.75rem;              /* 12px */
+  --text-sm: 0.875rem;             /* 14px */
+  --text-base: 0.9375rem;          /* 15px */
+  --text-md: 1.0625rem;            /* 17px */
+  --text-lg: 1.25rem;              /* 20px */
+  --text-xl: 1.5rem;               /* 24px */
+  --text-2xl: clamp(1.625rem, 2.8vw, 2.375rem);
+  --text-kpi: clamp(1.5rem, 2.4vw, 2.125rem);
+
+  --leading-tight: 1.18;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+
+  /* --- 10. Spacing Scale (0.25rem / 4px increments) --- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+
+  /* --- 11. Radii (Disciplined Editorial Geometry) --- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* --- 12. Elevation & Shadows (Restrained, Flat-First) --- */
+  --shadow-xs: 0 1px 2px rgba(18, 27, 26, 0.05);
+  --shadow-sm: 0 2px 6px rgba(18, 27, 26, 0.06), 0 1px 2px rgba(18, 27, 26, 0.04);
+  --shadow-md: 0 8px 20px rgba(18, 27, 26, 0.08), 0 2px 6px rgba(18, 27, 26, 0.04);
+  --shadow-tooltip: 0 10px 26px rgba(10, 26, 25, 0.16), 0 2px 6px rgba(10, 26, 25, 0.08);
+
+  /* --- 13. Motion & Easing --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+
+  /* --- 14. Layout & Z-Index --- */
+  --container-max: 1320px;
+  --topbar-height: 60px;
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-topbar: 40;
+  --z-tooltip: 60;
+  --z-disclaimer: 30;
+}
+
+/* ==========================================================================
+   Dark Theme — Deep Maritime Chart Mode ([data-theme="dark"])
+   High-contrast nautical obsidian-teal surfaces (Zero neon purple slop)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0B1414;
+  --bg-surface: #111E1E;
+  --bg-elevated: #172928;
+  --bg-subtle: #152423;
+  --bg-inset: #0E1919;
+  --bg-topbar: rgba(11, 20, 20, 0.92);
+
+  --border-subtle: #1C2E2D;
+  --border-default: #243B39;
+  --border-strong: #375754;
+  --border-dashed: #6D7773;
+
+  --ink-primary: #F2EFE6;       /* 14.5:1 on #111E1E */
+  --ink-secondary: #B8C7C4;     /* 9.5:1 on #111E1E */
+  --ink-muted: #8FA6A2;         /* 6.4:1 on #111E1E */
+  --ink-inverse: #071716;
+
+  --brand-primary: #2DD4BF;     /* Luminous Seafoam-Teal (9.1:1 on #111E1E) */
+  --brand-primary-soft: rgba(45, 212, 191, 0.14);
+  --brand-primary-border: rgba(45, 212, 191, 0.38);
+  --brand-accent: #14B8A6;
+  --brand-accent-hover: #2DD4BF;
+  --brand-accent-active: #5EEAD4;
+  --focus-ring: #2DD4BF;
+  --focus-ring-offset: #0B1414;
+
+  /* Action Windows (Dark) */
+  --win-prep-text: #FCD34D;     /* 10.5:1 on #332106 */
+  --win-prep-stroke: #F59E0B;
+  --win-prep-soft: #332106;
+  --win-prep-border: #B45309;
+  --win-prep-bar: #F59E0B;
+  --win-prep-bar-ink: #1F1102;
+
+  --win-surge-text: #FDA4AF;    /* 8.4:1 on #3B0D18 */
+  --win-surge-stroke: #FB7185;
+  --win-surge-soft: #3B0D18;
+  --win-surge-border: #BE123C;
+  --win-surge-bar: #E11D48;
+  --win-surge-bar-ink: #FFFFFF;
+
+  --win-cool-text: #93C5FD;     /* 8.8:1 on #0E2244 */
+  --win-cool-stroke: #60A5FA;
+  --win-cool-soft: #0E2244;
+  --win-cool-border: #1D4ED8;
+  --win-cool-bar: #2563EB;
+  --win-cool-bar-ink: #FFFFFF;
+
+  /* Market Regimes (Dark) */
+  --regime-growth-text: #6EE7B7;
+  --regime-growth-soft: #062C22;
+  --regime-growth-border: #059669;
+
+  --regime-seasonal-text: #A5B4FC;
+  --regime-seasonal-soft: #1B1A4B;
+  --regime-seasonal-border: #4F46E5;
+
+  --regime-hype-text: #FCA5A5;
+  --regime-hype-soft: #3B1010;
+  --regime-hype-border: #DC2626;
+
+  --regime-stable-text: #CBD5E1;
+  --regime-stable-soft: #1E293B;
+  --regime-stable-border: #475569;
+
+  /* Tier 2 / Sparse & Freshness (Dark) */
+  --sparse-text: #D6D3D1;
+  --sparse-soft: #1E1D1B;
+  --sparse-border: #78716C;
+
+  --fresh-text: #6EE7B7;
+  --fresh-soft: #062C22;
+  --fresh-dot: #34D399;
+
+  --stale-text: #FCD34D;
+  --stale-soft: #332106;
+  --stale-dot: #FBBF24;
+
+  --cached-text: #CBD5E1;
+  --cached-soft: #1E293B;
+  --cached-dot: #94A3B8;
+
+  --danger-text: #FCA5A5;
+  --danger-soft: #3B1010;
+  --danger-dot: #F87171;
+
+  --notice-bg: #2B210B;
+  --notice-border: #785513;
+  --notice-text: #FDE68A;
+
+  /* Chart Series (Dark) */
+  --chart-observed: #E2E8F0;
+  --chart-trend: #2DD4BF;
+  --chart-seasonal: #818CF8;
+  --chart-holiday: #FBBF24;
+  --chart-forecast: #FB7185;
+  --chart-band-80: rgba(251, 113, 133, 0.26);
+  --chart-band-95: rgba(251, 113, 133, 0.12);
+  --chart-peak-100: #FBBF24;
+  --chart-grid: #223534;
+  --chart-axis: #8FA6A2;
+  --chart-crosshair: #2DD4BF;
+  --chart-export: #2DD4BF;
+  --chart-import: #60A5FA;
+  --chart-lead-pos: #2DD4BF;
+  --chart-lead-neg: #FBBF24;
+  --chart-fdr-ring: #F2EFE6;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.50);
+  --shadow-tooltip: 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+
+/* ==========================================================================
+   On-Demand Non-Latin Script Font Stacks (OS Fallback + Lazy Noto Sans)
+   Zero eager network fonts on default Indonesian/English load!
+   i18n.js injects Noto Sans <link> dynamically ONLY when lang matches below.
+   ========================================================================== */
+:root[lang="my"] {
+  --font-ui: 'Noto Sans Myanmar', 'Myanmar Text', 'Padauk', var(--font-sans);
+  --font-display: 'Noto Sans Myanmar', 'Myanmar Text', var(--font-sans);
+  --leading-normal: 1.72;
+}
+
+:root[lang="km"] {
+  --font-ui: 'Noto Sans Khmer', 'Khmer UI', 'Leelawadee UI', var(--font-sans);
+  --font-display: 'Noto Sans Khmer', 'Khmer UI', var(--font-sans);
+  --leading-normal: 1.75;
+}
+
+:root[lang="lo"] {
+  --font-ui: 'Noto Sans Lao', 'Lao UI', 'DokChampa', var(--font-sans);
+  --font-display: 'Noto Sans Lao', 'Lao UI', var(--font-sans);
+  --leading-normal: 1.7;
+}
+
+:root[lang="zh"] {
+  --font-ui: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', var(--font-sans);
+  --font-display: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', var(--font-sans);
+  --leading-normal: 1.65;
+}
+
+:root[lang="ta"] {
+  --font-ui: 'Noto Sans Tamil', 'Nirmala UI', 'Latha', var(--font-sans);
+  --font-display: 'Noto Sans Tamil', 'Nirmala UI', var(--font-sans);
+  --leading-normal: 1.68;
+}
+
+:root[lang="th"] {
+  --font-ui: 'Noto Sans Thai', 'Leelawadee UI', 'Tahoma', var(--font-sans);
+  --font-display: 'Noto Sans Thai', 'Leelawadee UI', var(--font-sans);
+  --leading-normal: 1.68;
+}

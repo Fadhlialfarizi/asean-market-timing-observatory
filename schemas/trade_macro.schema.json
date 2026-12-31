@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trade_macro.schema.json",
+  "title": "ASEAN World Bank Macro & UN Comtrade Trade Data",
+  "type": "object",
+  "required": ["world_bank_panel", "comtrade_sectors"],
+  "properties": {
+    "generated_at_utc": { "type": "string" },
+    "world_bank_panel": {
+      "type": "object",
+      "minProperties": 11,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["year", "value"],
+            "properties": {
+              "year": { "type": "integer" },
+              "value": { "type": ["number", "null"] }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "comtrade_sectors": {
+      "type": "object",
+      "minProperties": 16,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "trade_mode",
+          "hs_codes",
+          "trade_scope_note",
+          "id_exports_to_asean",
+          "partner_world_imports"
+        ],
+        "properties": {
+          "trade_mode": {
+            "type": "string",
+            "enum": ["merchandise_direct", "proxy_only", "not_applicable"]
+          },
+          "hs_codes": { "type": "array", "items": { "type": "string" } },
+          "trade_scope_note": { "type": "string" },
+          "reason": { "type": ["string", "null"] },
+          "id_exports_to_asean": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["partner_iso2", "year", "export_usd", "yoy_pct"],
+              "properties": {
+                "partner_iso2": { "type": "string" },
+                "year": { "type": "integer" },
+                "export_usd": { "type": ["number", "null"] },
+                "yoy_pct": { "type": ["number", "null"] }
+              },
+              "additionalProperties": true
+            }
+          },
+          "partner_world_imports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "iso2",
+                "latest_reported_year",
+                "reporting_lag_years",
+                "import_usd",
+                "yoy_pct",
+                "mirror_fallback_used"
+              ],
+              "properties": {
+                "iso2": { "type": "string" },
+                "latest_reported_year": { "type": ["integer", "null"] },
+                "reporting_lag_years": { "type": ["integer", "null"] },
+                "import_usd": { "type": ["number", "null"] },
+                "yoy_pct": { "type": ["number", "null"] },
+                "mirror_fallback_used": { "type": "boolean" }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

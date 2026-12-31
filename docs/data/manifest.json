@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-31T19:28:45Z",
+  "pipeline_run_id": "local-20261231T192845Z",
+  "target_action_year": 2027,
+  "partial_refresh": true,
+  "counts": {
+    "countries": 11,
+    "tier1": 6,
+    "tier2": 5,
+    "sectors": 16,
+    "total_series": 176
+  },
+  "stats_summary": {
+    "full_analytics_count": 49,
+    "seasonal_only_count": 21,
+    "macro_only_sparse_count": 106,
+    "forecast_beat_baseline_rate": 0.7755,
+    "global_conformal_coverage_80": 0.8089,
+    "global_conformal_coverage_95": 0.9608,
+    "stats_engine_version": "1.0.0"
+  },
+  "sources": {
+    "trends": {
+      "last_success_utc": "2026-12-31T19:26:53Z",
+      "stale_flag": false,
+      "status": "partial",
+      "fetched_series_count": 71
+    },
+    "world_bank": {
+      "last_success_utc": "2026-12-31T15:06:42Z",
+      "stale_flag": false,
+      "status": "ok"
+    },
+    "retail": {
+      "last_success_utc": "2026-12-31T15:06:59Z",
+      "stale_flag": false,
+      "status": "ok"
+    },
+    "comtrade": {
+      "last_success_utc": "2026-12-31T19:21:57Z",
+      "stale_flag": false,
+      "status": "ok"
+    },
+    "holidays": {
+      "last_success_utc": "2026-12-31T19:28:45Z",
+      "stale_flag": false,
+      "status": "ok"
+    }
+  },
+  "countries": {
+    "ID": {
+      "tier": 1,
+      "file": "data/countries/id.json",
+      "fresh_series_count": 15,
+      "stale_series_count": 1,
+      "oldest_fetch_utc": "2026-12-31T15:07:41Z"
+    },
+    "MY": {
+      "tier": 1,
+      "file": "data/countries/my.json",
+      "fresh_series_count": 15,
+      "stale_series_count": 1,
+      "oldest_fetch_utc": "2026-12-31T15:09:19Z"
+    },
+    "SG": {
+      "tier": 1,
+      "file": "data/countries/sg.json",
+      "fresh_series_count": 15,
+      "stale_series_count": 1,
+      "oldest_fetch_utc": "2026-12-31T15:11:23Z"
+    },
+    "TH": {
+      "tier": 1,
+      "file": "data/countries/th.json",
+      "fresh_series_count": 15,
+      "stale_series_count": 1,
+      "oldest_fetch_utc": "2026-12-31T19:22:58Z"
+    },
+    "VN": {
+      "tier": 1,
+      "file": "data/countries/vn.json",
+      "fresh_series_count": 11,
+      "stale_series_count": 5,
+      "oldest_fetch_utc": "2026-12-31T19:25:19Z"
+    },
+    "PH": {
+      "tier": 1,
+      "file": "data/countries/ph.json",
+      "fresh_series_count": 0,
+      "stale_series_count": 16,
+      "oldest_fetch_utc": null
+    },
+    "BN": {
+      "tier": 2,
+      "file": "data/countries/bn.json",
+      "fresh_series_count": 0,
+      "stale_series_count": 16,
+      "oldest_fetch_utc": null
+    },
+    "KH": {
+      "tier": 2,
+      "file": "data/countries/kh.json",
+      "fresh_series_count": 0,
+      "stale_series_count": 16,
+      "oldest_fetch_utc": null
+    },
+    "LA": {
+      "tier": 2,
+      "file": "data/countries/la.json",
+      "fresh_series_count": 0,
+      "stale_series_count": 16,
+      "oldest_fetch_utc": null
+    },
+    "MM": {
+      "tier": 2,
+      "file": "data/countries/mm.json",
+      "fresh_series_count": 0,
+      "stale_series_count": 16,
+      "oldest_fetch_utc": null
+    },
+    "TL": {
+      "tier": 2,
+      "file": "data/countries/tl.json",
+      "fresh_series_count": 0,
+      "stale_series_count": 16,
+      "oldest_fetch_utc": null
+    }
+  }
+}

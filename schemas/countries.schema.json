@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "countries.schema.json",
+  "title": "ASEAN Countries Configuration",
+  "type": "object",
+  "required": ["schema_version", "countries"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "asean_members_note": { "type": "string" },
+    "countries": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "required": [
+          "iso2",
+          "iso3",
+          "un_m49",
+          "comtrade_code",
+          "trends_geo",
+          "tier",
+          "default_name_en",
+          "default_name_id",
+          "holidays",
+          "retail_validation"
+        ],
+        "properties": {
+          "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "iso3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "un_m49": { "type": "string", "pattern": "^[0-9]{3}$" },
+          "comtrade_code": { "type": "integer", "minimum": 1 },
+          "trends_geo": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "tier": { "type": "integer", "enum": [1, 2] },
+          "default_name_en": { "type": "string", "minLength": 1 },
+          "default_name_id": { "type": "string", "minLength": 1 },
+          "holidays": { "type": "array", "items": { "type": "string" } },
+          "optional_holidays": { "type": "array", "items": { "type": "string" } },
+          "retail_validation": {
+            "type": "object",
+            "required": ["enabled", "source_id", "access_mode"],
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "source_id": { "type": ["string", "null"] },
+              "access_mode": {
+                "type": "string",
+                "enum": [
+                  "auto_api",
+                  "semi_auto_snapshot",
+                  "unavailable_requires_token",
+                  "unavailable_no_open_api",
+                  "unavailable_price_only",
+                  "unavailable_bot_blocked",
+                  "unavailable"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

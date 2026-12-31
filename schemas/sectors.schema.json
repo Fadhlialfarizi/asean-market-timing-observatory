@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sectors.schema.json",
+  "title": "ASEAN Core Sectors Configuration",
+  "type": "object",
+  "required": ["schema_version", "sectors"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "extensibility_note": { "type": "string" },
+    "sectors": {
+      "type": "array",
+      "minItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "sector_id",
+          "i18n_key",
+          "default_name_en",
+          "default_name_id",
+          "trends_cat_id",
+          "trends_cat_name",
+          "trends_parent_cat_id",
+          "trends_caveat",
+          "hs_codes",
+          "trade_mode",
+          "trade_scope_note"
+        ],
+        "properties": {
+          "sector_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "i18n_key": { "type": "string", "minLength": 1 },
+          "default_name_en": { "type": "string", "minLength": 1 },
+          "default_name_id": { "type": "string", "minLength": 1 },
+          "trends_cat_id": { "type": "integer", "minimum": 1 },
+          "trends_cat_name": { "type": "string", "minLength": 1 },
+          "trends_parent_cat_id": { "type": "integer", "minimum": 0 },
+          "trends_caveat": { "type": "string" },
+          "hs_codes": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[0-9]{2,6}$" }
+          },
+          "trade_mode": {
+            "type": "string",
+            "enum": ["merchandise_direct", "proxy_only", "not_applicable"]
+          },
+          "trade_scope_note": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

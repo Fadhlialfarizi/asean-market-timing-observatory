@@ -1,0 +1,56 @@
+name: Monthly Macro, Retail & Trade Update
+
+on:
+  schedule:
+    - cron: '0 4 5 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: observatory-data-update
+  cancel-in-progress: false
+
+jobs:
+  monthly-macro-trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run monthly World Bank, Retail, Comtrade & stats
+        env:
+          COMTRADE_SUBSCRIPTION_KEY: ${{ secrets.COMTRADE_SUBSCRIPTION_KEY }}
+          BOT_API_KEY: ${{ secrets.BOT_API_KEY }}
+        run: |
+          python -m pipeline.run_monthly
+
+      - name: Quality gate (pytest + contract validation)
+        run: |
+          pytest tests/ -q
+          python scripts/validate_contracts.py
+
+      - name: Commit updated macro/trade snapshots & docs/data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/worldbank data/raw/retail data/raw/comtrade data/state docs/data
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): monthly macro, retail, and Comtrade refresh"
+            git push
+          else
+            echo "No staged changes to commit."
+          fi

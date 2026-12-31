@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "overview.schema.json",
+  "title": "ASEAN Executive Overview",
+  "type": "object",
+  "required": [
+    "generated_at_utc",
+    "disclaimer_version",
+    "headline_kpis",
+    "regime_distribution",
+    "top_upcoming_windows"
+  ],
+  "properties": {
+    "generated_at_utc": { "type": "string" },
+    "disclaimer_version": { "type": "string" },
+    "headline_kpis": {
+      "type": "object",
+      "required": [
+        "active_surges_count",
+        "upcoming_prep_windows_count",
+        "tier1_coverage_pct",
+        "tier2_unlocked_series"
+      ],
+      "properties": {
+        "active_surges_count": { "type": "integer", "minimum": 0 },
+        "upcoming_prep_windows_count": { "type": "integer", "minimum": 0 },
+        "tier1_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "tier2_unlocked_series": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "regime_distribution": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "top_upcoming_windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "iso2",
+          "sector_id",
+          "window_type",
+          "date_start",
+          "date_end",
+          "iso_week_start",
+          "iso_week_end",
+          "window_confidence_score",
+          "market_regime"
+        ],
+        "properties": {
+          "iso2": { "type": "string" },
+          "sector_id": { "type": "string" },
+          "window_type": {
+            "type": "string",
+            "enum": ["launch_prep", "peak_surge", "cooldown_validation"]
+          },
+          "date_start": { "type": "string" },
+          "date_end": { "type": "string" },
+          "iso_week_start": { "type": "string" },
+          "iso_week_end": { "type": "string" },
+          "window_confidence_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "market_regime": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,6444 @@
+{
+  "generated_at_utc": "2026-12-31T19:28:45Z",
+  "world_bank_panel": {
+    "ID": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 272489381.0
+        },
+        {
+          "year": 2020,
+          "value": 274814866.0
+        },
+        {
+          "year": 2021,
+          "value": 276758053.0
+        },
+        {
+          "year": 2022,
+          "value": 278830529.0
+        },
+        {
+          "year": 2023,
+          "value": 281190067.0
+        },
+        {
+          "year": 2024,
+          "value": 283487931.0
+        },
+        {
+          "year": 2025,
+          "value": 285721236.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 4106.9486
+        },
+        {
+          "year": 2020,
+          "value": 3853.7029
+        },
+        {
+          "year": 2021,
+          "value": 4287.1731
+        },
+        {
+          "year": 2022,
+          "value": 4730.8348
+        },
+        {
+          "year": 2023,
+          "value": 4876.2993
+        },
+        {
+          "year": 2024,
+          "value": 4925.4364
+        },
+        {
+          "year": 2025,
+          "value": 5059.626
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": 648299754543.782
+        },
+        {
+          "year": 2020,
+          "value": 624142240218.418
+        },
+        {
+          "year": 2021,
+          "value": 660041259479.635
+        },
+        {
+          "year": 2022,
+          "value": 699718159840.626
+        },
+        {
+          "year": 2023,
+          "value": 746328378694.142
+        },
+        {
+          "year": 2024,
+          "value": 773583409659.876
+        },
+        {
+          "year": 2025,
+          "value": 798424917145.432
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 47.6906
+        },
+        {
+          "year": 2020,
+          "value": 53.7265
+        },
+        {
+          "year": 2021,
+          "value": 62.1045
+        },
+        {
+          "year": 2022,
+          "value": 66.4846
+        },
+        {
+          "year": 2023,
+          "value": 69.2084
+        },
+        {
+          "year": 2024,
+          "value": 72.7808
+        },
+        {
+          "year": 2025,
+          "value": 77.6324
+        }
+      ]
+    },
+    "MY": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 33440596.0
+        },
+        {
+          "year": 2020,
+          "value": 33889558.0
+        },
+        {
+          "year": 2021,
+          "value": 34282399.0
+        },
+        {
+          "year": 2022,
+          "value": 34695493.0
+        },
+        {
+          "year": 2023,
+          "value": 35126298.0
+        },
+        {
+          "year": 2024,
+          "value": 35557673.0
+        },
+        {
+          "year": 2025,
+          "value": 35977838.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 10920.1918
+        },
+        {
+          "year": 2020,
+          "value": 9957.5263
+        },
+        {
+          "year": 2021,
+          "value": 10903.1037
+        },
+        {
+          "year": 2022,
+          "value": 11754.5678
+        },
+        {
+          "year": 2023,
+          "value": 11394.195
+        },
+        {
+          "year": 2024,
+          "value": 11880.0657
+        },
+        {
+          "year": 2025,
+          "value": 13139.4987
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": 218272887190.493
+        },
+        {
+          "year": 2020,
+          "value": 205888852146.863
+        },
+        {
+          "year": 2021,
+          "value": 216822304116.19
+        },
+        {
+          "year": 2022,
+          "value": 234948922036.338
+        },
+        {
+          "year": 2023,
+          "value": 241863189963.301
+        },
+        {
+          "year": 2024,
+          "value": 256176652183.756
+        },
+        {
+          "year": 2025,
+          "value": 291312862125.691
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 84.1871
+        },
+        {
+          "year": 2020,
+          "value": 89.555
+        },
+        {
+          "year": 2021,
+          "value": 96.7514
+        },
+        {
+          "year": 2022,
+          "value": 97.3986
+        },
+        {
+          "year": 2023,
+          "value": 97.6927
+        },
+        {
+          "year": 2024,
+          "value": 98.0206
+        },
+        {
+          "year": 2025,
+          "value": 98.2801
+        }
+      ]
+    },
+    "SG": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 5703569.0
+        },
+        {
+          "year": 2020,
+          "value": 5685807.0
+        },
+        {
+          "year": 2021,
+          "value": 5453566.0
+        },
+        {
+          "year": 2022,
+          "value": 5637022.0
+        },
+        {
+          "year": 2023,
+          "value": 5917648.0
+        },
+        {
+          "year": 2024,
+          "value": 6036860.0
+        },
+        {
+          "year": 2025,
+          "value": 6111175.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 66068.7003
+        },
+        {
+          "year": 2020,
+          "value": 61772.5036
+        },
+        {
+          "year": 2021,
+          "value": 80884.8565
+        },
+        {
+          "year": 2022,
+          "value": 91227.697
+        },
+        {
+          "year": 2023,
+          "value": 86382.59
+        },
+        {
+          "year": 2024,
+          "value": 94896.5621
+        },
+        {
+          "year": 2025,
+          "value": 98813.9788
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": 135075262542.902
+        },
+        {
+          "year": 2020,
+          "value": 112910312217.791
+        },
+        {
+          "year": 2021,
+          "value": 126952778710.263
+        },
+        {
+          "year": 2022,
+          "value": 144500376087.917
+        },
+        {
+          "year": 2023,
+          "value": 161089302909.589
+        },
+        {
+          "year": 2024,
+          "value": 175783265343.694
+        },
+        {
+          "year": 2025,
+          "value": 187736280546.101
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 88.9493
+        },
+        {
+          "year": 2020,
+          "value": 92.0043
+        },
+        {
+          "year": 2021,
+          "value": 96.9247
+        },
+        {
+          "year": 2022,
+          "value": 95.9539
+        },
+        {
+          "year": 2023,
+          "value": 94.2852
+        },
+        {
+          "year": 2024,
+          "value": 94.3776
+        },
+        {
+          "year": 2025,
+          "value": 97.3678
+        }
+      ]
+    },
+    "TH": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 71522271.0
+        },
+        {
+          "year": 2020,
+          "value": 71641484.0
+        },
+        {
+          "year": 2021,
+          "value": 71727332.0
+        },
+        {
+          "year": 2022,
+          "value": 71735329.0
+        },
+        {
+          "year": 2023,
+          "value": 71702435.0
+        },
+        {
+          "year": 2024,
+          "value": 71668011.0
+        },
+        {
+          "year": 2025,
+          "value": 71619863.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 7605.6966
+        },
+        {
+          "year": 2020,
+          "value": 6983.0341
+        },
+        {
+          "year": 2021,
+          "value": 7055.1876
+        },
+        {
+          "year": 2022,
+          "value": 6910.01
+        },
+        {
+          "year": 2023,
+          "value": 7210.5413
+        },
+        {
+          "year": 2024,
+          "value": 7386.6362
+        },
+        {
+          "year": 2025,
+          "value": 8055.7258
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": 270757912864.522
+        },
+        {
+          "year": 2020,
+          "value": 265483025913.896
+        },
+        {
+          "year": 2021,
+          "value": 264434481270.702
+        },
+        {
+          "year": 2022,
+          "value": 270572239802.518
+        },
+        {
+          "year": 2023,
+          "value": 295970808043.138
+        },
+        {
+          "year": 2024,
+          "value": 306165961598.976
+        },
+        {
+          "year": 2025,
+          "value": 337306219794.057
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 66.6524
+        },
+        {
+          "year": 2020,
+          "value": 77.8437
+        },
+        {
+          "year": 2021,
+          "value": 85.2696
+        },
+        {
+          "year": 2022,
+          "value": 87.9772
+        },
+        {
+          "year": 2023,
+          "value": 89.5353
+        },
+        {
+          "year": 2024,
+          "value": 90.8672
+        },
+        {
+          "year": 2025,
+          "value": 92.2589
+        }
+      ]
+    },
+    "VN": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 97173776.0
+        },
+        {
+          "year": 2020,
+          "value": 98079191.0
+        },
+        {
+          "year": 2021,
+          "value": 98935098.0
+        },
+        {
+          "year": 2022,
+          "value": 99680655.0
+        },
+        {
+          "year": 2023,
+          "value": 100352192.0
+        },
+        {
+          "year": 2024,
+          "value": 100987686.0
+        },
+        {
+          "year": 2025,
+          "value": 101598527.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 3440.9003
+        },
+        {
+          "year": 2020,
+          "value": 3534.0395
+        },
+        {
+          "year": 2021,
+          "value": 3704.1936
+        },
+        {
+          "year": 2022,
+          "value": 4147.6978
+        },
+        {
+          "year": 2023,
+          "value": 4322.8257
+        },
+        {
+          "year": 2024,
+          "value": 4716.6599
+        },
+        {
+          "year": 2025,
+          "value": 5065.9909
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": 190013330350.512
+        },
+        {
+          "year": 2020,
+          "value": 193990716426.122
+        },
+        {
+          "year": 2021,
+          "value": 203463215115.648
+        },
+        {
+          "year": 2022,
+          "value": 226068833757.588
+        },
+        {
+          "year": 2023,
+          "value": 234323207726.677
+        },
+        {
+          "year": 2024,
+          "value": 255106205920.207
+        },
+        {
+          "year": 2025,
+          "value": 273878118596.952
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 68.6616
+        },
+        {
+          "year": 2020,
+          "value": 70.3
+        },
+        {
+          "year": 2021,
+          "value": 74.21
+        },
+        {
+          "year": 2022,
+          "value": 78.59
+        },
+        {
+          "year": 2023,
+          "value": 78.08
+        },
+        {
+          "year": 2024,
+          "value": 84.15
+        },
+        {
+          "year": 2025,
+          "value": 87.12
+        }
+      ]
+    },
+    "PH": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 110804683.0
+        },
+        {
+          "year": 2020,
+          "value": 112081264.0
+        },
+        {
+          "year": 2021,
+          "value": 113100950.0
+        },
+        {
+          "year": 2022,
+          "value": 113964338.0
+        },
+        {
+          "year": 2023,
+          "value": 114891199.0
+        },
+        {
+          "year": 2024,
+          "value": 115843670.0
+        },
+        {
+          "year": 2025,
+          "value": 116786962.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 3400.7895
+        },
+        {
+          "year": 2020,
+          "value": 3227.5792
+        },
+        {
+          "year": 2021,
+          "value": 3484.3859
+        },
+        {
+          "year": 2022,
+          "value": 3548.0693
+        },
+        {
+          "year": 2023,
+          "value": 3804.0827
+        },
+        {
+          "year": 2024,
+          "value": 3985.2946
+        },
+        {
+          "year": 2025,
+          "value": 4170.7235
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": 275859001880.52
+        },
+        {
+          "year": 2020,
+          "value": 271563133361.664
+        },
+        {
+          "year": 2021,
+          "value": 296592553653.57
+        },
+        {
+          "year": 2022,
+          "value": 307006694435.049
+        },
+        {
+          "year": 2023,
+          "value": 334429922738.415
+        },
+        {
+          "year": 2024,
+          "value": 351556532212.802
+        },
+        {
+          "year": 2025,
+          "value": 372178556624.294
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 43.0266
+        },
+        {
+          "year": 2020,
+          "value": 53.7649
+        },
+        {
+          "year": 2021,
+          "value": 66.9078
+        },
+        {
+          "year": 2022,
+          "value": 75.2111
+        },
+        {
+          "year": 2023,
+          "value": 77.867
+        },
+        {
+          "year": 2024,
+          "value": 67.263
+        },
+        {
+          "year": 2025,
+          "value": null
+        }
+      ]
+    },
+    "BN": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 442680.0
+        },
+        {
+          "year": 2020,
+          "value": 447404.0
+        },
+        {
+          "year": 2021,
+          "value": 451721.0
+        },
+        {
+          "year": 2022,
+          "value": 455370.0
+        },
+        {
+          "year": 2023,
+          "value": 458949.0
+        },
+        {
+          "year": 2024,
+          "value": 462721.0
+        },
+        {
+          "year": 2025,
+          "value": 466330.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 30426.5731
+        },
+        {
+          "year": 2020,
+          "value": 26834.3592
+        },
+        {
+          "year": 2021,
+          "value": 31006.9636
+        },
+        {
+          "year": 2022,
+          "value": 36632.9281
+        },
+        {
+          "year": 2023,
+          "value": 32890.5492
+        },
+        {
+          "year": 2024,
+          "value": 33153.4738
+        },
+        {
+          "year": 2025,
+          "value": 32159.7898
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": 2757562532.1154
+        },
+        {
+          "year": 2020,
+          "value": 2855170931.715
+        },
+        {
+          "year": 2021,
+          "value": 3480874485.6962
+        },
+        {
+          "year": 2022,
+          "value": 3879335888.8899
+        },
+        {
+          "year": 2023,
+          "value": 4165446659.916
+        },
+        {
+          "year": 2024,
+          "value": 4411828824.5874
+        },
+        {
+          "year": 2025,
+          "value": 4414338855.7316
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 95.0
+        },
+        {
+          "year": 2020,
+          "value": 96.3055
+        },
+        {
+          "year": 2021,
+          "value": 97.6288
+        },
+        {
+          "year": 2022,
+          "value": 98.9704
+        },
+        {
+          "year": 2023,
+          "value": 98.9704
+        },
+        {
+          "year": 2024,
+          "value": 96.2983
+        },
+        {
+          "year": 2025,
+          "value": null
+        }
+      ]
+    },
+    "KH": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 16481304.0
+        },
+        {
+          "year": 2020,
+          "value": 16725474.0
+        },
+        {
+          "year": 2021,
+          "value": 16974305.0
+        },
+        {
+          "year": 2022,
+          "value": 17201724.0
+        },
+        {
+          "year": 2023,
+          "value": 17423880.0
+        },
+        {
+          "year": 2024,
+          "value": 17638801.0
+        },
+        {
+          "year": 2025,
+          "value": 17847982.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 2225.8771
+        },
+        {
+          "year": 2020,
+          "value": 2081.7391
+        },
+        {
+          "year": 2021,
+          "value": 2167.4032
+        },
+        {
+          "year": 2022,
+          "value": 2325.0281
+        },
+        {
+          "year": 2023,
+          "value": 2429.7485
+        },
+        {
+          "year": 2024,
+          "value": 2627.8797
+        },
+        {
+          "year": 2025,
+          "value": 2872.4293
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": 24478343152.1963
+        },
+        {
+          "year": 2020,
+          "value": 22401742182.0112
+        },
+        {
+          "year": 2021,
+          "value": 23107806075.4289
+        },
+        {
+          "year": 2022,
+          "value": 24003768085.3782
+        },
+        {
+          "year": 2023,
+          "value": 25539852954.0739
+        },
+        {
+          "year": 2024,
+          "value": 27708720520.351
+        },
+        {
+          "year": 2025,
+          "value": 29864391799.241
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 52.3059
+        },
+        {
+          "year": 2020,
+          "value": 56.3759
+        },
+        {
+          "year": 2021,
+          "value": 60.7627
+        },
+        {
+          "year": 2022,
+          "value": 65.4908
+        },
+        {
+          "year": 2023,
+          "value": 68.9255
+        },
+        {
+          "year": 2024,
+          "value": 68.4753
+        },
+        {
+          "year": 2025,
+          "value": null
+        }
+      ]
+    },
+    "LA": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 7237636.0
+        },
+        {
+          "year": 2020,
+          "value": 7346533.0
+        },
+        {
+          "year": 2021,
+          "value": 7453194.0
+        },
+        {
+          "year": 2022,
+          "value": 7559007.0
+        },
+        {
+          "year": 2023,
+          "value": 7664993.0
+        },
+        {
+          "year": 2024,
+          "value": 7769819.0
+        },
+        {
+          "year": 2025,
+          "value": 7873046.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 2589.3208
+        },
+        {
+          "year": 2020,
+          "value": 2583.7773
+        },
+        {
+          "year": 2021,
+          "value": 2526.0511
+        },
+        {
+          "year": 2022,
+          "value": 2046.4044
+        },
+        {
+          "year": 2023,
+          "value": 2066.9498
+        },
+        {
+          "year": 2024,
+          "value": 2123.9791
+        },
+        {
+          "year": 2025,
+          "value": 2324.7635
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": null
+        },
+        {
+          "year": 2020,
+          "value": null
+        },
+        {
+          "year": 2021,
+          "value": null
+        },
+        {
+          "year": 2022,
+          "value": null
+        },
+        {
+          "year": 2023,
+          "value": null
+        },
+        {
+          "year": 2024,
+          "value": null
+        },
+        {
+          "year": 2025,
+          "value": null
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 47.0323
+        },
+        {
+          "year": 2020,
+          "value": 54.0
+        },
+        {
+          "year": 2021,
+          "value": 62.0
+        },
+        {
+          "year": 2022,
+          "value": 64.54
+        },
+        {
+          "year": 2023,
+          "value": 64.398
+        },
+        {
+          "year": 2024,
+          "value": 65.5927
+        },
+        {
+          "year": 2025,
+          "value": null
+        }
+      ]
+    },
+    "MM": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 52640713.0
+        },
+        {
+          "year": 2020,
+          "value": 53016522.0
+        },
+        {
+          "year": 2021,
+          "value": 53387102.0
+        },
+        {
+          "year": 2022,
+          "value": 53756787.0
+        },
+        {
+          "year": 2023,
+          "value": 54133798.0
+        },
+        {
+          "year": 2024,
+          "value": 54500091.0
+        },
+        {
+          "year": 2025,
+          "value": 54850648.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 1425.9895
+        },
+        {
+          "year": 2020,
+          "value": 1490.2168
+        },
+        {
+          "year": 2021,
+          "value": 1242.7213
+        },
+        {
+          "year": 2022,
+          "value": 1158.0501
+        },
+        {
+          "year": 2023,
+          "value": 1233.1967
+        },
+        {
+          "year": 2024,
+          "value": 1410.1686
+        },
+        {
+          "year": 2025,
+          "value": 1540.5811
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": null
+        },
+        {
+          "year": 2020,
+          "value": null
+        },
+        {
+          "year": 2021,
+          "value": null
+        },
+        {
+          "year": 2022,
+          "value": null
+        },
+        {
+          "year": 2023,
+          "value": null
+        },
+        {
+          "year": 2024,
+          "value": null
+        },
+        {
+          "year": 2025,
+          "value": null
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 36.5405
+        },
+        {
+          "year": 2020,
+          "value": 45.4477
+        },
+        {
+          "year": 2021,
+          "value": null
+        },
+        {
+          "year": 2022,
+          "value": null
+        },
+        {
+          "year": 2023,
+          "value": null
+        },
+        {
+          "year": 2024,
+          "value": null
+        },
+        {
+          "year": 2025,
+          "value": null
+        }
+      ]
+    },
+    "TL": {
+      "population": [
+        {
+          "year": 2019,
+          "value": 1300945.0
+        },
+        {
+          "year": 2020,
+          "value": 1326053.0
+        },
+        {
+          "year": 2021,
+          "value": 1350139.0
+        },
+        {
+          "year": 2022,
+          "value": 1369295.0
+        },
+        {
+          "year": 2023,
+          "value": 1384286.0
+        },
+        {
+          "year": 2024,
+          "value": 1400638.0
+        },
+        {
+          "year": 2025,
+          "value": 1418517.0
+        }
+      ],
+      "gdp_per_capita_usd": [
+        {
+          "year": 2019,
+          "value": 1562.3931
+        },
+        {
+          "year": 2020,
+          "value": 1630.9614
+        },
+        {
+          "year": 2021,
+          "value": 2688.4013
+        },
+        {
+          "year": 2022,
+          "value": 2349.8249
+        },
+        {
+          "year": 2023,
+          "value": 1511.2656
+        },
+        {
+          "year": 2024,
+          "value": 1341.9743
+        },
+        {
+          "year": 2025,
+          "value": 1410.3459
+        }
+      ],
+      "household_consumption_usd": [
+        {
+          "year": 2019,
+          "value": 1101377600.0
+        },
+        {
+          "year": 2020,
+          "value": 1091554300.0
+        },
+        {
+          "year": 2021,
+          "value": 1096212700.0
+        },
+        {
+          "year": 2022,
+          "value": 1369491200.0
+        },
+        {
+          "year": 2023,
+          "value": 1456861000.0
+        },
+        {
+          "year": 2024,
+          "value": 1560318400.0
+        },
+        {
+          "year": 2025,
+          "value": 1615707200.0
+        }
+      ],
+      "internet_users_pct": [
+        {
+          "year": 2019,
+          "value": 28.0046
+        },
+        {
+          "year": 2020,
+          "value": 32.0127
+        },
+        {
+          "year": 2021,
+          "value": 35.042
+        },
+        {
+          "year": 2022,
+          "value": null
+        },
+        {
+          "year": 2023,
+          "value": null
+        },
+        {
+          "year": 2024,
+          "value": null
+        },
+        {
+          "year": 2025,
+          "value": null
+        }
+      ]
+    }
+  },
+  "comtrade_sectors": {
+    "tech_electronics": {
+      "trade_mode": "merchandise_direct",
+      "hs_codes": [
+        "85",
+        "8471"
+      ],
+      "trade_scope_note": "Electrical/electronic equipment (HS 85) and computers/laptops (HS 8471); excludes SaaS and cloud services.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 410802796.02,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 428067432.91,
+          "yoy_pct": 4.2,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 384826451.37,
+          "yoy_pct": -10.1,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 375705967.04,
+          "yoy_pct": -2.37,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 3394946416.75,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 2658170057.96,
+          "yoy_pct": -21.7,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 1975722288.66,
+          "yoy_pct": -25.67,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 2529986505.8,
+          "yoy_pct": 28.05,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 410863810.63,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 403918169.26,
+          "yoy_pct": -1.69,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 376648735.08,
+          "yoy_pct": -6.75,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 468442755.0,
+          "yoy_pct": 24.37,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 381811277.86,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 332296603.01,
+          "yoy_pct": -12.97,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 379145296.26,
+          "yoy_pct": 14.1,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 609145186.47,
+          "yoy_pct": 60.66,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 233336614.14,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 257329444.72,
+          "yoy_pct": 10.28,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 241336726.9,
+          "yoy_pct": -6.21,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 210350192.18,
+          "yoy_pct": -12.84,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 4014619.93,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 2945109.15,
+          "yoy_pct": -26.64,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 3320430.48,
+          "yoy_pct": 12.74,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 3212812.55,
+          "yoy_pct": -3.24,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 10045685.34,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 5804355.92,
+          "yoy_pct": -42.22,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 5998471.38,
+          "yoy_pct": 3.34,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 4794740.63,
+          "yoy_pct": -20.07,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2022,
+          "export_usd": 21693294.16,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2023,
+          "export_usd": 6459848.24,
+          "yoy_pct": -70.22,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2024,
+          "export_usd": 547184.39,
+          "yoy_pct": -91.53,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2025,
+          "export_usd": 19284.44,
+          "yoy_pct": -96.48,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2022,
+          "export_usd": 4326398.88,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 5026736.65,
+          "yoy_pct": 16.19,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 2473463.58,
+          "yoy_pct": -50.79,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 613033.38,
+          "yoy_pct": -75.22,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 14909384.29,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 17781346.94,
+          "yoy_pct": 19.26,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 18318234.36,
+          "yoy_pct": 3.02,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 19458078.39,
+          "yoy_pct": 6.22,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 37516986175.32,
+          "yoy_pct": 21.41,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 128154124117.89,
+          "yoy_pct": 33.29,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 196527457309.55,
+          "yoy_pct": 19.95,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 97396864553.25,
+          "yoy_pct": 32.67,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 116308144608.31,
+          "yoy_pct": -8.12,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 34833254158.0,
+          "yoy_pct": 20.27,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 218081944.91,
+          "yoy_pct": 12.24,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2938446187.75,
+          "yoy_pct": 47.85,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 609036616.91,
+          "yoy_pct": -4.17,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 978001585.93,
+          "yoy_pct": 107.64,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 57129711.72,
+          "yoy_pct": 16.55,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        }
+      ]
+    },
+    "fashion_apparel": {
+      "trade_mode": "merchandise_direct",
+      "hs_codes": [
+        "61",
+        "62",
+        "64"
+      ],
+      "trade_scope_note": "Knitted apparel (HS 61), woven apparel (HS 62), and footwear (HS 64).",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 156588063.5,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 147898615.68,
+          "yoy_pct": -5.55,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 164988193.05,
+          "yoy_pct": 11.55,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 183019697.98,
+          "yoy_pct": 10.93,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 177906023.39,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 152304716.88,
+          "yoy_pct": -14.39,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 143696947.41,
+          "yoy_pct": -5.65,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 110874830.53,
+          "yoy_pct": -22.84,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 53178443.09,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 65334167.85,
+          "yoy_pct": 22.86,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 78576539.69,
+          "yoy_pct": 20.27,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 80071267.4,
+          "yoy_pct": 1.9,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 47312862.93,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 49468187.64,
+          "yoy_pct": 4.56,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 52802687.93,
+          "yoy_pct": 6.74,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 58329151.78,
+          "yoy_pct": 10.47,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 61825229.7,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 74141425.23,
+          "yoy_pct": 19.92,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 83070773.06,
+          "yoy_pct": 12.04,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 90582070.77,
+          "yoy_pct": 9.04,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 1686271.2,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 1309988.82,
+          "yoy_pct": -22.31,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 1083368.17,
+          "yoy_pct": -17.3,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 1281480.0,
+          "yoy_pct": 18.29,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 1977153.5,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 2103972.81,
+          "yoy_pct": 6.41,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 1645307.92,
+          "yoy_pct": -21.8,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 983326.59,
+          "yoy_pct": -40.23,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2022,
+          "export_usd": 29471.38,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2023,
+          "export_usd": 98103.8,
+          "yoy_pct": 232.88,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2024,
+          "export_usd": 3400.0,
+          "yoy_pct": -96.53,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2025,
+          "export_usd": 51938.2,
+          "yoy_pct": 1427.59,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2022,
+          "export_usd": 989722.45,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 113881.64,
+          "yoy_pct": -88.49,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 460961.12,
+          "yoy_pct": 304.77,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 208552.28,
+          "yoy_pct": -54.76,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 3140316.14,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 3387775.9,
+          "yoy_pct": 7.88,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 3433030.06,
+          "yoy_pct": 1.34,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 3618087.97,
+          "yoy_pct": 5.39,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1980406666.91,
+          "yoy_pct": 21.16,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 3330141332.76,
+          "yoy_pct": 14.0,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2885798752.56,
+          "yoy_pct": -8.36,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2728254338.74,
+          "yoy_pct": 13.28,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 1830873335.67,
+          "yoy_pct": -17.42,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1393559657.0,
+          "yoy_pct": 5.55,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 33369244.15,
+          "yoy_pct": -36.42,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 571997558.49,
+          "yoy_pct": 16.18,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 16409119.01,
+          "yoy_pct": -41.1,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 51691444.27,
+          "yoy_pct": 10.71,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 9990047.5,
+          "yoy_pct": 9.47,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        }
+      ]
+    },
+    "beauty_personal_care": {
+      "trade_mode": "merchandise_direct",
+      "hs_codes": [
+        "33"
+      ],
+      "trade_scope_note": "Cosmetics, perfumery, and skincare preparations (HS 33); excludes clinics and salon services.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 67372887.18,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 69137167.55,
+          "yoy_pct": 2.62,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 79396575.39,
+          "yoy_pct": 14.84,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 79638434.34,
+          "yoy_pct": 0.3,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 172757327.44,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 161898028.08,
+          "yoy_pct": -6.29,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 138935945.91,
+          "yoy_pct": -14.18,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 155642985.97,
+          "yoy_pct": 12.02,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 112810049.75,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 104992261.19,
+          "yoy_pct": -6.93,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 126022467.95,
+          "yoy_pct": 20.03,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 125527575.99,
+          "yoy_pct": -0.39,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 47010468.25,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 67225506.92,
+          "yoy_pct": 43.0,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 96284401.62,
+          "yoy_pct": 43.23,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 96909631.06,
+          "yoy_pct": 0.65,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 62996060.83,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 62656446.84,
+          "yoy_pct": -0.54,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 72166439.03,
+          "yoy_pct": 15.18,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 77245333.25,
+          "yoy_pct": 7.04,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 2969059.39,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 2921222.74,
+          "yoy_pct": -1.61,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 2946666.55,
+          "yoy_pct": 0.87,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 3064576.03,
+          "yoy_pct": 4.0,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 5692126.12,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 5153273.57,
+          "yoy_pct": -9.47,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 4563241.58,
+          "yoy_pct": -11.45,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 6339625.32,
+          "yoy_pct": 38.93,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2022,
+          "export_usd": 100788.19,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2023,
+          "export_usd": 947449.61,
+          "yoy_pct": 840.04,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2024,
+          "export_usd": 84133.8,
+          "yoy_pct": -91.12,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2025,
+          "export_usd": 131044.97,
+          "yoy_pct": 55.76,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2022,
+          "export_usd": 6096785.76,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 4545483.11,
+          "yoy_pct": -25.44,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 2389171.19,
+          "yoy_pct": -47.44,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 5268255.64,
+          "yoy_pct": 120.51,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 7974615.79,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 8795767.09,
+          "yoy_pct": 10.3,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 10960736.03,
+          "yoy_pct": 24.61,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 12754363.34,
+          "yoy_pct": 16.36,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1699099825.04,
+          "yoy_pct": 8.5,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1521888961.86,
+          "yoy_pct": 1.56,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 4670960963.73,
+          "yoy_pct": -3.02,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2077278336.95,
+          "yoy_pct": 2.02,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 1218933061.02,
+          "yoy_pct": 4.69,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1339592880.0,
+          "yoy_pct": 1.98,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 15585829.34,
+          "yoy_pct": -3.54,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 130624134.42,
+          "yoy_pct": 10.85,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 36942002.54,
+          "yoy_pct": -4.32,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 34491358.71,
+          "yoy_pct": -8.3,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 7634763.54,
+          "yoy_pct": 0.51,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ]
+    },
+    "food_beverage": {
+      "trade_mode": "merchandise_direct",
+      "hs_codes": [
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ],
+      "trade_scope_note": "Processed/packaged foods and beverages (HS 16-22); excludes raw commodities (HS 01-15) and dine-in services.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 532201066.87,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 484365458.14,
+          "yoy_pct": -8.99,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 734098669.46,
+          "yoy_pct": 51.56,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 797037587.99,
+          "yoy_pct": 8.57,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 320825893.15,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 289925233.34,
+          "yoy_pct": -9.63,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 318884067.66,
+          "yoy_pct": 9.99,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 402207947.62,
+          "yoy_pct": 26.13,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 260436869.48,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 324750231.32,
+          "yoy_pct": 24.69,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 354813278.86,
+          "yoy_pct": 9.26,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 390601478.59,
+          "yoy_pct": 10.09,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 460258164.97,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 268227045.64,
+          "yoy_pct": -41.72,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 281290799.55,
+          "yoy_pct": 4.87,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 253984406.22,
+          "yoy_pct": -9.71,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 864868947.29,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 950257154.17,
+          "yoy_pct": 9.87,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 979330589.21,
+          "yoy_pct": 3.06,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 991066026.77,
+          "yoy_pct": 1.2,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 15200619.2,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 16352123.95,
+          "yoy_pct": 7.58,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 16697217.65,
+          "yoy_pct": 2.11,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 18285810.96,
+          "yoy_pct": 9.51,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 65161143.88,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 6,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 69764099.15,
+          "yoy_pct": 7.06,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 68291554.54,
+          "yoy_pct": -2.11,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 86599085.76,
+          "yoy_pct": 26.81,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2022,
+          "export_usd": 58996.5,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2023,
+          "export_usd": 144090.44,
+          "yoy_pct": 144.24,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2024,
+          "export_usd": 91078.54,
+          "yoy_pct": -36.79,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2025,
+          "export_usd": 15420.06,
+          "yoy_pct": -83.07,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2022,
+          "export_usd": 54261465.39,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 6,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 34378668.48,
+          "yoy_pct": -36.64,
+          "n_hs_codes_reported": 6,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 18226614.79,
+          "yoy_pct": -46.98,
+          "n_hs_codes_reported": 5,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 15566871.62,
+          "yoy_pct": -14.59,
+          "n_hs_codes_reported": 6,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 71247932.02,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 69609659.4,
+          "yoy_pct": -2.3,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 72540413.64,
+          "yoy_pct": 4.21,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 77506559.03,
+          "yoy_pct": 6.85,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 6798380505.02,
+          "yoy_pct": -5.62,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 9996039679.34,
+          "yoy_pct": 6.53,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 7521765258.02,
+          "yoy_pct": 1.02,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 4758168341.23,
+          "yoy_pct": 7.87,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 3927341928.19,
+          "yoy_pct": -7.33,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 5939713944.0,
+          "yoy_pct": 5.81,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 189474795.38,
+          "yoy_pct": -3.89,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 949179766.69,
+          "yoy_pct": 5.54,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 520485772.48,
+          "yoy_pct": -17.24,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 309528477.99,
+          "yoy_pct": 20.55,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 98332767.52,
+          "yoy_pct": -8.75,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 7,
+          "n_hs_codes": 7
+        }
+      ]
+    },
+    "home_living": {
+      "trade_mode": "merchandise_direct",
+      "hs_codes": [
+        "94",
+        "6302",
+        "3924"
+      ],
+      "trade_scope_note": "Furniture/lighting (HS 94), household linen (HS 6302), and plastic kitchen/householdware (HS 3924).",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 47860738.17,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 55215675.49,
+          "yoy_pct": 15.37,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 48594593.84,
+          "yoy_pct": -11.99,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 50417048.62,
+          "yoy_pct": 3.75,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 44171400.71,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 60208269.87,
+          "yoy_pct": 36.31,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 34805517.49,
+          "yoy_pct": -42.19,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 37604933.4,
+          "yoy_pct": 8.04,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 12678292.44,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 14781855.22,
+          "yoy_pct": 16.59,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 27388045.86,
+          "yoy_pct": 85.28,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 38472755.41,
+          "yoy_pct": 40.47,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 8635576.35,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 10105442.0,
+          "yoy_pct": 17.02,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 8049375.7,
+          "yoy_pct": -20.35,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 9283707.94,
+          "yoy_pct": 15.33,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 6552985.48,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 5370194.23,
+          "yoy_pct": -18.05,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 5082977.09,
+          "yoy_pct": -5.35,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 3301686.15,
+          "yoy_pct": -35.04,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 296998.28,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 484330.21,
+          "yoy_pct": 63.08,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 770503.17,
+          "yoy_pct": 59.09,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 489797.98,
+          "yoy_pct": -36.43,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 1873428.96,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 189756.49,
+          "yoy_pct": -89.87,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 316809.81,
+          "yoy_pct": 66.96,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 170718.97,
+          "yoy_pct": -46.11,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2022,
+          "export_usd": 36212.26,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2023,
+          "export_usd": 8549.08,
+          "yoy_pct": -76.39,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2025,
+          "export_usd": 19385.79,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2022,
+          "export_usd": 345694.81,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 296203.85,
+          "yoy_pct": -14.32,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 89971.84,
+          "yoy_pct": -69.63,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 348349.3,
+          "yoy_pct": 287.18,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 7075015.79,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 9752457.32,
+          "yoy_pct": 37.84,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 10178612.02,
+          "yoy_pct": 4.37,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 10568498.19,
+          "yoy_pct": 3.83,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2079992349.92,
+          "yoy_pct": 6.09,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2271822842.81,
+          "yoy_pct": 25.83,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1823317168.43,
+          "yoy_pct": 0.1,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2175715280.91,
+          "yoy_pct": 15.43,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 1228612471.65,
+          "yoy_pct": -0.99,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1401341958.0,
+          "yoy_pct": -0.83,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 28708096.59,
+          "yoy_pct": -21.87,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 354770185.38,
+          "yoy_pct": 40.53,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 36651450.91,
+          "yoy_pct": 34.47,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 31131484.61,
+          "yoy_pct": 9.88,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 22948007.85,
+          "yoy_pct": 21.94,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        }
+      ]
+    },
+    "health_wellness_pharma": {
+      "trade_mode": "merchandise_direct",
+      "hs_codes": [
+        "30"
+      ],
+      "trade_scope_note": "Pharmaceutical/OTC products (HS 30); excludes hospital and telemedicine services.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 32649927.75,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 31971995.31,
+          "yoy_pct": -2.08,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 32977725.25,
+          "yoy_pct": 3.15,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 35647803.83,
+          "yoy_pct": 8.1,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 70679724.96,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 41160803.96,
+          "yoy_pct": -41.76,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 38208201.06,
+          "yoy_pct": -7.17,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 31262892.29,
+          "yoy_pct": -18.18,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 36621875.24,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 30637373.27,
+          "yoy_pct": -16.34,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 31711839.4,
+          "yoy_pct": 3.51,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 39033847.26,
+          "yoy_pct": 23.09,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 19956733.24,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 16742808.04,
+          "yoy_pct": -16.1,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 22524453.97,
+          "yoy_pct": 34.53,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 19488627.02,
+          "yoy_pct": -13.48,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 86605361.13,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 100569973.12,
+          "yoy_pct": 16.12,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 78521700.87,
+          "yoy_pct": -21.92,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 80071782.91,
+          "yoy_pct": 1.97,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 730016.92,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 582939.31,
+          "yoy_pct": -20.15,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 530256.73,
+          "yoy_pct": -9.04,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 753271.19,
+          "yoy_pct": 42.06,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 15553268.79,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 16720713.18,
+          "yoy_pct": 7.51,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 16284256.94,
+          "yoy_pct": -2.61,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 17479001.29,
+          "yoy_pct": 7.34,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2022,
+          "export_usd": 115150.0,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2023,
+          "export_usd": 72812.2,
+          "yoy_pct": -36.77,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2024,
+          "export_usd": 52700.0,
+          "yoy_pct": -27.62,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2025,
+          "export_usd": 80836.0,
+          "yoy_pct": 53.39,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2022,
+          "export_usd": 18713983.97,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 15652792.87,
+          "yoy_pct": -16.36,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 9730224.34,
+          "yoy_pct": -37.84,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 10230159.25,
+          "yoy_pct": 5.14,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 3591353.47,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 3391588.31,
+          "yoy_pct": -5.56,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 4525246.0,
+          "yoy_pct": 33.43,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 4988378.62,
+          "yoy_pct": 10.23,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1417552070.69,
+          "yoy_pct": 9.37,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2700581871.28,
+          "yoy_pct": 12.41,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 4998427808.73,
+          "yoy_pct": -13.05,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 3357163287.3,
+          "yoy_pct": 9.72,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 3732493176.59,
+          "yoy_pct": -1.39,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2357201028.0,
+          "yoy_pct": 1.33,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 94151475.65,
+          "yoy_pct": -16.04,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 335391143.73,
+          "yoy_pct": 25.43,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 32974805.01,
+          "yoy_pct": -46.28,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 354237541.99,
+          "yoy_pct": 3.9,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 7068282.71,
+          "yoy_pct": -46.69,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ]
+    },
+    "fitness_sports": {
+      "trade_mode": "merchandise_direct",
+      "hs_codes": [
+        "9506"
+      ],
+      "trade_scope_note": "Gym and sporting equipment (HS 9506); excludes footwear (HS 64) to prevent double-counting with Fashion.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 983155.57,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 1486939.13,
+          "yoy_pct": 51.24,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 3178234.45,
+          "yoy_pct": 113.74,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 1405325.85,
+          "yoy_pct": -55.78,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 1321407.7,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 485001.8,
+          "yoy_pct": -63.3,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 1449187.15,
+          "yoy_pct": 198.8,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 1669184.69,
+          "yoy_pct": 15.18,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 368578.06,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 468390.34,
+          "yoy_pct": 27.08,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 551363.71,
+          "yoy_pct": 17.71,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 394238.02,
+          "yoy_pct": -28.5,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 682459.74,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 308516.23,
+          "yoy_pct": -54.79,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 820000.57,
+          "yoy_pct": 165.79,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 613613.74,
+          "yoy_pct": -25.17,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 392693.94,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 377729.53,
+          "yoy_pct": -3.81,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 1129510.29,
+          "yoy_pct": 199.03,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 1584370.61,
+          "yoy_pct": 40.27,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 2976.22,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 2358.13,
+          "yoy_pct": -20.77,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 1189.34,
+          "yoy_pct": -49.56,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 6134.1,
+          "yoy_pct": 415.76,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 384.0,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 344.82,
+          "yoy_pct": -10.2,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 7258.25,
+          "yoy_pct": 2004.94,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 59411.18,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 65020.61,
+          "yoy_pct": 9.44,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 74859.94,
+          "yoy_pct": 15.13,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 85906.51,
+          "yoy_pct": 14.76,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 241069091.56,
+          "yoy_pct": 38.23,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 336608174.06,
+          "yoy_pct": 13.72,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 234369518.4,
+          "yoy_pct": 13.26,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 211987804.36,
+          "yoy_pct": 22.55,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 142484028.69,
+          "yoy_pct": -26.77,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 91397028.0,
+          "yoy_pct": -1.06,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 3625588.17,
+          "yoy_pct": 30.11,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 12316481.98,
+          "yoy_pct": 16.16,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 406499.26,
+          "yoy_pct": 100.04,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 509405.66,
+          "yoy_pct": -49.94,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 618935.51,
+          "yoy_pct": -9.5,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ]
+    },
+    "travel_hospitality": {
+      "trade_mode": "not_applicable",
+      "hs_codes": [],
+      "trade_scope_note": "Pure service sector (tickets, hotels, tourism = EBOPS Trade in Services); no merchandise HS mapping applied.",
+      "reason": "pure_service_sector_no_merchandise_hs",
+      "id_exports_to_asean": [],
+      "partner_world_imports": []
+    },
+    "baby_kids_parenting": {
+      "trade_mode": "proxy_only",
+      "hs_codes": [
+        "9619",
+        "8715"
+      ],
+      "trade_scope_note": "Proxy only: sanitary pads/diapers (HS 9619, includes adult hygiene) and baby carriages (HS 8715); excludes formula/apparel to avoid overlap.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 15802100.97,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 11886944.48,
+          "yoy_pct": -24.78,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 10826910.46,
+          "yoy_pct": -8.92,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 13940700.4,
+          "yoy_pct": 28.76,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 9766912.24,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 9627236.71,
+          "yoy_pct": -1.43,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 8341307.28,
+          "yoy_pct": -13.36,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 6837875.83,
+          "yoy_pct": -18.02,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 1525213.98,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 2039116.74,
+          "yoy_pct": 33.69,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 1947181.44,
+          "yoy_pct": -4.51,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 1322001.75,
+          "yoy_pct": -32.11,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 1720562.73,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 2284829.79,
+          "yoy_pct": 32.8,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 3852899.53,
+          "yoy_pct": 68.63,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 1720967.33,
+          "yoy_pct": -55.33,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 5510942.43,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 7996180.24,
+          "yoy_pct": 45.1,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 7254761.91,
+          "yoy_pct": -9.27,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 5495987.45,
+          "yoy_pct": -24.24,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 741429.04,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 735153.56,
+          "yoy_pct": -0.85,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 543600.31,
+          "yoy_pct": -26.06,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 394769.51,
+          "yoy_pct": -27.38,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 17317.4,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 248219.34,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 29364.93,
+          "yoy_pct": -88.17,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2022,
+          "export_usd": 6889275.06,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 5130997.49,
+          "yoy_pct": -25.52,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 426644.15,
+          "yoy_pct": -91.68,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 291.61,
+          "yoy_pct": -99.93,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 4267053.59,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 5050838.68,
+          "yoy_pct": 18.37,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 5403882.42,
+          "yoy_pct": 6.99,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 5220160.07,
+          "yoy_pct": -3.4,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 71163997.2,
+          "yoy_pct": -20.13,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 241833617.67,
+          "yoy_pct": 13.25,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 89395350.13,
+          "yoy_pct": -2.77,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 118355541.41,
+          "yoy_pct": 25.22,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 197999167.58,
+          "yoy_pct": 0.75,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 293188173.0,
+          "yoy_pct": 4.39,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 10608351.36,
+          "yoy_pct": -4.85,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 46407237.66,
+          "yoy_pct": -5.46,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 14468778.73,
+          "yoy_pct": -18.69,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 19800183.74,
+          "yoy_pct": -28.64,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 3086057.81,
+          "yoy_pct": 9.98,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        }
+      ]
+    },
+    "automotive_mobility": {
+      "trade_mode": "merchandise_direct",
+      "hs_codes": [
+        "87"
+      ],
+      "trade_scope_note": "Motor vehicles, motorcycles, and parts (HS 87); excludes ride-hailing and repair services.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 630679130.05,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 692720920.5,
+          "yoy_pct": 9.84,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 679329575.04,
+          "yoy_pct": -1.93,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 672603471.41,
+          "yoy_pct": -0.99,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 181603781.57,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 181569674.52,
+          "yoy_pct": -0.02,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 160349973.88,
+          "yoy_pct": -11.69,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 159525651.88,
+          "yoy_pct": -0.51,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 991927772.19,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 1058054610.3,
+          "yoy_pct": 6.67,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 532759051.07,
+          "yoy_pct": -49.65,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 606713609.15,
+          "yoy_pct": 13.88,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 1290113671.01,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 770277664.02,
+          "yoy_pct": -40.29,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 1324878988.85,
+          "yoy_pct": 72.0,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 1474609815.84,
+          "yoy_pct": 11.3,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 2855089239.42,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 2875528795.65,
+          "yoy_pct": 0.72,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 2813433331.54,
+          "yoy_pct": -2.16,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 3017321037.23,
+          "yoy_pct": 7.25,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 38484820.21,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 59753612.06,
+          "yoy_pct": 55.27,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 56224597.18,
+          "yoy_pct": -5.91,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 62741519.01,
+          "yoy_pct": 11.59,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 44799511.26,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 34855161.69,
+          "yoy_pct": -22.2,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 46096679.95,
+          "yoy_pct": 32.25,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 47253103.95,
+          "yoy_pct": 2.51,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2022,
+          "export_usd": 775048.56,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2023,
+          "export_usd": 2342324.24,
+          "yoy_pct": 202.22,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2024,
+          "export_usd": 5681163.75,
+          "yoy_pct": 142.54,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2025,
+          "export_usd": 5280691.6,
+          "yoy_pct": -7.05,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2022,
+          "export_usd": 3431166.62,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 2868458.81,
+          "yoy_pct": -16.4,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 11853969.29,
+          "yoy_pct": 313.25,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 17147058.36,
+          "yoy_pct": 44.65,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 35244034.61,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 61585836.89,
+          "yoy_pct": 74.74,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 71148749.83,
+          "yoy_pct": 15.53,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 82199585.57,
+          "yoy_pct": 15.53,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 10999068168.87,
+          "yoy_pct": 13.72,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 8702288578.12,
+          "yoy_pct": 8.14,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 4531603952.45,
+          "yoy_pct": -1.2,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 11841184760.35,
+          "yoy_pct": 9.8,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 5946553889.08,
+          "yoy_pct": -26.94,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 10703418387.0,
+          "yoy_pct": 10.8,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 83755238.81,
+          "yoy_pct": -0.08,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 2587836909.03,
+          "yoy_pct": 50.69,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 707621308.65,
+          "yoy_pct": 9.72,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 620116638.51,
+          "yoy_pct": 76.17,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 97753596.69,
+          "yoy_pct": 27.14,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ]
+    },
+    "gaming_toys_hobbies": {
+      "trade_mode": "merchandise_direct",
+      "hs_codes": [
+        "9503",
+        "9504"
+      ],
+      "trade_scope_note": "Physical toys (HS 9503) and video game consoles/devices (HS 9504); excludes digital in-app purchases.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 3648755.3,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 4029760.54,
+          "yoy_pct": 10.44,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 3912533.89,
+          "yoy_pct": -2.91,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 3325320.03,
+          "yoy_pct": -15.01,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 35284868.08,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 34614051.17,
+          "yoy_pct": -1.9,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 26220930.36,
+          "yoy_pct": -24.25,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 18806518.36,
+          "yoy_pct": -28.28,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 489707.18,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 446748.79,
+          "yoy_pct": -8.77,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 301216.53,
+          "yoy_pct": -32.58,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 263277.56,
+          "yoy_pct": -12.6,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 1729907.47,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 2246343.93,
+          "yoy_pct": 29.85,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 4014158.05,
+          "yoy_pct": 78.7,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 5834039.58,
+          "yoy_pct": 45.34,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 607845.29,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 751492.1,
+          "yoy_pct": 23.63,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 768815.96,
+          "yoy_pct": 2.31,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 310283.5,
+          "yoy_pct": -59.64,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 7014.94,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 35984.3,
+          "yoy_pct": 412.97,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 38375.2,
+          "yoy_pct": 6.64,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 12947.16,
+          "yoy_pct": -66.26,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 20406.0,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 3564.71,
+          "yoy_pct": -82.53,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 70676.55,
+          "yoy_pct": 1882.67,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 6484.62,
+          "yoy_pct": -90.82,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 7273.26,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 163869.72,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 183099.51,
+          "yoy_pct": 11.73,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 223849.71,
+          "yoy_pct": 22.26,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 157650.67,
+          "yoy_pct": -29.57,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 440132948.59,
+          "yoy_pct": 33.07,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 336741433.88,
+          "yoy_pct": 27.25,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 734142060.75,
+          "yoy_pct": 11.83,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 393708731.14,
+          "yoy_pct": 39.51,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 171272791.84,
+          "yoy_pct": -1.91,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 434553535.0,
+          "yoy_pct": -6.52,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 6975150.68,
+          "yoy_pct": -18.87,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 107299332.03,
+          "yoy_pct": 47.41,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 2872028.95,
+          "yoy_pct": -11.79,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 4910543.6,
+          "yoy_pct": -61.92,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 1425174.38,
+          "yoy_pct": -5.36,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 2
+        }
+      ]
+    },
+    "education_edtech": {
+      "trade_mode": "not_applicable",
+      "hs_codes": [],
+      "trade_scope_note": "Pure service/digital sector; printed books (HS 4901) do not represent courses or EdTech platforms.",
+      "reason": "pure_service_sector_no_merchandise_hs",
+      "id_exports_to_asean": [],
+      "partner_world_imports": []
+    },
+    "pet_care": {
+      "trade_mode": "proxy_only",
+      "hs_codes": [
+        "230910"
+      ],
+      "trade_scope_note": "Proxy only: retail dog/cat food (HS 230910) isolating pet food from livestock feed (HS 230990); excludes accessories and vet care.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 623513.16,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 1092119.29,
+          "yoy_pct": 75.16,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 2874514.12,
+          "yoy_pct": 163.21,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 1602879.0,
+          "yoy_pct": -44.24,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 34344.77,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 16506.18,
+          "yoy_pct": -51.94,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 15530.53,
+          "yoy_pct": -5.91,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 8714.59,
+          "yoy_pct": -43.89,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 1512844.43,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 1335486.15,
+          "yoy_pct": -11.72,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 9.15,
+          "yoy_pct": -100.0,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 693.73,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 93761.26,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 27333.23,
+          "yoy_pct": -70.85,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 6416.84,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 152884.09,
+          "yoy_pct": 2282.54,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 427656.96,
+          "yoy_pct": 179.73,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 682550.29,
+          "yoy_pct": 59.6,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 54587.35,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 67274.66,
+          "yoy_pct": 23.24,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 74670.1,
+          "yoy_pct": 10.99,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 115339.0,
+          "yoy_pct": 54.46,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 9.75,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 57.86,
+          "yoy_pct": 493.44,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 88812.15,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 59594.86,
+          "yoy_pct": -32.9,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 43314.77,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 59643.1,
+          "yoy_pct": 37.7,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 68226.56,
+          "yoy_pct": 14.39,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 118747.33,
+          "yoy_pct": 74.05,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 161416267.25,
+          "yoy_pct": -6.23,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 276614960.19,
+          "yoy_pct": -1.87,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 68326692.59,
+          "yoy_pct": -4.57,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 123989532.63,
+          "yoy_pct": 1.81,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 54094122.24,
+          "yoy_pct": 11.94,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 254990197.0,
+          "yoy_pct": 12.3,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 8929655.98,
+          "yoy_pct": -34.41,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 4625669.5,
+          "yoy_pct": 1.07,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 1916954.64,
+          "yoy_pct": -15.2,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 96124.74,
+          "yoy_pct": -94.65,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 118262.03,
+          "yoy_pct": 47.92,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 1
+        }
+      ]
+    },
+    "finance_fintech": {
+      "trade_mode": "not_applicable",
+      "hs_codes": [],
+      "trade_scope_note": "Pure digital/financial service sector; no merchandise HS equivalent.",
+      "reason": "pure_service_sector_no_merchandise_hs",
+      "id_exports_to_asean": [],
+      "partner_world_imports": []
+    },
+    "real_estate_property": {
+      "trade_mode": "not_applicable",
+      "hs_codes": [],
+      "trade_scope_note": "Immovable property and brokerage services; construction materials would be a misleading proxy.",
+      "reason": "pure_service_sector_no_merchandise_hs",
+      "id_exports_to_asean": [],
+      "partner_world_imports": []
+    },
+    "b2b_office_packaging_logistics": {
+      "trade_mode": "proxy_only",
+      "hs_codes": [
+        "4819",
+        "3923",
+        "8472"
+      ],
+      "trade_scope_note": "Proxy only: paperboard packaging (HS 4819), plastic packaging (HS 3923), and office machines (HS 8472); excludes 3PL/courier and B2B SaaS.",
+      "reason": null,
+      "id_exports_to_asean": [
+        {
+          "partner_iso2": "MY",
+          "year": 2022,
+          "export_usd": 9970551.2,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2023,
+          "export_usd": 8532771.28,
+          "yoy_pct": -14.42,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2024,
+          "export_usd": 8390736.49,
+          "yoy_pct": -1.66,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MY",
+          "year": 2025,
+          "export_usd": 7630755.01,
+          "yoy_pct": -9.06,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2022,
+          "export_usd": 91267177.36,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2023,
+          "export_usd": 40436050.55,
+          "yoy_pct": -55.69,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2024,
+          "export_usd": 46187111.95,
+          "yoy_pct": 14.22,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "SG",
+          "year": 2025,
+          "export_usd": 42145560.74,
+          "yoy_pct": -8.75,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2022,
+          "export_usd": 11998790.51,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2023,
+          "export_usd": 10247966.85,
+          "yoy_pct": -14.59,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2024,
+          "export_usd": 11452417.08,
+          "yoy_pct": 11.75,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TH",
+          "year": 2025,
+          "export_usd": 9979088.61,
+          "yoy_pct": -12.86,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2022,
+          "export_usd": 6862911.25,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2023,
+          "export_usd": 6148886.47,
+          "yoy_pct": -10.4,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2024,
+          "export_usd": 5577201.53,
+          "yoy_pct": -9.3,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "VN",
+          "year": 2025,
+          "export_usd": 6261818.44,
+          "yoy_pct": 12.28,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2022,
+          "export_usd": 22380566.57,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2023,
+          "export_usd": 19109552.75,
+          "yoy_pct": -14.62,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2024,
+          "export_usd": 15754037.99,
+          "yoy_pct": -17.56,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "PH",
+          "year": 2025,
+          "export_usd": 15880166.59,
+          "yoy_pct": 0.8,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2022,
+          "export_usd": 784704.76,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2023,
+          "export_usd": 722075.2,
+          "yoy_pct": -7.98,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2024,
+          "export_usd": 942625.98,
+          "yoy_pct": 30.54,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "BN",
+          "year": 2025,
+          "export_usd": 921442.79,
+          "yoy_pct": -2.25,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2022,
+          "export_usd": 119013.81,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2023,
+          "export_usd": 297248.03,
+          "yoy_pct": 149.76,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2024,
+          "export_usd": 150457.18,
+          "yoy_pct": -49.38,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "KH",
+          "year": 2025,
+          "export_usd": 247097.22,
+          "yoy_pct": 64.23,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2022,
+          "export_usd": 3544.97,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2023,
+          "export_usd": 2482.6,
+          "yoy_pct": -29.97,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2024,
+          "export_usd": 61.8,
+          "yoy_pct": -97.51,
+          "n_hs_codes_reported": 1,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "LA",
+          "year": 2025,
+          "export_usd": 750.27,
+          "yoy_pct": 1114.03,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2022,
+          "export_usd": 2620746.48,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2023,
+          "export_usd": 2441126.0,
+          "yoy_pct": -6.85,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2024,
+          "export_usd": 128075.3,
+          "yoy_pct": -94.75,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "MM",
+          "year": 2025,
+          "export_usd": 80061.25,
+          "yoy_pct": -37.49,
+          "n_hs_codes_reported": 2,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2022,
+          "export_usd": 2821719.34,
+          "yoy_pct": null,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2023,
+          "export_usd": 2001826.12,
+          "yoy_pct": -29.06,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2024,
+          "export_usd": 1956915.44,
+          "yoy_pct": -2.24,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "partner_iso2": "TL",
+          "year": 2025,
+          "export_usd": 2064424.42,
+          "yoy_pct": 5.49,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        }
+      ],
+      "partner_world_imports": [
+        {
+          "iso2": "ID",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1131404168.73,
+          "yoy_pct": -2.85,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "MY",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 785305041.49,
+          "yoy_pct": 16.16,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "SG",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 917130200.83,
+          "yoy_pct": 4.5,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "TH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 1312595599.14,
+          "yoy_pct": 16.57,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "VN",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 895637523.21,
+          "yoy_pct": -3.11,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "PH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 734858845.0,
+          "yoy_pct": 11.04,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "BN",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 17102417.46,
+          "yoy_pct": -9.1,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "KH",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 296194273.38,
+          "yoy_pct": 19.05,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "LA",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 101414558.02,
+          "yoy_pct": -23.89,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "MM",
+          "latest_reported_year": 2025,
+          "reporting_lag_years": 0,
+          "import_usd": 65515373.86,
+          "yoy_pct": 12.64,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        },
+        {
+          "iso2": "TL",
+          "latest_reported_year": 2023,
+          "reporting_lag_years": 2,
+          "import_usd": 4947452.81,
+          "yoy_pct": -4.52,
+          "mirror_fallback_used": false,
+          "n_hs_codes_reported": 3,
+          "n_hs_codes": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+name: Weekly Google Trends Update
+
+on:
+  schedule:
+    - cron: '0 3 * * 1,4'
+  workflow_dispatch:
+    inputs:
+      max_series:
+        description: 'Max series to fetch this run'
+        required: false
+        default: '60'
+      countries:
+        description: 'Optional comma-separated ISO2 filter (e.g. ID,MY,SG)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: observatory-data-update
+  cancel-in-progress: false
+
+jobs:
+  weekly-trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Cache raw data state
+        uses: actions/cache@v4
+        with:
+          path: data/state
+          key: trends-cursor-${{ github.run_id }}
+          restore-keys: |
+            trends-cursor-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run weekly Google Trends shard fetch & stats
+        env:
+          TRENDS_PROXY_URL: ${{ secrets.TRENDS_PROXY_URL }}
+          GOOGLE_TRENDS_API_KEY: ${{ secrets.GOOGLE_TRENDS_API_KEY }}
+        run: |
+          MAX_S="${{ github.event.inputs.max_series || '60' }}"
+          COUNTRIES="${{ github.event.inputs.countries || '' }}"
+          if [ -n "$COUNTRIES" ]; then
+            python -m pipeline.run_weekly --mode ci --max-series "$MAX_S" --countries "$COUNTRIES"
+          else
+            python -m pipeline.run_weekly --mode ci --max-series "$MAX_S"
+          fi
+
+      - name: Quality gate (pytest + contract validation)
+        run: |
+          pytest tests/ -q
+          python scripts/validate_contracts.py
+
+      - name: Commit updated snapshots & docs/data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/trends data/state docs/data
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): weekly Google Trends refresh and stats export"
+            git push
+          else
+            echo "No staged changes to commit."
+          fi

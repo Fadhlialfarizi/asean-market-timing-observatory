@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "country_data.schema.json",
+  "title": "Country-Partitioned Observatory Data",
+  "type": "object",
+  "required": ["iso2", "iso3", "tier", "un_m49", "macro_latest", "sectors"],
+  "properties": {
+    "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "iso3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "tier": { "type": "integer", "enum": [1, 2] },
+    "un_m49": { "type": "string", "pattern": "^[0-9]{3}$" },
+    "macro_latest": {
+      "type": "object",
+      "required": [
+        "population",
+        "gdp_per_capita_usd",
+        "household_consumption_usd",
+        "internet_users_pct"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "year"],
+        "properties": {
+          "value": { "type": ["number", "null"] },
+          "year": { "type": ["integer", "null"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "sectors": {
+      "type": "object",
+      "minProperties": 16,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "sector_id",
+          "trends_cat_id",
+          "freshness",
+          "quality_gate",
+          "decomposition",
+          "pattern_classification",
+          "action_windows",
+          "forecast"
+        ],
+        "properties": {
+          "sector_id": { "type": "string" },
+          "trends_cat_id": { "type": "integer" },
+          "freshness": {
+            "type": "object",
+            "required": [
+              "last_fetched_at",
+              "data_through_date",
+              "age_days",
+              "stale_flag",
+              "fetch_status",
+              "consecutive_failures"
+            ],
+            "properties": {
+              "last_fetched_at": { "type": ["string", "null"] },
+              "data_through_date": { "type": ["string", "null"] },
+              "age_days": { "type": ["number", "null"] },
+              "stale_flag": { "type": "boolean" },
+              "fetch_status": { "type": "string" },
+              "consecutive_failures": { "type": "integer", "minimum": 0 }
+            },
+            "additionalProperties": true
+          },
+          "quality_gate": {
+            "type": "object",
+            "required": [
+              "series_eligibility_status",
+              "country_tier",
+              "n_valid_weeks",
+              "missing_week_ratio",
+              "max_consecutive_missing",
+              "zero_week_ratio",
+              "low_volume_week_ratio",
+              "max_consecutive_zeros",
+              "iqr",
+              "non_constant_tail",
+              "tail_nonzero_weeks_52",
+              "imputed_weeks_count",
+              "gate_failed_reasons"
+            ],
+            "properties": {
+              "series_eligibility_status": {
+                "type": "string",
+                "enum": ["full_analytics", "seasonal_only", "macro_only_sparse"]
+              },
+              "country_tier": { "type": "integer", "enum": [1, 2] },
+              "n_valid_weeks": { "type": "integer", "minimum": 0 },
+              "missing_week_ratio": { "type": ["number", "null"] },
+              "max_consecutive_missing": { "type": "integer", "minimum": 0 },
+              "zero_week_ratio": { "type": ["number", "null"] },
+              "low_volume_week_ratio": { "type": ["number", "null"] },
+              "max_consecutive_zeros": { "type": "integer", "minimum": 0 },
+              "iqr": { "type": ["number", "null"] },
+              "non_constant_tail": { "type": "boolean" },
+              "tail_nonzero_weeks_52": { "type": "integer", "minimum": 0 },
+              "imputed_weeks_count": { "type": "integer", "minimum": 0 },
+              "gate_failed_reasons": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": true
+          },
+          "decomposition": {
+            "type": ["object", "null"],
+            "required": [
+              "scale",
+              "iso_weeks",
+              "week_start_dates",
+              "observed_index_0_100",
+              "observed",
+              "trend",
+              "seasonal",
+              "holiday",
+              "residual",
+              "holiday_coefficients"
+            ],
+            "properties": {
+              "scale": { "type": "string", "const": "log1p" },
+              "iso_weeks": { "type": "array", "items": { "type": "string" } },
+              "week_start_dates": { "type": "array", "items": { "type": "string" } },
+              "observed_index_0_100": { "type": "array", "items": { "type": ["number", "null"] } },
+              "observed": { "type": "array", "items": { "type": "number" } },
+              "trend": { "type": "array", "items": { "type": "number" } },
+              "seasonal": { "type": "array", "items": { "type": "number" } },
+              "holiday": { "type": "array", "items": { "type": "number" } },
+              "residual": { "type": "array", "items": { "type": "number" } },
+              "holiday_coefficients": {
+                "type": "object",
+                "additionalProperties": { "type": "number" }
+              }
+            },
+            "additionalProperties": true
+          },
+          "pattern_classification": {
+            "type": "object",
+            "required": [
+              "market_regime",
+              "secondary_traits",
+              "trend_direction",
+              "explanation_key",
+              "metrics"
+            ],
+            "properties": {
+              "market_regime": {
+                "type": "string",
+                "enum": [
+                  "hype_volatile",
+                  "structural_growth",
+                  "strong_seasonal",
+                  "stable",
+                  "seasonal_only_unclassified",
+                  "insufficient_data"
+                ]
+              },
+              "secondary_traits": { "type": "array", "items": { "type": "string" } },
+              "trend_direction": { "type": ["string", "null"] },
+              "explanation_key": { "type": "string" },
+              "metrics": { "type": ["object", "null"] }
+            },
+            "additionalProperties": true
+          },
+          "action_windows": {
+            "type": ["object", "null"],
+            "required": [
+              "horizon_start_week",
+              "horizon_end_week",
+              "action_windows_mode",
+              "windows"
+            ],
+            "properties": {
+              "horizon_start_week": { "type": "string" },
+              "horizon_end_week": { "type": "string" },
+              "action_windows_mode": {
+                "type": "string",
+                "enum": ["single_peak", "dual_peak", "evergreen_no_distinct_peak"]
+              },
+              "windows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "window_type",
+                    "peak_rank",
+                    "iso_week_start",
+                    "iso_week_end",
+                    "date_start",
+                    "date_end",
+                    "expected_lift_pct",
+                    "driver_tags",
+                    "window_confidence_score",
+                    "window_confidence_label"
+                  ],
+                  "properties": {
+                    "window_type": {
+                      "type": "string",
+                      "enum": ["launch_prep", "peak_surge", "cooldown_validation"]
+                    },
+                    "peak_rank": { "type": "integer", "enum": [1, 2] },
+                    "iso_week_start": { "type": "string" },
+                    "iso_week_end": { "type": "string" },
+                    "date_start": { "type": "string" },
+                    "date_end": { "type": "string" },
+                    "expected_lift_pct": { "type": "number" },
+                    "driver_tags": { "type": "array", "items": { "type": "string" } },
+                    "window_confidence_score": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "window_confidence_label": {
+                      "type": "string",
+                      "enum": ["high", "medium", "low"]
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "forecast": {
+            "type": ["object", "null"],
+            "required": [
+              "horizon_weeks",
+              "selected_model",
+              "beat_baseline",
+              "predictability_flag",
+              "cv_metrics",
+              "conformal_calibration",
+              "series"
+            ],
+            "properties": {
+              "horizon_weeks": { "type": "integer", "const": 26 },
+              "selected_model": { "type": "string" },
+              "beat_baseline": { "type": "boolean" },
+              "predictability_flag": { "type": "string" },
+              "cv_metrics": { "type": "object" },
+              "conformal_calibration": { "type": "object" },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "iso_week",
+                    "week_start_date",
+                    "point",
+                    "lo_80",
+                    "hi_80",
+                    "lo_95",
+                    "hi_95",
+                    "exceeds_historical_peak_flag"
+                  ],
+                  "properties": {
+                    "iso_week": { "type": "string" },
+                    "week_start_date": { "type": "string" },
+                    "point": { "type": "number", "minimum": 0 },
+                    "lo_80": { "type": "number", "minimum": 0 },
+                    "hi_80": { "type": "number", "minimum": 0 },
+                    "lo_95": { "type": "number", "minimum": 0 },
+                    "hi_95": { "type": "number", "minimum": 0 },
+                    "exceeds_historical_peak_flag": { "type": "boolean" }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

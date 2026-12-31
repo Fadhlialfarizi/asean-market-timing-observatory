@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "title": "Observatory Data Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at_utc",
+    "pipeline_run_id",
+    "target_action_year",
+    "partial_refresh",
+    "counts",
+    "stats_summary",
+    "sources",
+    "countries"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "generated_at_utc": { "type": "string" },
+    "pipeline_run_id": { "type": "string" },
+    "target_action_year": { "type": "integer" },
+    "partial_refresh": { "type": "boolean" },
+    "counts": {
+      "type": "object",
+      "required": ["countries", "tier1", "tier2", "sectors", "total_series"],
+      "properties": {
+        "countries": { "type": "integer", "const": 11 },
+        "tier1": { "type": "integer", "const": 6 },
+        "tier2": { "type": "integer", "const": 5 },
+        "sectors": { "type": "integer", "minimum": 16 },
+        "total_series": { "type": "integer", "minimum": 176 }
+      },
+      "additionalProperties": true
+    },
+    "stats_summary": {
+      "type": "object",
+      "required": [
+        "full_analytics_count",
+        "seasonal_only_count",
+        "macro_only_sparse_count",
+        "forecast_beat_baseline_rate",
+        "global_conformal_coverage_80",
+        "global_conformal_coverage_95",
+        "stats_engine_version"
+      ],
+      "properties": {
+        "full_analytics_count": { "type": "integer", "minimum": 0 },
+        "seasonal_only_count": { "type": "integer", "minimum": 0 },
+        "macro_only_sparse_count": { "type": "integer", "minimum": 0 },
+        "forecast_beat_baseline_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "global_conformal_coverage_80": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "global_conformal_coverage_95": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "stats_engine_version": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["last_success_utc", "stale_flag", "status"],
+        "properties": {
+          "last_success_utc": { "type": ["string", "null"] },
+          "stale_flag": { "type": "boolean" },
+          "status": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "countries": {
+      "type": "object",
+      "minProperties": 11,
+      "maxProperties": 11,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["tier", "file", "fresh_series_count", "stale_series_count", "oldest_fetch_utc"],
+        "properties": {
+          "tier": { "type": "integer", "enum": [1, 2] },
+          "file": { "type": "string" },
+          "fresh_series_count": { "type": "integer", "minimum": 0 },
+          "stale_series_count": { "type": "integer", "minimum": 0 },
+          "oldest_fetch_utc": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

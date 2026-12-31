@@ -1,0 +1,10 @@
+{
+  "iso2": "ID",
+  "status": "unavailable_bot_blocked",
+  "source_name": "Bank Indonesia SPE — Indeks Penjualan Riil (IPR)",
+  "source_url": "https://www.bi.go.id/id/statistik/indikator/data-indikator-sektor-riil.aspx",
+  "data_through_month": null,
+  "note": "Live probe returned HTTP 200 or anti-bot gate on bi.go.id; no official REST API available.",
+  "series": [],
+  "fetched_at_utc": "2026-12-31T15:06:59Z"
+}

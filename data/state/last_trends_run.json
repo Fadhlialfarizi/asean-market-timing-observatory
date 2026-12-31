@@ -1,0 +1,42 @@
+{
+  "attempted": 42,
+  "succeeded": 37,
+  "guarded_rejected": 0,
+  "rate_limited": 2,
+  "failed": 3,
+  "circuit_opened": true,
+  "total_cached_files": 71,
+  "failures_sample": [
+    {
+      "key": "SG:baby_kids_parenting",
+      "status": "empty",
+      "http_status": 200,
+      "error": "Empty timelineData from multiline endpoint"
+    },
+    {
+      "key": "TH:baby_kids_parenting",
+      "status": "empty",
+      "http_status": 200,
+      "error": "Empty timelineData from multiline endpoint"
+    },
+    {
+      "key": "VN:baby_kids_parenting",
+      "status": "empty",
+      "http_status": 200,
+      "error": "Empty timelineData from multiline endpoint"
+    },
+    {
+      "key": "VN:pet_care",
+      "status": "rate_limited",
+      "http_status": 429,
+      "error": "HTTP 429 on /trends/api/explore"
+    },
+    {
+      "key": "VN:finance_fintech",
+      "status": "circuit_open",
+      "http_status": 429,
+      "error": "HTTP 429 on /trends/api/explore"
+    }
+  ],
+  "finished_at_utc": "2026-12-31T19:28:07Z"
+}

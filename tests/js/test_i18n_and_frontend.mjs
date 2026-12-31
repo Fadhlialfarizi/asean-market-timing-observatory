@@ -1,0 +1,153 @@
+/**
+ * Node.js frontend & i18n contract test suite (PRD §7 AC-10, AC-11, AC-12).
+ * Zero external deps — uses built-in fs, path, assert.
+ */
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const DOCS_DIR = path.join(REPO_ROOT, 'docs');
+const I18N_DIR = path.join(DOCS_DIR, 'i18n');
+
+const EXPECTED_LANGS_AZ = [
+  { code: 'id', label: 'Bahasa Indonesia', quality: 'curated' },
+  { code: 'ms', label: 'Bahasa Melayu', quality: 'ai_assisted' },
+  { code: 'my', label: 'Burmese (မြန်မာဘာသာ)', quality: 'ai_assisted' },
+  { code: 'en', label: 'English', quality: 'curated' },
+  { code: 'tl', label: 'Filipino / Tagalog', quality: 'ai_assisted' },
+  { code: 'km', label: 'Khmer (ភាសាខ្មែរ)', quality: 'ai_assisted' },
+  { code: 'lo', label: 'Lao (ພາສາລາວ)', quality: 'ai_assisted' },
+  { code: 'zh', label: 'Mandarin (中文)', quality: 'ai_assisted' },
+  { code: 'ta', label: 'Tamil (தமிழ்)', quality: 'ai_assisted' },
+  { code: 'tet', label: 'Tetum', quality: 'ai_assisted' },
+  { code: 'th', label: 'Thai (ไทย)', quality: 'ai_assisted' },
+  { code: 'vi', label: 'Vietnamese (Tiếng Việt)', quality: 'ai_assisted' },
+];
+
+const NON_LATIN_CODES = ['my', 'km', 'lo', 'zh', 'ta', 'th'];
+
+function flattenKeys(obj, prefix = '') {
+  const keys = [];
+  for (const [k, v] of Object.entries(obj)) {
+    const full = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      keys.push(...flattenKeys(v, full));
+    } else {
+      keys.push([full, v]);
+    }
+  }
+  return keys;
+}
+
+const results = [];
+async function test(name, fn) {
+  try {
+    await fn();
+    results.push({ name, ok: true });
+    console.log(`PASS: ${name}`);
+  } catch (err) {
+    results.push({ name, ok: false, error: err.message });
+    console.error(`FAIL: ${name}\n  ${err.message}`);
+  }
+}
+
+await test('Exactly 12 i18n JSON files exist and parse cleanly', () => {
+  const files = fs.readdirSync(I18N_DIR).filter((f) => f.endsWith('.json')).sort();
+  const expectedFiles = EXPECTED_LANGS_AZ.map((l) => `${l.code}.json`).sort();
+  assert.deepEqual(files, expectedFiles, `Expected 12 i18n files, got: ${files.join(', ')}`);
+  for (const f of files) {
+    const raw = fs.readFileSync(path.join(I18N_DIR, f), 'utf8');
+    const parsed = JSON.parse(raw);
+    assert.equal(typeof parsed, 'object', `${f} must be a JSON object`);
+    assert.ok(parsed._meta && parsed._meta.lang, `${f} must include _meta.lang`);
+  }
+});
+
+await test('100% key parity vs id.json and zero empty string values across all 12 languages', () => {
+  const idObj = JSON.parse(fs.readFileSync(path.join(I18N_DIR, 'id.json'), 'utf8'));
+  const idPairs = flattenKeys(idObj);
+  const idKeys = idPairs.map(([k]) => k).sort();
+  assert.ok(idKeys.length > 150, `Expected rich i18n dictionary (>150 keys), got ${idKeys.length}`);
+
+  for (const lang of EXPECTED_LANGS_AZ) {
+    const obj = JSON.parse(fs.readFileSync(path.join(I18N_DIR, `${lang.code}.json`), 'utf8'));
+    const pairs = flattenKeys(obj);
+    const keys = pairs.map(([k]) => k).sort();
+
+    const missing = idKeys.filter((k) => !keys.includes(k));
+    const extra = keys.filter((k) => !idKeys.includes(k));
+    assert.equal(missing.length, 0, `${lang.code}.json missing keys: ${missing.slice(0, 10).join(', ')}`);
+    assert.equal(extra.length, 0, `${lang.code}.json extra keys: ${extra.slice(0, 10).join(', ')}`);
+
+    for (const [k, v] of pairs) {
+      assert.equal(typeof v, 'string', `${lang.code}.json key "${k}" must be a string`);
+      assert.ok(v.trim().length > 0, `${lang.code}.json key "${k}" must not be empty`);
+    }
+
+    assert.equal(
+      obj._meta.quality,
+      lang.quality,
+      `${lang.code}.json _meta.quality must be "${lang.quality}", got "${obj._meta.quality}"`
+    );
+  }
+});
+
+await test('i18n.js LANGUAGES matches exact A-Z dropdown order from PRD §6.3', async () => {
+  const i18nPath = path.join(DOCS_DIR, 'js', 'i18n.js');
+  const mod = await import(`file://${i18nPath.replace(/\\/g, '/')}`);
+  const actual = mod.LANGUAGES.map((l) => ({ code: l.code, label: l.label, quality: l.quality }));
+  assert.deepEqual(actual, EXPECTED_LANGS_AZ, 'LANGUAGES order or metadata does not match PRD §6.3');
+
+  // Verify strict A-Z alphabetical sorting by label
+  const labels = actual.map((l) => l.label);
+  const sorted = [...labels].sort((a, b) => a.localeCompare(b, 'en'));
+  assert.deepEqual(labels, sorted, `Labels are not strictly sorted A-Z: ${labels.join(' | ')}`);
+});
+
+await test('Non-Latin font lazy map covers my, km, lo, zh, ta, th with zero eager links in index.html', async () => {
+  const i18nPath = path.join(DOCS_DIR, 'js', 'i18n.js');
+  const mod = await import(`file://${i18nPath.replace(/\\/g, '/')}`);
+  const mapKeys = Object.keys(mod.NON_LATIN_FONT_MAP).sort();
+  assert.deepEqual(mapKeys, [...NON_LATIN_CODES].sort(), 'NON_LATIN_FONT_MAP must cover exact 6 non-Latin scripts');
+
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(!/fonts\.googleapis\.com/i.test(html), 'index.html must NOT eagerly link Google Fonts');
+  for (const fontName of ['Myanmar', 'Khmer', 'Lao', 'Noto+Sans+SC', 'Tamil', 'Thai']) {
+    assert.ok(!html.includes(fontName), `index.html must NOT eagerly reference ${fontName}`);
+  }
+});
+
+await test('Embed protocol (is-embedded + portfolio-embed-visibility) and persistent disclaimer exist', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  const embedJs = fs.readFileSync(path.join(DOCS_DIR, 'js', 'embed.js'), 'utf8');
+
+  assert.ok(html.includes('is-embedded'), 'index.html must set html.is-embedded synchronously in <head>');
+  assert.ok(html.includes('window.self !== window.top'), 'index.html must detect iframe context');
+  assert.ok(embedJs.includes('portfolio-embed-visibility'), 'embed.js must handle portfolio-embed-visibility postMessage');
+  assert.ok(embedJs.includes('is-embed-hidden'), 'embed.js must toggle html.is-embed-hidden');
+  assert.ok(html.includes('disclaimer-bar'), 'index.html must include persistent disclaimer bar');
+  assert.ok(!/id="disclaimer-bar"[^>]*hidden/.test(html), 'Persistent disclaimer must not start hidden');
+});
+
+await test('index.html loads CSS in exact cascade order and has zero heavy CDN JS scripts', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  const idxTokens = html.indexOf('./css/tokens.css');
+  const idxLayout = html.indexOf('./css/layout.css');
+  const idxComp = html.indexOf('./css/components.css');
+  assert.ok(idxTokens > 0 && idxLayout > idxTokens && idxComp > idxLayout, 'CSS cascade must be tokens -> layout -> components');
+  assert.ok(!/<script[^>]+src="https?:/i.test(html), 'index.html must not load external CDN JS scripts');
+  assert.ok(html.includes('type="module" src="./js/app.js"'), 'index.html must load ES module ./js/app.js');
+});
+
+const failed = results.filter((r) => !r.ok);
+// Give async tests a brief tick if needed (note: sync wrapper ran above, verify async properly below)
+if (failed.length > 0) {
+  console.error(`\nSummary: ${results.length - failed.length}/${results.length} passed, ${failed.length} failed`);
+  process.exit(1);
+}
+console.log(`\nSummary: ${results.length}/${results.length} passed`);

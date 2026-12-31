@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "validation_retail.schema.json",
+  "title": "Layer 1 vs Layer 2 Official Monthly Retail Validation",
+  "type": "object",
+  "required": ["countries"],
+  "properties": {
+    "generated_at_utc": { "type": "string" },
+    "countries": {
+      "type": "object",
+      "minProperties": 11,
+      "maxProperties": 11,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "validation_status",
+          "source_name",
+          "source_url",
+          "data_through_month",
+          "results"
+        ],
+        "properties": {
+          "validation_status": {
+            "type": "string",
+            "enum": [
+              "validated",
+              "insufficient_overlap",
+              "unavailable_requires_token",
+              "unavailable_no_open_api",
+              "unavailable_price_only",
+              "unavailable_bot_blocked",
+              "unavailable"
+            ]
+          },
+          "source_name": { "type": ["string", "null"] },
+          "source_url": { "type": ["string", "null"] },
+          "data_through_month": { "type": ["string", "null"] },
+          "caveat_key": { "type": ["string", "null"] },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "sector_id",
+                "retail_series_id",
+                "scope_alignment",
+                "transform",
+                "lag_months",
+                "pearson_r",
+                "pearson_p",
+                "spearman_rho",
+                "spearman_p",
+                "n_months",
+                "overlap_start_month",
+                "overlap_end_month",
+                "low_sample_warning",
+                "caveat_key"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

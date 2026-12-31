@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.0.0",
+  "coverage_years": [
+    2020,
+    2030
+  ],
+  "calendar_method": "Islamic dates via hijridate (Umm al-Qura tabular calendar; actual national rukyat/isbat dates may differ by +-1 day). Lunar New Year / Tet via lunardate. Songkran, Ber Months/Christmas, and Double-Date sales are fixed Gregorian dates.",
+  "events": [
+    {
+      "event_id": "ramadan_eid",
+      "anchor_field": "eid_date",
+      "countries": [
+        "ID",
+        "MY",
+        "BN"
+      ],
+      "optional_countries": [
+        "SG"
+      ],
+      "regressor_windows_weeks": {
+        "ramadan_pre": [
+          -6.5,
+          -4.3
+        ],
+        "ramadan_early": [
+          -4.3,
+          -2.0
+        ],
+        "ramadan_late_peak": [
+          -2.0,
+          -0.3
+        ],
+        "eid_week": [
+          -0.3,
+          0.8
+        ],
+        "eid_post_trough": [
+          0.8,
+          2.8
+        ]
+      },
+      "occurrences": [
+        {
+          "year": 2020,
+          "hijri_year": 1441,
+          "ramadan_start": "2020-04-24",
+          "eid_date": "2020-05-24",
+          "anchor_date": "2020-05-24",
+          "anchor_iso_week": "2020-W21"
+        },
+        {
+          "year": 2021,
+          "hijri_year": 1442,
+          "ramadan_start": "2021-04-13",
+          "eid_date": "2021-05-13",
+          "anchor_date": "2021-05-13",
+          "anchor_iso_week": "2021-W19"
+        },
+        {
+          "year": 2022,
+          "hijri_year": 1443,
+          "ramadan_start": "2022-04-02",
+          "eid_date": "2022-05-02",
+          "anchor_date": "2022-05-02",
+          "anchor_iso_week": "2022-W18"
+        },
+        {
+          "year": 2023,
+          "hijri_year": 1444,
+          "ramadan_start": "2023-03-23",
+          "eid_date": "2023-04-21",
+          "anchor_date": "2023-04-21",
+          "anchor_iso_week": "2023-W16"
+        },
+        {
+          "year": 2024,
+          "hijri_year": 1445,
+          "ramadan_start": "2024-03-11",
+          "eid_date": "2024-04-10",
+          "anchor_date": "2024-04-10",
+          "anchor_iso_week": "2024-W15"
+        },
+        {
+          "year": 2025,
+          "hijri_year": 1446,
+          "ramadan_start": "2025-03-01",
+          "eid_date": "2025-03-30",
+          "anchor_date": "2025-03-30",
+          "anchor_iso_week": "2025-W13"
+        },
+        {
+          "year": 2026,
+          "hijri_year": 1447,
+          "ramadan_start": "2026-02-18",
+          "eid_date": "2026-03-20",
+          "anchor_date": "2026-03-20",
+          "anchor_iso_week": "2026-W12"
+        },
+        {
+          "year": 2027,
+          "hijri_year": 1448,
+          "ramadan_start": "2027-02-08",
+          "eid_date": "2027-03-09",
+          "anchor_date": "2027-03-09",
+          "anchor_iso_week": "2027-W10"
+        },
+        {
+          "year": 2028,
+          "hijri_year": 1449,
+          "ramadan_start": "2028-01-28",
+          "eid_date": "2028-02-26",
+          "anchor_date": "2028-02-26",
+          "anchor_iso_week": "2028-W08"
+        },
+        {
+          "year": 2029,
+          "hijri_year": 1450,
+          "ramadan_start": "2029-01-16",
+          "eid_date": "2029-02-14",
+          "anchor_date": "2029-02-14",
+          "anchor_iso_week": "2029-W07"
+        },
+        {
+          "year": 2030,
+          "hijri_year": 1451,
+          "ramadan_start": "2030-01-05",
+          "eid_date": "2030-02-04",
+          "anchor_date": "2030-02-04",
+          "anchor_iso_week": "2030-W06"
+        }
+      ]
+    },
+    {
+      "event_id": "cny",
+      "anchor_field": "cny_date",
+      "countries": [
+        "SG",
+        "VN",
+        "MY",
+        "ID"
+      ],
+      "optional_countries": [
+        "TH",
+        "PH",
+        "BN"
+      ],
+      "regressor_windows_weeks": {
+        "cny_pre_ramp": [
+          -3.0,
+          -0.5
+        ],
+        "cny_peak_week": [
+          -0.5,
+          1.0
+        ],
+        "cny_post": [
+          1.0,
+          2.5
+        ]
+      },
+      "occurrences": [
+        {
+          "year": 2020,
+          "cny_date": "2020-01-25",
+          "anchor_date": "2020-01-25",
+          "anchor_iso_week": "2020-W04"
+        },
+        {
+          "year": 2021,
+          "cny_date": "2021-02-12",
+          "anchor_date": "2021-02-12",
+          "anchor_iso_week": "2021-W06"
+        },
+        {
+          "year": 2022,
+          "cny_date": "2022-02-01",
+          "anchor_date": "2022-02-01",
+          "anchor_iso_week": "2022-W05"
+        },
+        {
+          "year": 2023,
+          "cny_date": "2023-01-22",
+          "anchor_date": "2023-01-22",
+          "anchor_iso_week": "2023-W03"
+        },
+        {
+          "year": 2024,
+          "cny_date": "2024-02-10",
+          "anchor_date": "2024-02-10",
+          "anchor_iso_week": "2024-W06"
+        },
+        {
+          "year": 2025,
+          "cny_date": "2025-01-29",
+          "anchor_date": "2025-01-29",
+          "anchor_iso_week": "2025-W05"
+        },
+        {
+          "year": 2026,
+          "cny_date": "2026-02-17",
+          "anchor_date": "2026-02-17",
+          "anchor_iso_week": "2026-W08"
+        },
+        {
+          "year": 2027,
+          "cny_date": "2027-02-06",
+          "anchor_date": "2027-02-06",
+          "anchor_iso_week": "2027-W05"
+        },
+        {
+          "year": 2028,
+          "cny_date": "2028-01-26",
+          "anchor_date": "2028-01-26",
+          "anchor_iso_week": "2028-W04"
+        },
+        {
+          "year": 2029,
+          "cny_date": "2029-02-13",
+          "anchor_date": "2029-02-13",
+          "anchor_iso_week": "2029-W07"
+        },
+        {
+          "year": 2030,
+          "cny_date": "2030-02-03",
+          "anchor_date": "2030-02-03",
+          "anchor_iso_week": "2030-W05"
+        }
+      ]
+    },
+    {
+      "event_id": "songkran",
+      "anchor_field": "songkran_date",
+      "countries": [
+        "TH",
+        "LA",
+        "KH",
+        "MM"
+      ],
+      "optional_countries": [],
+      "regressor_windows_weeks": {
+        "songkran_pre": [
+          -2.0,
+          -0.3
+        ],
+        "songkran_peak": [
+          -0.3,
+          0.7
+        ],
+        "songkran_post": [
+          0.7,
+          2.0
+        ]
+      },
+      "occurrences": [
+        {
+          "year": 2020,
+          "songkran_date": "2020-04-13",
+          "end_date": "2020-04-15",
+          "anchor_date": "2020-04-13",
+          "anchor_iso_week": "2020-W16"
+        },
+        {
+          "year": 2021,
+          "songkran_date": "2021-04-13",
+          "end_date": "2021-04-15",
+          "anchor_date": "2021-04-13",
+          "anchor_iso_week": "2021-W15"
+        },
+        {
+          "year": 2022,
+          "songkran_date": "2022-04-13",
+          "end_date": "2022-04-15",
+          "anchor_date": "2022-04-13",
+          "anchor_iso_week": "2022-W15"
+        },
+        {
+          "year": 2023,
+          "songkran_date": "2023-04-13",
+          "end_date": "2023-04-15",
+          "anchor_date": "2023-04-13",
+          "anchor_iso_week": "2023-W15"
+        },
+        {
+          "year": 2024,
+          "songkran_date": "2024-04-13",
+          "end_date": "2024-04-15",
+          "anchor_date": "2024-04-13",
+          "anchor_iso_week": "2024-W15"
+        },
+        {
+          "year": 2025,
+          "songkran_date": "2025-04-13",
+          "end_date": "2025-04-15",
+          "anchor_date": "2025-04-13",
+          "anchor_iso_week": "2025-W15"
+        },
+        {
+          "year": 2026,
+          "songkran_date": "2026-04-13",
+          "end_date": "2026-04-15",
+          "anchor_date": "2026-04-13",
+          "anchor_iso_week": "2026-W16"
+        },
+        {
+          "year": 2027,
+          "songkran_date": "2027-04-13",
+          "end_date": "2027-04-15",
+          "anchor_date": "2027-04-13",
+          "anchor_iso_week": "2027-W15"
+        },
+        {
+          "year": 2028,
+          "songkran_date": "2028-04-13",
+          "end_date": "2028-04-15",
+          "anchor_date": "2028-04-13",
+          "anchor_iso_week": "2028-W15"
+        },
+        {
+          "year": 2029,
+          "songkran_date": "2029-04-13",
+          "end_date": "2029-04-15",
+          "anchor_date": "2029-04-13",
+          "anchor_iso_week": "2029-W15"
+        },
+        {
+          "year": 2030,
+          "songkran_date": "2030-04-13",
+          "end_date": "2030-04-15",
+          "anchor_date": "2030-04-13",
+          "anchor_iso_week": "2030-W15"
+        }
+      ]
+    },
+    {
+      "event_id": "ber_christmas",
+      "anchor_field": "christmas_date",
+      "countries": [
+        "PH"
+      ],
+      "optional_countries": [
+        "ID",
+        "SG",
+        "MY",
+        "TL"
+      ],
+      "regressor_windows_weeks": {
+        "ber_ramp_sep_nov": [
+          "09-01",
+          "11-30"
+        ],
+        "xmas_peak_dec": [
+          "12-15",
+          "12-28"
+        ],
+        "post_xmas_trough": [
+          "01-01",
+          "01-14"
+        ]
+      },
+      "occurrences": [
+        {
+          "year": 2020,
+          "ber_start": "2020-09-01",
+          "ber_end": "2020-11-30",
+          "christmas_date": "2020-12-25",
+          "anchor_date": "2020-12-25",
+          "anchor_iso_week": "2020-W52"
+        },
+        {
+          "year": 2021,
+          "ber_start": "2021-09-01",
+          "ber_end": "2021-11-30",
+          "christmas_date": "2021-12-25",
+          "anchor_date": "2021-12-25",
+          "anchor_iso_week": "2021-W51"
+        },
+        {
+          "year": 2022,
+          "ber_start": "2022-09-01",
+          "ber_end": "2022-11-30",
+          "christmas_date": "2022-12-25",
+          "anchor_date": "2022-12-25",
+          "anchor_iso_week": "2022-W51"
+        },
+        {
+          "year": 2023,
+          "ber_start": "2023-09-01",
+          "ber_end": "2023-11-30",
+          "christmas_date": "2023-12-25",
+          "anchor_date": "2023-12-25",
+          "anchor_iso_week": "2023-W52"
+        },
+        {
+          "year": 2024,
+          "ber_start": "2024-09-01",
+          "ber_end": "2024-11-30",
+          "christmas_date": "2024-12-25",
+          "anchor_date": "2024-12-25",
+          "anchor_iso_week": "2024-W52"
+        },
+        {
+          "year": 2025,
+          "ber_start": "2025-09-01",
+          "ber_end": "2025-11-30",
+          "christmas_date": "2025-12-25",
+          "anchor_date": "2025-12-25",
+          "anchor_iso_week": "2025-W52"
+        },
+        {
+          "year": 2026,
+          "ber_start": "2026-09-01",
+          "ber_end": "2026-11-30",
+          "christmas_date": "2026-12-25",
+          "anchor_date": "2026-12-25",
+          "anchor_iso_week": "2026-W52"
+        },
+        {
+          "year": 2027,
+          "ber_start": "2027-09-01",
+          "ber_end": "2027-11-30",
+          "christmas_date": "2027-12-25",
+          "anchor_date": "2027-12-25",
+          "anchor_iso_week": "2027-W51"
+        },
+        {
+          "year": 2028,
+          "ber_start": "2028-09-01",
+          "ber_end": "2028-11-30",
+          "christmas_date": "2028-12-25",
+          "anchor_date": "2028-12-25",
+          "anchor_iso_week": "2028-W52"
+        },
+        {
+          "year": 2029,
+          "ber_start": "2029-09-01",
+          "ber_end": "2029-11-30",
+          "christmas_date": "2029-12-25",
+          "anchor_date": "2029-12-25",
+          "anchor_iso_week": "2029-W52"
+        },
+        {
+          "year": 2030,
+          "ber_start": "2030-09-01",
+          "ber_end": "2030-11-30",
+          "christmas_date": "2030-12-25",
+          "anchor_date": "2030-12-25",
+          "anchor_iso_week": "2030-W52"
+        }
+      ]
+    },
+    {
+      "event_id": "double_date",
+      "anchor_field": "date",
+      "countries": [
+        "ID",
+        "MY",
+        "SG",
+        "TH",
+        "VN",
+        "PH"
+      ],
+      "optional_countries": [],
+      "dates_mm_dd": {
+        "dd_0909": "09-09",
+        "dd_1010": "10-10",
+        "dd_1111": "11-11",
+        "dd_1212": "12-12"
+      },
+      "occurrences": [
+        {
+          "year": 2020,
+          "date": "2020-09-09",
+          "anchor_date": "2020-09-09",
+          "anchor_iso_week": "2020-W37",
+          "week_start_date": "2020-09-07",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2020,
+          "date": "2020-10-10",
+          "anchor_date": "2020-10-10",
+          "anchor_iso_week": "2020-W41",
+          "week_start_date": "2020-10-05",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2020,
+          "date": "2020-11-11",
+          "anchor_date": "2020-11-11",
+          "anchor_iso_week": "2020-W46",
+          "week_start_date": "2020-11-09",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2020,
+          "date": "2020-12-12",
+          "anchor_date": "2020-12-12",
+          "anchor_iso_week": "2020-W50",
+          "week_start_date": "2020-12-07",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2021,
+          "date": "2021-09-09",
+          "anchor_date": "2021-09-09",
+          "anchor_iso_week": "2021-W36",
+          "week_start_date": "2021-09-06",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2021,
+          "date": "2021-10-10",
+          "anchor_date": "2021-10-10",
+          "anchor_iso_week": "2021-W40",
+          "week_start_date": "2021-10-04",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2021,
+          "date": "2021-11-11",
+          "anchor_date": "2021-11-11",
+          "anchor_iso_week": "2021-W45",
+          "week_start_date": "2021-11-08",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2021,
+          "date": "2021-12-12",
+          "anchor_date": "2021-12-12",
+          "anchor_iso_week": "2021-W49",
+          "week_start_date": "2021-12-06",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2022,
+          "date": "2022-09-09",
+          "anchor_date": "2022-09-09",
+          "anchor_iso_week": "2022-W36",
+          "week_start_date": "2022-09-05",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2022,
+          "date": "2022-10-10",
+          "anchor_date": "2022-10-10",
+          "anchor_iso_week": "2022-W41",
+          "week_start_date": "2022-10-10",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2022,
+          "date": "2022-11-11",
+          "anchor_date": "2022-11-11",
+          "anchor_iso_week": "2022-W45",
+          "week_start_date": "2022-11-07",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2022,
+          "date": "2022-12-12",
+          "anchor_date": "2022-12-12",
+          "anchor_iso_week": "2022-W50",
+          "week_start_date": "2022-12-12",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2023,
+          "date": "2023-09-09",
+          "anchor_date": "2023-09-09",
+          "anchor_iso_week": "2023-W36",
+          "week_start_date": "2023-09-04",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2023,
+          "date": "2023-10-10",
+          "anchor_date": "2023-10-10",
+          "anchor_iso_week": "2023-W41",
+          "week_start_date": "2023-10-09",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2023,
+          "date": "2023-11-11",
+          "anchor_date": "2023-11-11",
+          "anchor_iso_week": "2023-W45",
+          "week_start_date": "2023-11-06",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2023,
+          "date": "2023-12-12",
+          "anchor_date": "2023-12-12",
+          "anchor_iso_week": "2023-W50",
+          "week_start_date": "2023-12-11",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2024,
+          "date": "2024-09-09",
+          "anchor_date": "2024-09-09",
+          "anchor_iso_week": "2024-W37",
+          "week_start_date": "2024-09-09",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2024,
+          "date": "2024-10-10",
+          "anchor_date": "2024-10-10",
+          "anchor_iso_week": "2024-W41",
+          "week_start_date": "2024-10-07",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2024,
+          "date": "2024-11-11",
+          "anchor_date": "2024-11-11",
+          "anchor_iso_week": "2024-W46",
+          "week_start_date": "2024-11-11",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2024,
+          "date": "2024-12-12",
+          "anchor_date": "2024-12-12",
+          "anchor_iso_week": "2024-W50",
+          "week_start_date": "2024-12-09",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2025,
+          "date": "2025-09-09",
+          "anchor_date": "2025-09-09",
+          "anchor_iso_week": "2025-W37",
+          "week_start_date": "2025-09-08",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2025,
+          "date": "2025-10-10",
+          "anchor_date": "2025-10-10",
+          "anchor_iso_week": "2025-W41",
+          "week_start_date": "2025-10-06",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2025,
+          "date": "2025-11-11",
+          "anchor_date": "2025-11-11",
+          "anchor_iso_week": "2025-W46",
+          "week_start_date": "2025-11-10",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2025,
+          "date": "2025-12-12",
+          "anchor_date": "2025-12-12",
+          "anchor_iso_week": "2025-W50",
+          "week_start_date": "2025-12-08",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2026,
+          "date": "2026-09-09",
+          "anchor_date": "2026-09-09",
+          "anchor_iso_week": "2026-W37",
+          "week_start_date": "2026-09-07",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2026,
+          "date": "2026-10-10",
+          "anchor_date": "2026-10-10",
+          "anchor_iso_week": "2026-W41",
+          "week_start_date": "2026-10-05",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2026,
+          "date": "2026-11-11",
+          "anchor_date": "2026-11-11",
+          "anchor_iso_week": "2026-W46",
+          "week_start_date": "2026-11-09",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2026,
+          "date": "2026-12-12",
+          "anchor_date": "2026-12-12",
+          "anchor_iso_week": "2026-W50",
+          "week_start_date": "2026-12-07",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2027,
+          "date": "2027-09-09",
+          "anchor_date": "2027-09-09",
+          "anchor_iso_week": "2027-W36",
+          "week_start_date": "2027-09-06",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2027,
+          "date": "2027-10-10",
+          "anchor_date": "2027-10-10",
+          "anchor_iso_week": "2027-W40",
+          "week_start_date": "2027-10-04",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2027,
+          "date": "2027-11-11",
+          "anchor_date": "2027-11-11",
+          "anchor_iso_week": "2027-W45",
+          "week_start_date": "2027-11-08",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2027,
+          "date": "2027-12-12",
+          "anchor_date": "2027-12-12",
+          "anchor_iso_week": "2027-W49",
+          "week_start_date": "2027-12-06",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2028,
+          "date": "2028-09-09",
+          "anchor_date": "2028-09-09",
+          "anchor_iso_week": "2028-W36",
+          "week_start_date": "2028-09-04",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2028,
+          "date": "2028-10-10",
+          "anchor_date": "2028-10-10",
+          "anchor_iso_week": "2028-W41",
+          "week_start_date": "2028-10-09",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2028,
+          "date": "2028-11-11",
+          "anchor_date": "2028-11-11",
+          "anchor_iso_week": "2028-W45",
+          "week_start_date": "2028-11-06",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2028,
+          "date": "2028-12-12",
+          "anchor_date": "2028-12-12",
+          "anchor_iso_week": "2028-W50",
+          "week_start_date": "2028-12-11",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2029,
+          "date": "2029-09-09",
+          "anchor_date": "2029-09-09",
+          "anchor_iso_week": "2029-W36",
+          "week_start_date": "2029-09-03",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2029,
+          "date": "2029-10-10",
+          "anchor_date": "2029-10-10",
+          "anchor_iso_week": "2029-W41",
+          "week_start_date": "2029-10-08",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2029,
+          "date": "2029-11-11",
+          "anchor_date": "2029-11-11",
+          "anchor_iso_week": "2029-W45",
+          "week_start_date": "2029-11-05",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2029,
+          "date": "2029-12-12",
+          "anchor_date": "2029-12-12",
+          "anchor_iso_week": "2029-W50",
+          "week_start_date": "2029-12-10",
+          "label": "dd_1212"
+        },
+        {
+          "year": 2030,
+          "date": "2030-09-09",
+          "anchor_date": "2030-09-09",
+          "anchor_iso_week": "2030-W37",
+          "week_start_date": "2030-09-09",
+          "label": "dd_0909"
+        },
+        {
+          "year": 2030,
+          "date": "2030-10-10",
+          "anchor_date": "2030-10-10",
+          "anchor_iso_week": "2030-W41",
+          "week_start_date": "2030-10-07",
+          "label": "dd_1010"
+        },
+        {
+          "year": 2030,
+          "date": "2030-11-11",
+          "anchor_date": "2030-11-11",
+          "anchor_iso_week": "2030-W46",
+          "week_start_date": "2030-11-11",
+          "label": "dd_1111"
+        },
+        {
+          "year": 2030,
+          "date": "2030-12-12",
+          "anchor_date": "2030-12-12",
+          "anchor_iso_week": "2030-W50",
+          "week_start_date": "2030-12-09",
+          "label": "dd_1212"
+        }
+      ]
+    }
+  ]
+}

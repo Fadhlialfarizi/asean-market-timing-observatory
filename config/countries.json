@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "asean_members_note": "Timor-Leste resmi menjadi anggota ke-11 ASEAN pada 26 Oktober 2025 (KTT ASEAN ke-47, Kuala Lumpur).",
+  "countries": [
+    {
+      "iso2": "ID",
+      "iso3": "IDN",
+      "un_m49": "360",
+      "comtrade_code": 360,
+      "trends_geo": "ID",
+      "tier": 1,
+      "default_name_en": "Indonesia",
+      "default_name_id": "Indonesia",
+      "holidays": ["ramadan_eid", "cny", "double_date"],
+      "optional_holidays": ["ber_christmas"],
+      "retail_validation": {
+        "enabled": true,
+        "source_id": "bi_ipr",
+        "access_mode": "semi_auto_snapshot"
+      }
+    },
+    {
+      "iso2": "MY",
+      "iso3": "MYS",
+      "un_m49": "458",
+      "comtrade_code": 458,
+      "trends_geo": "MY",
+      "tier": 1,
+      "default_name_en": "Malaysia",
+      "default_name_id": "Malaysia",
+      "holidays": ["ramadan_eid", "cny", "double_date"],
+      "optional_holidays": ["ber_christmas"],
+      "retail_validation": {
+        "enabled": true,
+        "source_id": "open_dosm_iowrt",
+        "access_mode": "auto_api"
+      }
+    },
+    {
+      "iso2": "SG",
+      "iso3": "SGP",
+      "un_m49": "702",
+      "comtrade_code": 702,
+      "trends_geo": "SG",
+      "tier": 1,
+      "default_name_en": "Singapore",
+      "default_name_id": "Singapura",
+      "holidays": ["cny", "double_date"],
+      "optional_holidays": ["ramadan_eid", "ber_christmas"],
+      "retail_validation": {
+        "enabled": true,
+        "source_id": "singstat_m602201",
+        "access_mode": "auto_api"
+      }
+    },
+    {
+      "iso2": "TH",
+      "iso3": "THA",
+      "un_m49": "764",
+      "comtrade_code": 764,
+      "trends_geo": "TH",
+      "tier": 1,
+      "default_name_en": "Thailand",
+      "default_name_id": "Thailand",
+      "holidays": ["songkran", "double_date"],
+      "optional_holidays": ["cny"],
+      "retail_validation": {
+        "enabled": false,
+        "source_id": "bot_rsi_ec_ei_032",
+        "access_mode": "unavailable_requires_token"
+      }
+    },
+    {
+      "iso2": "VN",
+      "iso3": "VNM",
+      "un_m49": "704",
+      "comtrade_code": 704,
+      "trends_geo": "VN",
+      "tier": 1,
+      "default_name_en": "Vietnam",
+      "default_name_id": "Vietnam",
+      "holidays": ["cny", "double_date"],
+      "optional_holidays": [],
+      "retail_validation": {
+        "enabled": false,
+        "source_id": "gso_vn",
+        "access_mode": "unavailable_no_open_api"
+      }
+    },
+    {
+      "iso2": "PH",
+      "iso3": "PHL",
+      "un_m49": "608",
+      "comtrade_code": 608,
+      "trends_geo": "PH",
+      "tier": 1,
+      "default_name_en": "Philippines",
+      "default_name_id": "Filipina",
+      "holidays": ["ber_christmas", "double_date"],
+      "optional_holidays": ["cny"],
+      "retail_validation": {
+        "enabled": false,
+        "source_id": "psa_openstat_grpi",
+        "access_mode": "unavailable_price_only"
+      }
+    },
+    {
+      "iso2": "BN",
+      "iso3": "BRN",
+      "un_m49": "096",
+      "comtrade_code": 96,
+      "trends_geo": "BN",
+      "tier": 2,
+      "default_name_en": "Brunei Darussalam",
+      "default_name_id": "Brunei Darussalam",
+      "holidays": ["ramadan_eid"],
+      "optional_holidays": ["cny"],
+      "retail_validation": {
+        "enabled": false,
+        "source_id": null,
+        "access_mode": "unavailable"
+      }
+    },
+    {
+      "iso2": "KH",
+      "iso3": "KHM",
+      "un_m49": "116",
+      "comtrade_code": 116,
+      "trends_geo": "KH",
+      "tier": 2,
+      "default_name_en": "Cambodia",
+      "default_name_id": "Kamboja",
+      "holidays": ["songkran"],
+      "optional_holidays": [],
+      "retail_validation": {
+        "enabled": false,
+        "source_id": null,
+        "access_mode": "unavailable"
+      }
+    },
+    {
+      "iso2": "LA",
+      "iso3": "LAO",
+      "un_m49": "418",
+      "comtrade_code": 418,
+      "trends_geo": "LA",
+      "tier": 2,
+      "default_name_en": "Laos",
+      "default_name_id": "Laos",
+      "holidays": ["songkran"],
+      "optional_holidays": [],
+      "retail_validation": {
+        "enabled": false,
+        "source_id": null,
+        "access_mode": "unavailable"
+      }
+    },
+    {
+      "iso2": "MM",
+      "iso3": "MMR",
+      "un_m49": "104",
+      "comtrade_code": 104,
+      "trends_geo": "MM",
+      "tier": 2,
+      "default_name_en": "Myanmar",
+      "default_name_id": "Myanmar",
+      "holidays": ["songkran"],
+      "optional_holidays": [],
+      "retail_validation": {
+        "enabled": false,
+        "source_id": null,
+        "access_mode": "unavailable"
+      }
+    },
+    {
+      "iso2": "TL",
+      "iso3": "TLS",
+      "un_m49": "626",
+      "comtrade_code": 626,
+      "trends_geo": "TL",
+      "tier": 2,
+      "default_name_en": "Timor-Leste",
+      "default_name_id": "Timor-Leste",
+      "holidays": [],
+      "optional_holidays": ["ber_christmas"],
+      "retail_validation": {
+        "enabled": false,
+        "source_id": null,
+        "access_mode": "unavailable"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6021 @@
+{
+  "clustering": {
+    "country_aggregate": {
+      "cluster_status": "ok",
+      "k": 3,
+      "silhouette_score": 0.2891,
+      "cluster_quality": "moderate",
+      "bootstrap_ari_mean": 0.5972,
+      "stability_label": "moderate",
+      "clusters": [
+        {
+          "cluster_id": 1,
+          "countries": [
+            "ID",
+            "MY"
+          ]
+        },
+        {
+          "cluster_id": 2,
+          "countries": [
+            "SG",
+            "VN"
+          ]
+        },
+        {
+          "cluster_id": 3,
+          "countries": [
+            "TH"
+          ]
+        }
+      ],
+      "pearson_similarity_matrix": {
+        "ID": {
+          "ID": 1.0,
+          "MY": 0.8908,
+          "SG": -0.0118,
+          "TH": 0.0297,
+          "VN": 0.1598
+        },
+        "MY": {
+          "ID": 0.8908,
+          "MY": 1.0,
+          "SG": 0.1444,
+          "TH": -0.0294,
+          "VN": 0.4712
+        },
+        "SG": {
+          "ID": -0.0118,
+          "MY": 0.1444,
+          "SG": 1.0,
+          "TH": 0.099,
+          "VN": 0.364
+        },
+        "TH": {
+          "ID": 0.0297,
+          "MY": -0.0294,
+          "SG": 0.099,
+          "TH": 1.0,
+          "VN": 0.1692
+        },
+        "VN": {
+          "ID": 0.1598,
+          "MY": 0.4712,
+          "SG": 0.364,
+          "TH": 0.1692,
+          "VN": 1.0
+        }
+      },
+      "dtw_distance_matrix": {
+        "ID": {
+          "ID": 0.0,
+          "MY": 2.9822,
+          "SG": 9.3269,
+          "TH": 5.8505,
+          "VN": 6.5223
+        },
+        "MY": {
+          "ID": 2.9822,
+          "MY": 0.0,
+          "SG": 7.8978,
+          "TH": 7.0266,
+          "VN": 4.646
+        },
+        "SG": {
+          "ID": 9.3269,
+          "MY": 7.8978,
+          "SG": 0.0,
+          "TH": 8.4648,
+          "VN": 5.5856
+        },
+        "TH": {
+          "ID": 5.8505,
+          "MY": 7.0266,
+          "SG": 8.4648,
+          "TH": 0.0,
+          "VN": 7.1084
+        },
+        "VN": {
+          "ID": 6.5223,
+          "MY": 4.646,
+          "SG": 5.5856,
+          "TH": 7.1084,
+          "VN": 0.0
+        }
+      },
+      "excluded_series": [
+        {
+          "country_code": "ID",
+          "sector_id": "tech_electronics",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "ID",
+          "sector_id": "baby_kids_parenting",
+          "reason": "empty_payload"
+        },
+        {
+          "country_code": "MY",
+          "sector_id": "fashion_apparel",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "MY",
+          "sector_id": "food_beverage",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "MY",
+          "sector_id": "baby_kids_parenting",
+          "reason": "empty_payload"
+        },
+        {
+          "country_code": "MY",
+          "sector_id": "automotive_mobility",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "tech_electronics",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "fashion_apparel",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "beauty_personal_care",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "food_beverage",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "home_living",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "health_wellness_pharma",
+          "reason": "low_iqr"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "travel_hospitality",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "baby_kids_parenting",
+          "reason": "empty_payload"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "automotive_mobility",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "gaming_toys_hobbies",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "pet_care",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "finance_fintech",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "SG",
+          "sector_id": "b2b_office_packaging_logistics",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "TH",
+          "sector_id": "tech_electronics",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "TH",
+          "sector_id": "fitness_sports",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "TH",
+          "sector_id": "baby_kids_parenting",
+          "reason": "empty_payload"
+        },
+        {
+          "country_code": "VN",
+          "sector_id": "tech_electronics",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "VN",
+          "sector_id": "food_beverage",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "VN",
+          "sector_id": "baby_kids_parenting",
+          "reason": "empty_payload"
+        },
+        {
+          "country_code": "VN",
+          "sector_id": "automotive_mobility",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "VN",
+          "sector_id": "gaming_toys_hobbies",
+          "reason": "seasonal_only"
+        },
+        {
+          "country_code": "VN",
+          "sector_id": "pet_care",
+          "reason": "rate_limited"
+        },
+        {
+          "country_code": "VN",
+          "sector_id": "finance_fintech",
+          "reason": "rate_limited"
+        },
+        {
+          "country_code": "VN",
+          "sector_id": "real_estate_property",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "VN",
+          "sector_id": "b2b_office_packaging_logistics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "tech_electronics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "fashion_apparel",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "beauty_personal_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "food_beverage",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "home_living",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "health_wellness_pharma",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "fitness_sports",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "travel_hospitality",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "baby_kids_parenting",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "automotive_mobility",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "gaming_toys_hobbies",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "education_edtech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "pet_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "finance_fintech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "real_estate_property",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "PH",
+          "sector_id": "b2b_office_packaging_logistics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "tech_electronics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "fashion_apparel",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "beauty_personal_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "food_beverage",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "home_living",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "health_wellness_pharma",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "fitness_sports",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "travel_hospitality",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "baby_kids_parenting",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "automotive_mobility",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "gaming_toys_hobbies",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "education_edtech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "pet_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "finance_fintech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "real_estate_property",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "BN",
+          "sector_id": "b2b_office_packaging_logistics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "tech_electronics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "fashion_apparel",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "beauty_personal_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "food_beverage",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "home_living",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "health_wellness_pharma",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "fitness_sports",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "travel_hospitality",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "baby_kids_parenting",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "automotive_mobility",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "gaming_toys_hobbies",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "education_edtech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "pet_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "finance_fintech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "real_estate_property",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "KH",
+          "sector_id": "b2b_office_packaging_logistics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "tech_electronics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "fashion_apparel",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "beauty_personal_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "food_beverage",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "home_living",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "health_wellness_pharma",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "fitness_sports",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "travel_hospitality",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "baby_kids_parenting",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "automotive_mobility",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "gaming_toys_hobbies",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "education_edtech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "pet_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "finance_fintech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "real_estate_property",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "LA",
+          "sector_id": "b2b_office_packaging_logistics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "tech_electronics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "fashion_apparel",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "beauty_personal_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "food_beverage",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "home_living",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "health_wellness_pharma",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "fitness_sports",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "travel_hospitality",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "baby_kids_parenting",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "automotive_mobility",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "gaming_toys_hobbies",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "education_edtech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "pet_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "finance_fintech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "real_estate_property",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "MM",
+          "sector_id": "b2b_office_packaging_logistics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "tech_electronics",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "fashion_apparel",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "beauty_personal_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "food_beverage",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "home_living",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "health_wellness_pharma",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "fitness_sports",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "travel_hospitality",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "baby_kids_parenting",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "automotive_mobility",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "gaming_toys_hobbies",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "education_edtech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "pet_care",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "finance_fintech",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "real_estate_property",
+          "reason": "not_yet_fetched"
+        },
+        {
+          "country_code": "TL",
+          "sector_id": "b2b_office_packaging_logistics",
+          "reason": "not_yet_fetched"
+        }
+      ]
+    },
+    "by_sector": {
+      "tech_electronics": {
+        "cluster_status": "insufficient_countries",
+        "k": null,
+        "silhouette_score": null,
+        "cluster_quality": "insufficient_countries",
+        "bootstrap_ari_mean": null,
+        "stability_label": "insufficient_countries",
+        "clusters": [],
+        "pearson_similarity_matrix": {},
+        "dtw_distance_matrix": {},
+        "excluded_series": [
+          {
+            "country_code": "ID",
+            "sector_id": "tech_electronics",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "SG",
+            "sector_id": "tech_electronics",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "TH",
+            "sector_id": "tech_electronics",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "VN",
+            "sector_id": "tech_electronics",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "tech_electronics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "tech_electronics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "tech_electronics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "tech_electronics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "tech_electronics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "tech_electronics",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "fashion_apparel": {
+        "cluster_status": "insufficient_countries",
+        "k": null,
+        "silhouette_score": null,
+        "cluster_quality": "insufficient_countries",
+        "bootstrap_ari_mean": null,
+        "stability_label": "insufficient_countries",
+        "clusters": [],
+        "pearson_similarity_matrix": {},
+        "dtw_distance_matrix": {},
+        "excluded_series": [
+          {
+            "country_code": "MY",
+            "sector_id": "fashion_apparel",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "SG",
+            "sector_id": "fashion_apparel",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "fashion_apparel",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "fashion_apparel",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "fashion_apparel",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "fashion_apparel",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "fashion_apparel",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "fashion_apparel",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "beauty_personal_care": {
+        "cluster_status": "ok",
+        "k": 3,
+        "silhouette_score": 0.2324,
+        "cluster_quality": "weak_no_clear_clusters",
+        "bootstrap_ari_mean": 0.778,
+        "stability_label": "stable",
+        "clusters": [
+          {
+            "cluster_id": 1,
+            "countries": [
+              "ID",
+              "MY"
+            ]
+          },
+          {
+            "cluster_id": 2,
+            "countries": [
+              "VN"
+            ]
+          },
+          {
+            "cluster_id": 3,
+            "countries": [
+              "TH"
+            ]
+          }
+        ],
+        "pearson_similarity_matrix": {
+          "ID": {
+            "ID": 1.0,
+            "MY": 0.8068,
+            "TH": 0.1489,
+            "VN": 0.3948
+          },
+          "MY": {
+            "ID": 0.8068,
+            "MY": 1.0,
+            "TH": 0.0481,
+            "VN": 0.244
+          },
+          "TH": {
+            "ID": 0.1489,
+            "MY": 0.0481,
+            "TH": 1.0,
+            "VN": 0.0922
+          },
+          "VN": {
+            "ID": 0.3948,
+            "MY": 0.244,
+            "TH": 0.0922,
+            "VN": 1.0
+          }
+        },
+        "dtw_distance_matrix": {
+          "ID": {
+            "ID": 0.0,
+            "MY": 2.9643,
+            "TH": 7.3816,
+            "VN": 5.7761
+          },
+          "MY": {
+            "ID": 2.9643,
+            "MY": 0.0,
+            "TH": 8.5045,
+            "VN": 7.5456
+          },
+          "TH": {
+            "ID": 7.3816,
+            "MY": 8.5045,
+            "TH": 0.0,
+            "VN": 7.7737
+          },
+          "VN": {
+            "ID": 5.7761,
+            "MY": 7.5456,
+            "TH": 7.7737,
+            "VN": 0.0
+          }
+        },
+        "excluded_series": [
+          {
+            "country_code": "SG",
+            "sector_id": "beauty_personal_care",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "beauty_personal_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "beauty_personal_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "beauty_personal_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "beauty_personal_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "beauty_personal_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "beauty_personal_care",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "food_beverage": {
+        "cluster_status": "insufficient_countries",
+        "k": null,
+        "silhouette_score": null,
+        "cluster_quality": "insufficient_countries",
+        "bootstrap_ari_mean": null,
+        "stability_label": "insufficient_countries",
+        "clusters": [],
+        "pearson_similarity_matrix": {},
+        "dtw_distance_matrix": {},
+        "excluded_series": [
+          {
+            "country_code": "MY",
+            "sector_id": "food_beverage",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "SG",
+            "sector_id": "food_beverage",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "VN",
+            "sector_id": "food_beverage",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "food_beverage",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "food_beverage",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "food_beverage",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "food_beverage",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "food_beverage",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "food_beverage",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "home_living": {
+        "cluster_status": "ok",
+        "k": 2,
+        "silhouette_score": 0.3779,
+        "cluster_quality": "moderate",
+        "bootstrap_ari_mean": 0.7575,
+        "stability_label": "stable",
+        "clusters": [
+          {
+            "cluster_id": 1,
+            "countries": [
+              "ID",
+              "MY"
+            ]
+          },
+          {
+            "cluster_id": 2,
+            "countries": [
+              "TH",
+              "VN"
+            ]
+          }
+        ],
+        "pearson_similarity_matrix": {
+          "ID": {
+            "ID": 1.0,
+            "MY": 0.7968,
+            "TH": -0.04,
+            "VN": -0.019
+          },
+          "MY": {
+            "ID": 0.7968,
+            "MY": 1.0,
+            "TH": 0.2879,
+            "VN": 0.4087
+          },
+          "TH": {
+            "ID": -0.04,
+            "MY": 0.2879,
+            "TH": 1.0,
+            "VN": 0.5434
+          },
+          "VN": {
+            "ID": -0.019,
+            "MY": 0.4087,
+            "TH": 0.5434,
+            "VN": 1.0
+          }
+        },
+        "dtw_distance_matrix": {
+          "ID": {
+            "ID": 0.0,
+            "MY": 3.8084,
+            "TH": 8.2197,
+            "VN": 7.383
+          },
+          "MY": {
+            "ID": 3.8084,
+            "MY": 0.0,
+            "TH": 6.4838,
+            "VN": 5.3308
+          },
+          "TH": {
+            "ID": 8.2197,
+            "MY": 6.4838,
+            "TH": 0.0,
+            "VN": 4.7152
+          },
+          "VN": {
+            "ID": 7.383,
+            "MY": 5.3308,
+            "TH": 4.7152,
+            "VN": 0.0
+          }
+        },
+        "excluded_series": [
+          {
+            "country_code": "SG",
+            "sector_id": "home_living",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "home_living",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "home_living",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "home_living",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "home_living",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "home_living",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "home_living",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "health_wellness_pharma": {
+        "cluster_status": "ok",
+        "k": 3,
+        "silhouette_score": 0.1734,
+        "cluster_quality": "weak_no_clear_clusters",
+        "bootstrap_ari_mean": 0.61,
+        "stability_label": "moderate",
+        "clusters": [
+          {
+            "cluster_id": 1,
+            "countries": [
+              "ID",
+              "MY"
+            ]
+          },
+          {
+            "cluster_id": 2,
+            "countries": [
+              "VN"
+            ]
+          },
+          {
+            "cluster_id": 3,
+            "countries": [
+              "TH"
+            ]
+          }
+        ],
+        "pearson_similarity_matrix": {
+          "ID": {
+            "ID": 1.0,
+            "MY": 0.6289,
+            "TH": -0.1448,
+            "VN": -0.1103
+          },
+          "MY": {
+            "ID": 0.6289,
+            "MY": 1.0,
+            "TH": -0.0321,
+            "VN": 0.3003
+          },
+          "TH": {
+            "ID": -0.1448,
+            "MY": -0.0321,
+            "TH": 1.0,
+            "VN": -0.1748
+          },
+          "VN": {
+            "ID": -0.1103,
+            "MY": 0.3003,
+            "TH": -0.1748,
+            "VN": 1.0
+          }
+        },
+        "dtw_distance_matrix": {
+          "ID": {
+            "ID": 0.0,
+            "MY": 5.3808,
+            "TH": 6.8284,
+            "VN": 6.4777
+          },
+          "MY": {
+            "ID": 5.3808,
+            "MY": 0.0,
+            "TH": 6.4072,
+            "VN": 5.4553
+          },
+          "TH": {
+            "ID": 6.8284,
+            "MY": 6.4072,
+            "TH": 0.0,
+            "VN": 9.5448
+          },
+          "VN": {
+            "ID": 6.4777,
+            "MY": 5.4553,
+            "TH": 9.5448,
+            "VN": 0.0
+          }
+        },
+        "excluded_series": [
+          {
+            "country_code": "SG",
+            "sector_id": "health_wellness_pharma",
+            "reason": "low_iqr"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "health_wellness_pharma",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "health_wellness_pharma",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "health_wellness_pharma",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "health_wellness_pharma",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "health_wellness_pharma",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "health_wellness_pharma",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "fitness_sports": {
+        "cluster_status": "ok",
+        "k": 2,
+        "silhouette_score": 0.3918,
+        "cluster_quality": "moderate",
+        "bootstrap_ari_mean": 0.655,
+        "stability_label": "stable",
+        "clusters": [
+          {
+            "cluster_id": 1,
+            "countries": [
+              "ID",
+              "MY"
+            ]
+          },
+          {
+            "cluster_id": 2,
+            "countries": [
+              "SG",
+              "VN"
+            ]
+          }
+        ],
+        "pearson_similarity_matrix": {
+          "ID": {
+            "ID": 1.0,
+            "MY": 0.8318,
+            "SG": 0.2316,
+            "VN": 0.0287
+          },
+          "MY": {
+            "ID": 0.8318,
+            "MY": 1.0,
+            "SG": 0.6233,
+            "VN": 0.3822
+          },
+          "SG": {
+            "ID": 0.2316,
+            "MY": 0.6233,
+            "SG": 1.0,
+            "VN": 0.6762
+          },
+          "VN": {
+            "ID": 0.0287,
+            "MY": 0.3822,
+            "SG": 0.6762,
+            "VN": 1.0
+          }
+        },
+        "dtw_distance_matrix": {
+          "ID": {
+            "ID": 0.0,
+            "MY": 3.1647,
+            "SG": 6.7292,
+            "VN": 6.9911
+          },
+          "MY": {
+            "ID": 3.1647,
+            "MY": 0.0,
+            "SG": 4.6196,
+            "VN": 4.7108
+          },
+          "SG": {
+            "ID": 6.7292,
+            "MY": 4.6196,
+            "SG": 0.0,
+            "VN": 4.0344
+          },
+          "VN": {
+            "ID": 6.9911,
+            "MY": 4.7108,
+            "SG": 4.0344,
+            "VN": 0.0
+          }
+        },
+        "excluded_series": [
+          {
+            "country_code": "TH",
+            "sector_id": "fitness_sports",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "fitness_sports",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "fitness_sports",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "fitness_sports",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "fitness_sports",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "fitness_sports",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "fitness_sports",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "travel_hospitality": {
+        "cluster_status": "ok",
+        "k": 2,
+        "silhouette_score": 0.2158,
+        "cluster_quality": "weak_no_clear_clusters",
+        "bootstrap_ari_mean": 0.6633,
+        "stability_label": "stable",
+        "clusters": [
+          {
+            "cluster_id": 1,
+            "countries": [
+              "ID",
+              "MY",
+              "VN"
+            ]
+          },
+          {
+            "cluster_id": 2,
+            "countries": [
+              "TH"
+            ]
+          }
+        ],
+        "pearson_similarity_matrix": {
+          "ID": {
+            "ID": 1.0,
+            "MY": 0.6406,
+            "TH": 0.121,
+            "VN": 0.6371
+          },
+          "MY": {
+            "ID": 0.6406,
+            "MY": 1.0,
+            "TH": -0.1794,
+            "VN": 0.3599
+          },
+          "TH": {
+            "ID": 0.121,
+            "MY": -0.1794,
+            "TH": 1.0,
+            "VN": 0.3218
+          },
+          "VN": {
+            "ID": 0.6371,
+            "MY": 0.3599,
+            "TH": 0.3218,
+            "VN": 1.0
+          }
+        },
+        "dtw_distance_matrix": {
+          "ID": {
+            "ID": 0.0,
+            "MY": 4.2986,
+            "TH": 7.0359,
+            "VN": 4.2807
+          },
+          "MY": {
+            "ID": 4.2986,
+            "MY": 0.0,
+            "TH": 8.4762,
+            "VN": 5.6699
+          },
+          "TH": {
+            "ID": 7.0359,
+            "MY": 8.4762,
+            "TH": 0.0,
+            "VN": 6.0011
+          },
+          "VN": {
+            "ID": 4.2807,
+            "MY": 5.6699,
+            "TH": 6.0011,
+            "VN": 0.0
+          }
+        },
+        "excluded_series": [
+          {
+            "country_code": "SG",
+            "sector_id": "travel_hospitality",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "travel_hospitality",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "travel_hospitality",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "travel_hospitality",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "travel_hospitality",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "travel_hospitality",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "travel_hospitality",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "baby_kids_parenting": {
+        "cluster_status": "insufficient_countries",
+        "k": null,
+        "silhouette_score": null,
+        "cluster_quality": "insufficient_countries",
+        "bootstrap_ari_mean": null,
+        "stability_label": "insufficient_countries",
+        "clusters": [],
+        "pearson_similarity_matrix": {},
+        "dtw_distance_matrix": {},
+        "excluded_series": [
+          {
+            "country_code": "ID",
+            "sector_id": "baby_kids_parenting",
+            "reason": "empty_payload"
+          },
+          {
+            "country_code": "MY",
+            "sector_id": "baby_kids_parenting",
+            "reason": "empty_payload"
+          },
+          {
+            "country_code": "SG",
+            "sector_id": "baby_kids_parenting",
+            "reason": "empty_payload"
+          },
+          {
+            "country_code": "TH",
+            "sector_id": "baby_kids_parenting",
+            "reason": "empty_payload"
+          },
+          {
+            "country_code": "VN",
+            "sector_id": "baby_kids_parenting",
+            "reason": "empty_payload"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "baby_kids_parenting",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "baby_kids_parenting",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "baby_kids_parenting",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "baby_kids_parenting",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "baby_kids_parenting",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "baby_kids_parenting",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "automotive_mobility": {
+        "cluster_status": "insufficient_countries",
+        "k": null,
+        "silhouette_score": null,
+        "cluster_quality": "insufficient_countries",
+        "bootstrap_ari_mean": null,
+        "stability_label": "insufficient_countries",
+        "clusters": [],
+        "pearson_similarity_matrix": {},
+        "dtw_distance_matrix": {},
+        "excluded_series": [
+          {
+            "country_code": "MY",
+            "sector_id": "automotive_mobility",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "SG",
+            "sector_id": "automotive_mobility",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "VN",
+            "sector_id": "automotive_mobility",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "automotive_mobility",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "automotive_mobility",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "automotive_mobility",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "automotive_mobility",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "automotive_mobility",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "automotive_mobility",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "gaming_toys_hobbies": {
+        "cluster_status": "insufficient_countries",
+        "k": null,
+        "silhouette_score": null,
+        "cluster_quality": "insufficient_countries",
+        "bootstrap_ari_mean": null,
+        "stability_label": "insufficient_countries",
+        "clusters": [],
+        "pearson_similarity_matrix": {},
+        "dtw_distance_matrix": {},
+        "excluded_series": [
+          {
+            "country_code": "SG",
+            "sector_id": "gaming_toys_hobbies",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "VN",
+            "sector_id": "gaming_toys_hobbies",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "gaming_toys_hobbies",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "gaming_toys_hobbies",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "gaming_toys_hobbies",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "gaming_toys_hobbies",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "gaming_toys_hobbies",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "gaming_toys_hobbies",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "education_edtech": {
+        "cluster_status": "ok",
+        "k": 2,
+        "silhouette_score": 0.1801,
+        "cluster_quality": "weak_no_clear_clusters",
+        "bootstrap_ari_mean": 0.462,
+        "stability_label": "moderate",
+        "clusters": [
+          {
+            "cluster_id": 1,
+            "countries": [
+              "ID",
+              "MY",
+              "SG",
+              "VN"
+            ]
+          },
+          {
+            "cluster_id": 2,
+            "countries": [
+              "TH"
+            ]
+          }
+        ],
+        "pearson_similarity_matrix": {
+          "ID": {
+            "ID": 1.0,
+            "MY": 0.7365,
+            "SG": 0.1502,
+            "TH": -0.2252,
+            "VN": -0.0379
+          },
+          "MY": {
+            "ID": 0.7365,
+            "MY": 1.0,
+            "SG": 0.3124,
+            "TH": -0.419,
+            "VN": 0.3172
+          },
+          "SG": {
+            "ID": 0.1502,
+            "MY": 0.3124,
+            "SG": 1.0,
+            "TH": -0.0216,
+            "VN": 0.0175
+          },
+          "TH": {
+            "ID": -0.2252,
+            "MY": -0.419,
+            "SG": -0.0216,
+            "TH": 1.0,
+            "VN": -0.2397
+          },
+          "VN": {
+            "ID": -0.0379,
+            "MY": 0.3172,
+            "SG": 0.0175,
+            "TH": -0.2397,
+            "VN": 1.0
+          }
+        },
+        "dtw_distance_matrix": {
+          "ID": {
+            "ID": 0.0,
+            "MY": 4.2669,
+            "SG": 8.1983,
+            "TH": 7.2697,
+            "VN": 7.2628
+          },
+          "MY": {
+            "ID": 4.2669,
+            "MY": 0.0,
+            "SG": 6.985,
+            "TH": 8.2793,
+            "VN": 6.1381
+          },
+          "SG": {
+            "ID": 8.1983,
+            "MY": 6.985,
+            "SG": 0.0,
+            "TH": 7.5039,
+            "VN": 8.2619
+          },
+          "TH": {
+            "ID": 7.2697,
+            "MY": 8.2793,
+            "SG": 7.5039,
+            "TH": 0.0,
+            "VN": 7.9169
+          },
+          "VN": {
+            "ID": 7.2628,
+            "MY": 6.1381,
+            "SG": 8.2619,
+            "TH": 7.9169,
+            "VN": 0.0
+          }
+        },
+        "excluded_series": [
+          {
+            "country_code": "PH",
+            "sector_id": "education_edtech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "education_edtech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "education_edtech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "education_edtech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "education_edtech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "education_edtech",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "pet_care": {
+        "cluster_status": "insufficient_countries",
+        "k": null,
+        "silhouette_score": null,
+        "cluster_quality": "insufficient_countries",
+        "bootstrap_ari_mean": null,
+        "stability_label": "insufficient_countries",
+        "clusters": [],
+        "pearson_similarity_matrix": {},
+        "dtw_distance_matrix": {},
+        "excluded_series": [
+          {
+            "country_code": "SG",
+            "sector_id": "pet_care",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "VN",
+            "sector_id": "pet_care",
+            "reason": "rate_limited"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "pet_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "pet_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "pet_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "pet_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "pet_care",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "pet_care",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "finance_fintech": {
+        "cluster_status": "insufficient_countries",
+        "k": null,
+        "silhouette_score": null,
+        "cluster_quality": "insufficient_countries",
+        "bootstrap_ari_mean": null,
+        "stability_label": "insufficient_countries",
+        "clusters": [],
+        "pearson_similarity_matrix": {},
+        "dtw_distance_matrix": {},
+        "excluded_series": [
+          {
+            "country_code": "SG",
+            "sector_id": "finance_fintech",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "VN",
+            "sector_id": "finance_fintech",
+            "reason": "rate_limited"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "finance_fintech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "finance_fintech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "finance_fintech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "finance_fintech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "finance_fintech",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "finance_fintech",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "real_estate_property": {
+        "cluster_status": "ok",
+        "k": 2,
+        "silhouette_score": 0.3507,
+        "cluster_quality": "moderate",
+        "bootstrap_ari_mean": 0.7575,
+        "stability_label": "stable",
+        "clusters": [
+          {
+            "cluster_id": 1,
+            "countries": [
+              "ID",
+              "MY"
+            ]
+          },
+          {
+            "cluster_id": 2,
+            "countries": [
+              "SG",
+              "TH"
+            ]
+          }
+        ],
+        "pearson_similarity_matrix": {
+          "ID": {
+            "ID": 1.0,
+            "MY": 0.895,
+            "SG": 0.1307,
+            "TH": 0.1865
+          },
+          "MY": {
+            "ID": 0.895,
+            "MY": 1.0,
+            "SG": 0.4244,
+            "TH": 0.188
+          },
+          "SG": {
+            "ID": 0.1307,
+            "MY": 0.4244,
+            "SG": 1.0,
+            "TH": 0.3462
+          },
+          "TH": {
+            "ID": 0.1865,
+            "MY": 0.188,
+            "SG": 0.3462,
+            "TH": 1.0
+          }
+        },
+        "dtw_distance_matrix": {
+          "ID": {
+            "ID": 0.0,
+            "MY": 2.4355,
+            "SG": 6.8701,
+            "TH": 7.7328
+          },
+          "MY": {
+            "ID": 2.4355,
+            "MY": 0.0,
+            "SG": 5.6819,
+            "TH": 7.0977
+          },
+          "SG": {
+            "ID": 6.8701,
+            "MY": 5.6819,
+            "SG": 0.0,
+            "TH": 6.2999
+          },
+          "TH": {
+            "ID": 7.7328,
+            "MY": 7.0977,
+            "SG": 6.2999,
+            "TH": 0.0
+          }
+        },
+        "excluded_series": [
+          {
+            "country_code": "VN",
+            "sector_id": "real_estate_property",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "real_estate_property",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "real_estate_property",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "real_estate_property",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "real_estate_property",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "real_estate_property",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "real_estate_property",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      },
+      "b2b_office_packaging_logistics": {
+        "cluster_status": "insufficient_countries",
+        "k": null,
+        "silhouette_score": null,
+        "cluster_quality": "insufficient_countries",
+        "bootstrap_ari_mean": null,
+        "stability_label": "insufficient_countries",
+        "clusters": [],
+        "pearson_similarity_matrix": {},
+        "dtw_distance_matrix": {},
+        "excluded_series": [
+          {
+            "country_code": "SG",
+            "sector_id": "b2b_office_packaging_logistics",
+            "reason": "seasonal_only"
+          },
+          {
+            "country_code": "VN",
+            "sector_id": "b2b_office_packaging_logistics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "PH",
+            "sector_id": "b2b_office_packaging_logistics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "BN",
+            "sector_id": "b2b_office_packaging_logistics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "KH",
+            "sector_id": "b2b_office_packaging_logistics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "LA",
+            "sector_id": "b2b_office_packaging_logistics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "MM",
+            "sector_id": "b2b_office_packaging_logistics",
+            "reason": "not_yet_fetched"
+          },
+          {
+            "country_code": "TL",
+            "sector_id": "b2b_office_packaging_logistics",
+            "reason": "not_yet_fetched"
+          }
+        ]
+      }
+    }
+  },
+  "lead_lag_vs_id": {
+    "fdr_alpha": 0.05,
+    "total_hypotheses_tested": 578,
+    "interpretation_guardrail": "statistical_lead_lag_not_causality",
+    "pairs": [
+      {
+        "country_code": "MY",
+        "sector_id": "b2b_office_packaging_logistics",
+        "prewhitening_ar_order": 0,
+        "best_lag_weeks": 0,
+        "ccf": 0.2217,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0978,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -7,
+            "ccf": -0.1609,
+            "q_value_bh": 0.262465
+          },
+          {
+            "lag": -6,
+            "ccf": -0.1013,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": -5,
+            "ccf": -0.0048,
+            "q_value_bh": 0.996981
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0203,
+            "q_value_bh": 0.952307
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0767,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0157,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -1,
+            "ccf": -0.0134,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 0,
+            "ccf": 0.2217,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0359,
+            "q_value_bh": 0.931037
+          },
+          {
+            "lag": 2,
+            "ccf": 0.054,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0565,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 4,
+            "ccf": 0.1066,
+            "q_value_bh": 0.582358
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0092,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0085,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0007,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0147,
+            "q_value_bh": 0.976008
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "beauty_personal_care",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.4449,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0237,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0611,
+            "q_value_bh": 0.804267
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0519,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -5,
+            "ccf": 0.1366,
+            "q_value_bh": 0.338489
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0709,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0729,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0408,
+            "q_value_bh": 0.881601
+          },
+          {
+            "lag": -1,
+            "ccf": -0.0079,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 0,
+            "ccf": 0.4449,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0077,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 2,
+            "ccf": 0.088,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": 3,
+            "ccf": -0.022,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0601,
+            "q_value_bh": 0.796906
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0557,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0272,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0281,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0649,
+            "q_value_bh": 0.7773
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "education_edtech",
+        "prewhitening_ar_order": 0,
+        "best_lag_weeks": 0,
+        "ccf": 0.4268,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0905,
+            "q_value_bh": 0.64437
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0636,
+            "q_value_bh": 0.771556
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0587,
+            "q_value_bh": 0.804267
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0051,
+            "q_value_bh": 0.996981
+          },
+          {
+            "lag": -4,
+            "ccf": -0.012,
+            "q_value_bh": 0.98006
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0882,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0954,
+            "q_value_bh": 0.634
+          },
+          {
+            "lag": -1,
+            "ccf": -0.1142,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": 0,
+            "ccf": 0.4268,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": -0.1014,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0348,
+            "q_value_bh": 0.916771
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0133,
+            "q_value_bh": 0.979411
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0987,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0239,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0342,
+            "q_value_bh": 0.930292
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0054,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": 8,
+            "ccf": 0.029,
+            "q_value_bh": 0.934226
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "finance_fintech",
+        "prewhitening_ar_order": 0,
+        "best_lag_weeks": 0,
+        "ccf": 0.3614,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0115,
+            "q_value_bh": 0.984501
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0207,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0375,
+            "q_value_bh": 0.912908
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0697,
+            "q_value_bh": 0.735144
+          },
+          {
+            "lag": -4,
+            "ccf": 0.086,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0062,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0443,
+            "q_value_bh": 0.874229
+          },
+          {
+            "lag": -1,
+            "ccf": -0.1542,
+            "q_value_bh": 0.253503
+          },
+          {
+            "lag": 0,
+            "ccf": 0.3614,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": -0.1928,
+            "q_value_bh": 0.069291
+          },
+          {
+            "lag": 2,
+            "ccf": -0.0648,
+            "q_value_bh": 0.762198
+          },
+          {
+            "lag": 3,
+            "ccf": -0.07,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": 4,
+            "ccf": 0.082,
+            "q_value_bh": 0.694324
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0323,
+            "q_value_bh": 0.930292
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0029,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 7,
+            "ccf": -0.1143,
+            "q_value_bh": 0.528724
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0241,
+            "q_value_bh": 0.94571
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "fitness_sports",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.5756,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0374,
+            "q_value_bh": 0.912908
+          },
+          {
+            "lag": -7,
+            "ccf": 0.1843,
+            "q_value_bh": 0.082489
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0278,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": -5,
+            "ccf": 0.1577,
+            "q_value_bh": 0.203239
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0986,
+            "q_value_bh": 0.577423
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0519,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -2,
+            "ccf": 0.2288,
+            "q_value_bh": 0.057742
+          },
+          {
+            "lag": -1,
+            "ccf": -0.0141,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 0,
+            "ccf": 0.5756,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0215,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 2,
+            "ccf": 0.1208,
+            "q_value_bh": 0.505741
+          },
+          {
+            "lag": 3,
+            "ccf": -0.0492,
+            "q_value_bh": 0.835476
+          },
+          {
+            "lag": 4,
+            "ccf": 0.1276,
+            "q_value_bh": 0.380706
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0365,
+            "q_value_bh": 0.918483
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0933,
+            "q_value_bh": 0.656894
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0392,
+            "q_value_bh": 0.898755
+          },
+          {
+            "lag": 8,
+            "ccf": -0.1142,
+            "q_value_bh": 0.520393
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "gaming_toys_hobbies",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.14,
+        "p_value_conservative": 0.02375,
+        "q_value_bh": 0.281065,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0002,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0287,
+            "q_value_bh": 0.934476
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0062,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0552,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0005,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0262,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0163,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0025,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 0,
+            "ccf": 0.14,
+            "q_value_bh": 0.281065
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0217,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 2,
+            "ccf": -0.0391,
+            "q_value_bh": 0.906175
+          },
+          {
+            "lag": 3,
+            "ccf": -0.0582,
+            "q_value_bh": 0.804267
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0549,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0761,
+            "q_value_bh": 0.735144
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0592,
+            "q_value_bh": 0.810217
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0527,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0294,
+            "q_value_bh": 0.934226
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "health_wellness_pharma",
+        "prewhitening_ar_order": 0,
+        "best_lag_weeks": 0,
+        "ccf": 0.4076,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.1009,
+            "q_value_bh": 0.624966
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0046,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0932,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0811,
+            "q_value_bh": 0.694324
+          },
+          {
+            "lag": -4,
+            "ccf": 0.046,
+            "q_value_bh": 0.880217
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0723,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": -2,
+            "ccf": 0.1555,
+            "q_value_bh": 0.245405
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0943,
+            "q_value_bh": 0.624966
+          },
+          {
+            "lag": 0,
+            "ccf": 0.4076,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0168,
+            "q_value_bh": 0.969509
+          },
+          {
+            "lag": 2,
+            "ccf": 0.109,
+            "q_value_bh": 0.542427
+          },
+          {
+            "lag": 3,
+            "ccf": -0.0144,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 4,
+            "ccf": -0.0228,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0039,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0021,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0765,
+            "q_value_bh": 0.71864
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0494,
+            "q_value_bh": 0.846763
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "home_living",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.6051,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0522,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0091,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0415,
+            "q_value_bh": 0.881601
+          },
+          {
+            "lag": -5,
+            "ccf": 0.1084,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0168,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0927,
+            "q_value_bh": 0.634
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0801,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": -1,
+            "ccf": 0.027,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 0,
+            "ccf": 0.6051,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0637,
+            "q_value_bh": 0.778906
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0348,
+            "q_value_bh": 0.916771
+          },
+          {
+            "lag": 3,
+            "ccf": -0.0091,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0571,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0809,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0233,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0286,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0179,
+            "q_value_bh": 0.962541
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "pet_care",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.1148,
+        "p_value_conservative": 0.072927,
+        "q_value_bh": 0.520393,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0104,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0476,
+            "q_value_bh": 0.840303
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0041,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -5,
+            "ccf": 0.005,
+            "q_value_bh": 0.996739
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0236,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": -2,
+            "ccf": 0.017,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0436,
+            "q_value_bh": 0.881601
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1148,
+            "q_value_bh": 0.520393
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0223,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 2,
+            "ccf": 0.066,
+            "q_value_bh": 0.799872
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0397,
+            "q_value_bh": 0.895767
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0509,
+            "q_value_bh": 0.840303
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0026,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0385,
+            "q_value_bh": 0.912753
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0302,
+            "q_value_bh": 0.932406
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0507,
+            "q_value_bh": 0.828584
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "real_estate_property",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.3369,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0748,
+            "q_value_bh": 0.726153
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0154,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -6,
+            "ccf": 0.1037,
+            "q_value_bh": 0.554998
+          },
+          {
+            "lag": -5,
+            "ccf": -0.0133,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -4,
+            "ccf": 0.2219,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": -3,
+            "ccf": -0.1085,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0435,
+            "q_value_bh": 0.884125
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0339,
+            "q_value_bh": 0.930884
+          },
+          {
+            "lag": 0,
+            "ccf": 0.3369,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0558,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0142,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 3,
+            "ccf": 0.1272,
+            "q_value_bh": 0.448149
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0073,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0604,
+            "q_value_bh": 0.796906
+          },
+          {
+            "lag": 6,
+            "ccf": 0.1202,
+            "q_value_bh": 0.473166
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0427,
+            "q_value_bh": 0.879651
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0717,
+            "q_value_bh": 0.733409
+          }
+        ]
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "travel_hospitality",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.3129,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0715,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0489,
+            "q_value_bh": 0.839379
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0508,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -5,
+            "ccf": 0.1317,
+            "q_value_bh": 0.3432
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0252,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": -3,
+            "ccf": 0.1472,
+            "q_value_bh": 0.263606
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0106,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": -1,
+            "ccf": -0.027,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 0,
+            "ccf": 0.3129,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0754,
+            "q_value_bh": 0.713267
+          },
+          {
+            "lag": 2,
+            "ccf": -0.0218,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0241,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0002,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0093,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 6,
+            "ccf": 0.044,
+            "q_value_bh": 0.874229
+          },
+          {
+            "lag": 7,
+            "ccf": -0.1695,
+            "q_value_bh": 0.149012
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0914,
+            "q_value_bh": 0.634
+          }
+        ]
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "education_edtech",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": -1,
+        "ccf": -0.1929,
+        "p_value_conservative": 0.003996,
+        "q_value_bh": 0.082489,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0219,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0336,
+            "q_value_bh": 0.924499
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0724,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": -5,
+            "ccf": -0.0499,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0035,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0776,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0361,
+            "q_value_bh": 0.912908
+          },
+          {
+            "lag": -1,
+            "ccf": -0.1929,
+            "q_value_bh": 0.082489
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1516,
+            "q_value_bh": 0.239599
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0605,
+            "q_value_bh": 0.796906
+          },
+          {
+            "lag": 2,
+            "ccf": -0.0481,
+            "q_value_bh": 0.840303
+          },
+          {
+            "lag": 3,
+            "ccf": -0.0078,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0758,
+            "q_value_bh": 0.713267
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0731,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0671,
+            "q_value_bh": 0.768201
+          },
+          {
+            "lag": 7,
+            "ccf": -0.1199,
+            "q_value_bh": 0.473166
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0233,
+            "q_value_bh": 0.94571
+          }
+        ]
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "fitness_sports",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.2381,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0452,
+            "q_value_bh": 0.874229
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0096,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0972,
+            "q_value_bh": 0.592103
+          },
+          {
+            "lag": -5,
+            "ccf": 0.1399,
+            "q_value_bh": 0.285821
+          },
+          {
+            "lag": -4,
+            "ccf": 0.1585,
+            "q_value_bh": 0.220779
+          },
+          {
+            "lag": -3,
+            "ccf": -0.1164,
+            "q_value_bh": 0.486101
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0895,
+            "q_value_bh": 0.658854
+          },
+          {
+            "lag": -1,
+            "ccf": -0.1053,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": 0,
+            "ccf": 0.2381,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0421,
+            "q_value_bh": 0.879651
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0764,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": 3,
+            "ccf": -0.1152,
+            "q_value_bh": 0.501446
+          },
+          {
+            "lag": 4,
+            "ccf": 0.1149,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0118,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0189,
+            "q_value_bh": 0.957205
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0771,
+            "q_value_bh": 0.708845
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0297,
+            "q_value_bh": 0.934226
+          }
+        ]
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "real_estate_property",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": -1,
+        "ccf": -0.092,
+        "p_value_conservative": 0.138112,
+        "q_value_bh": 0.624966,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0269,
+            "q_value_bh": 0.936062
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0426,
+            "q_value_bh": 0.879651
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0415,
+            "q_value_bh": 0.881601
+          },
+          {
+            "lag": -5,
+            "ccf": -0.0372,
+            "q_value_bh": 0.912908
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0001,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -3,
+            "ccf": -0.078,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0512,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -1,
+            "ccf": -0.092,
+            "q_value_bh": 0.624966
+          },
+          {
+            "lag": 0,
+            "ccf": 0.0845,
+            "q_value_bh": 0.656894
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0284,
+            "q_value_bh": 0.936062
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0056,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": 3,
+            "ccf": -0.037,
+            "q_value_bh": 0.909058
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0474,
+            "q_value_bh": 0.840303
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0014,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0133,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0438,
+            "q_value_bh": 0.879651
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0743,
+            "q_value_bh": 0.725932
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "automotive_mobility",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.2072,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.1714,
+            "q_value_bh": 0.134732
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0698,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0763,
+            "q_value_bh": 0.713267
+          },
+          {
+            "lag": -5,
+            "ccf": 0.1331,
+            "q_value_bh": 0.338489
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0143,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -3,
+            "ccf": 0.1441,
+            "q_value_bh": 0.299461
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0654,
+            "q_value_bh": 0.763935
+          },
+          {
+            "lag": -1,
+            "ccf": 0.1664,
+            "q_value_bh": 0.1624
+          },
+          {
+            "lag": 0,
+            "ccf": 0.2072,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0693,
+            "q_value_bh": 0.735144
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0975,
+            "q_value_bh": 0.637303
+          },
+          {
+            "lag": 3,
+            "ccf": 0.1373,
+            "q_value_bh": 0.299461
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0726,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0532,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0029,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0608,
+            "q_value_bh": 0.796906
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0785,
+            "q_value_bh": 0.699802
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "b2b_office_packaging_logistics",
+        "prewhitening_ar_order": 0,
+        "best_lag_weeks": -7,
+        "ccf": -0.1051,
+        "p_value_conservative": 0.137862,
+        "q_value_bh": 0.624966,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0711,
+            "q_value_bh": 0.796906
+          },
+          {
+            "lag": -7,
+            "ccf": -0.1051,
+            "q_value_bh": 0.624966
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0809,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": -5,
+            "ccf": -0.0353,
+            "q_value_bh": 0.924499
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0204,
+            "q_value_bh": 0.959467
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0357,
+            "q_value_bh": 0.924499
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0357,
+            "q_value_bh": 0.924499
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0179,
+            "q_value_bh": 0.965668
+          },
+          {
+            "lag": 0,
+            "ccf": 0.0348,
+            "q_value_bh": 0.930292
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0062,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": 2,
+            "ccf": -0.0158,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0156,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 4,
+            "ccf": -0.0018,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0544,
+            "q_value_bh": 0.840907
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0339,
+            "q_value_bh": 0.931037
+          },
+          {
+            "lag": 7,
+            "ccf": -0.015,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0263,
+            "q_value_bh": 0.94571
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "beauty_personal_care",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.2348,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0144,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -7,
+            "ccf": -0.082,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0746,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0358,
+            "q_value_bh": 0.924499
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0924,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -3,
+            "ccf": 0.1561,
+            "q_value_bh": 0.25514
+          },
+          {
+            "lag": -2,
+            "ccf": 0.037,
+            "q_value_bh": 0.912753
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0936,
+            "q_value_bh": 0.624966
+          },
+          {
+            "lag": 0,
+            "ccf": 0.2348,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": 0.027,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0904,
+            "q_value_bh": 0.641104
+          },
+          {
+            "lag": 3,
+            "ccf": 0.1263,
+            "q_value_bh": 0.403279
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0498,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0246,
+            "q_value_bh": 0.94881
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0738,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0431,
+            "q_value_bh": 0.881601
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0597,
+            "q_value_bh": 0.804267
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "education_edtech",
+        "prewhitening_ar_order": 0,
+        "best_lag_weeks": -1,
+        "ccf": -0.1336,
+        "p_value_conservative": 0.030896,
+        "q_value_bh": 0.319645,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0796,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0443,
+            "q_value_bh": 0.874229
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0008,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -5,
+            "ccf": -0.0037,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -4,
+            "ccf": -0.011,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0039,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0822,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": -1,
+            "ccf": -0.1336,
+            "q_value_bh": 0.319645
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1119,
+            "q_value_bh": 0.536178
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0786,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0394,
+            "q_value_bh": 0.89209
+          },
+          {
+            "lag": 3,
+            "ccf": 0.1322,
+            "q_value_bh": 0.365701
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0442,
+            "q_value_bh": 0.877754
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0284,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0614,
+            "q_value_bh": 0.796906
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0008,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0317,
+            "q_value_bh": 0.934226
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "fashion_apparel",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.3661,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.079,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0548,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0008,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0778,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0412,
+            "q_value_bh": 0.881601
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0562,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0745,
+            "q_value_bh": 0.719615
+          },
+          {
+            "lag": -1,
+            "ccf": 0.2063,
+            "q_value_bh": 0.069291
+          },
+          {
+            "lag": 0,
+            "ccf": 0.3661,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0334,
+            "q_value_bh": 0.924499
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0824,
+            "q_value_bh": 0.680575
+          },
+          {
+            "lag": 3,
+            "ccf": 0.085,
+            "q_value_bh": 0.658854
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0446,
+            "q_value_bh": 0.868917
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0262,
+            "q_value_bh": 0.936062
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0085,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0655,
+            "q_value_bh": 0.762198
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0153,
+            "q_value_bh": 0.976008
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "finance_fintech",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.2057,
+        "p_value_conservative": 0.001998,
+        "q_value_bh": 0.057742,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0772,
+            "q_value_bh": 0.708845
+          },
+          {
+            "lag": -7,
+            "ccf": -0.1494,
+            "q_value_bh": 0.263606
+          },
+          {
+            "lag": -6,
+            "ccf": -0.1181,
+            "q_value_bh": 0.502433
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0859,
+            "q_value_bh": 0.694324
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0067,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0522,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0296,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": -1,
+            "ccf": -0.034,
+            "q_value_bh": 0.931037
+          },
+          {
+            "lag": 0,
+            "ccf": 0.2057,
+            "q_value_bh": 0.057742
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0027,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 2,
+            "ccf": -0.0095,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 3,
+            "ccf": -0.0681,
+            "q_value_bh": 0.735144
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0029,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0759,
+            "q_value_bh": 0.71864
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0072,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0314,
+            "q_value_bh": 0.931037
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0744,
+            "q_value_bh": 0.725932
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "food_beverage",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.4181,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.1482,
+            "q_value_bh": 0.253592
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0433,
+            "q_value_bh": 0.877754
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0592,
+            "q_value_bh": 0.804267
+          },
+          {
+            "lag": -5,
+            "ccf": 0.1229,
+            "q_value_bh": 0.432135
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0031,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0502,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0493,
+            "q_value_bh": 0.835659
+          },
+          {
+            "lag": -1,
+            "ccf": 0.1236,
+            "q_value_bh": 0.418116
+          },
+          {
+            "lag": 0,
+            "ccf": 0.4181,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0525,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0655,
+            "q_value_bh": 0.771556
+          },
+          {
+            "lag": 3,
+            "ccf": -0.0109,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0097,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0553,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 6,
+            "ccf": -0.1541,
+            "q_value_bh": 0.230969
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0064,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": 8,
+            "ccf": -0.052,
+            "q_value_bh": 0.828584
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "gaming_toys_hobbies",
+        "prewhitening_ar_order": 5,
+        "best_lag_weeks": -1,
+        "ccf": 0.1161,
+        "p_value_conservative": 0.086913,
+        "q_value_bh": 0.541334,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0749,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": -7,
+            "ccf": 0.038,
+            "q_value_bh": 0.909058
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0552,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -5,
+            "ccf": -0.0624,
+            "q_value_bh": 0.804267
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0128,
+            "q_value_bh": 0.979411
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0695,
+            "q_value_bh": 0.738995
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0915,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -1,
+            "ccf": 0.1161,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1038,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0022,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 2,
+            "ccf": -0.0218,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0269,
+            "q_value_bh": 0.934476
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0003,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0246,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0525,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0328,
+            "q_value_bh": 0.930292
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0417,
+            "q_value_bh": 0.881601
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "health_wellness_pharma",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.2196,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0523,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0868,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0573,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0552,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0179,
+            "q_value_bh": 0.961911
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0923,
+            "q_value_bh": 0.624966
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0548,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": -1,
+            "ccf": 0.022,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 0,
+            "ccf": 0.2196,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": -0.1127,
+            "q_value_bh": 0.505741
+          },
+          {
+            "lag": 2,
+            "ccf": 0.11,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0402,
+            "q_value_bh": 0.909058
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0373,
+            "q_value_bh": 0.909058
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0824,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": 6,
+            "ccf": 0.1018,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": 7,
+            "ccf": 0.1445,
+            "q_value_bh": 0.281065
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0511,
+            "q_value_bh": 0.828584
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "home_living",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.3918,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.1018,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0761,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0685,
+            "q_value_bh": 0.746167
+          },
+          {
+            "lag": -5,
+            "ccf": 0.1281,
+            "q_value_bh": 0.380706
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0417,
+            "q_value_bh": 0.906175
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0164,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0633,
+            "q_value_bh": 0.796906
+          },
+          {
+            "lag": -1,
+            "ccf": 0.1404,
+            "q_value_bh": 0.319645
+          },
+          {
+            "lag": 0,
+            "ccf": 0.3918,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0024,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 2,
+            "ccf": 0.1072,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0076,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": 4,
+            "ccf": 0.1061,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0709,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": 6,
+            "ccf": -0.012,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0938,
+            "q_value_bh": 0.631136
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0333,
+            "q_value_bh": 0.931037
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "pet_care",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 8,
+        "ccf": 0.1524,
+        "p_value_conservative": 0.015338,
+        "q_value_bh": 0.239599,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0082,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0283,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0281,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0453,
+            "q_value_bh": 0.874229
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0307,
+            "q_value_bh": 0.931037
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0787,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": -2,
+            "ccf": 0.02,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": -1,
+            "ccf": 0.1124,
+            "q_value_bh": 0.542427
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1219,
+            "q_value_bh": 0.473166
+          },
+          {
+            "lag": 1,
+            "ccf": 0.1066,
+            "q_value_bh": 0.548551
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0906,
+            "q_value_bh": 0.634
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0862,
+            "q_value_bh": 0.694324
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0667,
+            "q_value_bh": 0.749243
+          },
+          {
+            "lag": 5,
+            "ccf": 0.085,
+            "q_value_bh": 0.656894
+          },
+          {
+            "lag": 6,
+            "ccf": 0.1168,
+            "q_value_bh": 0.486101
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0688,
+            "q_value_bh": 0.735144
+          },
+          {
+            "lag": 8,
+            "ccf": 0.1524,
+            "q_value_bh": 0.239599
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "real_estate_property",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.1245,
+        "p_value_conservative": 0.047952,
+        "q_value_bh": 0.426404,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0215,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0196,
+            "q_value_bh": 0.957205
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0929,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0353,
+            "q_value_bh": 0.916705
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0854,
+            "q_value_bh": 0.658854
+          },
+          {
+            "lag": -3,
+            "ccf": 0.1177,
+            "q_value_bh": 0.473166
+          },
+          {
+            "lag": -2,
+            "ccf": -0.1183,
+            "q_value_bh": 0.521089
+          },
+          {
+            "lag": -1,
+            "ccf": -0.0012,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1245,
+            "q_value_bh": 0.426404
+          },
+          {
+            "lag": 1,
+            "ccf": -0.0888,
+            "q_value_bh": 0.641104
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0399,
+            "q_value_bh": 0.909058
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0079,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0591,
+            "q_value_bh": 0.804267
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0234,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0482,
+            "q_value_bh": 0.840303
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0277,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0427,
+            "q_value_bh": 0.890832
+          }
+        ]
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "travel_hospitality",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.1851,
+        "p_value_conservative": 0.002781,
+        "q_value_bh": 0.069291,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0256,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": -7,
+            "ccf": 0.1044,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0265,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0459,
+            "q_value_bh": 0.852456
+          },
+          {
+            "lag": -4,
+            "ccf": -0.1183,
+            "q_value_bh": 0.492734
+          },
+          {
+            "lag": -3,
+            "ccf": 0.1423,
+            "q_value_bh": 0.281065
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0037,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0513,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1851,
+            "q_value_bh": 0.069291
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0555,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 2,
+            "ccf": -0.0182,
+            "q_value_bh": 0.959467
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0473,
+            "q_value_bh": 0.840303
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0325,
+            "q_value_bh": 0.930292
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0536,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0066,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0272,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0485,
+            "q_value_bh": 0.840303
+          }
+        ]
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "beauty_personal_care",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": -1,
+        "ccf": 0.0945,
+        "p_value_conservative": 0.127579,
+        "q_value_bh": 0.619671,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0069,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0983,
+            "q_value_bh": 0.624966
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0322,
+            "q_value_bh": 0.930292
+          },
+          {
+            "lag": -5,
+            "ccf": -0.0197,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0224,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0831,
+            "q_value_bh": 0.694324
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0141,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0945,
+            "q_value_bh": 0.619671
+          },
+          {
+            "lag": 0,
+            "ccf": -0.0006,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0473,
+            "q_value_bh": 0.840303
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0545,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 3,
+            "ccf": 0.093,
+            "q_value_bh": 0.624966
+          },
+          {
+            "lag": 4,
+            "ccf": -0.0924,
+            "q_value_bh": 0.624966
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0068,
+            "q_value_bh": 0.993977
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0305,
+            "q_value_bh": 0.931037
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0081,
+            "q_value_bh": 0.988617
+          },
+          {
+            "lag": 8,
+            "ccf": -0.008,
+            "q_value_bh": 0.988128
+          }
+        ]
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "education_edtech",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.1812,
+        "p_value_conservative": 0.003996,
+        "q_value_bh": 0.082489,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0542,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0096,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": -6,
+            "ccf": 0.0215,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": -5,
+            "ccf": -0.108,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0469,
+            "q_value_bh": 0.841046
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0186,
+            "q_value_bh": 0.957205
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0408,
+            "q_value_bh": 0.890051
+          },
+          {
+            "lag": -1,
+            "ccf": -0.0973,
+            "q_value_bh": 0.582358
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1812,
+            "q_value_bh": 0.082489
+          },
+          {
+            "lag": 1,
+            "ccf": -0.029,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 2,
+            "ccf": -0.1034,
+            "q_value_bh": 0.550608
+          },
+          {
+            "lag": 3,
+            "ccf": -0.039,
+            "q_value_bh": 0.898961
+          },
+          {
+            "lag": 4,
+            "ccf": 0.1066,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0906,
+            "q_value_bh": 0.634
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0502,
+            "q_value_bh": 0.828584
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0697,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0319,
+            "q_value_bh": 0.931037
+          }
+        ]
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "fashion_apparel",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.2147,
+        "p_value_conservative": 0.002997,
+        "q_value_bh": 0.069291,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.0558,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0158,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0545,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": -5,
+            "ccf": -0.0991,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": -4,
+            "ccf": -0.1009,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0891,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0126,
+            "q_value_bh": 0.98006
+          },
+          {
+            "lag": -1,
+            "ccf": 0.1551,
+            "q_value_bh": 0.245405
+          },
+          {
+            "lag": 0,
+            "ccf": 0.2147,
+            "q_value_bh": 0.069291
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0162,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 2,
+            "ccf": -0.1376,
+            "q_value_bh": 0.319645
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0225,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 4,
+            "ccf": -0.0269,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0123,
+            "q_value_bh": 0.979763
+          },
+          {
+            "lag": 6,
+            "ccf": -0.031,
+            "q_value_bh": 0.931037
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0493,
+            "q_value_bh": 0.835659
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0283,
+            "q_value_bh": 0.934226
+          }
+        ]
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "fitness_sports",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.2472,
+        "p_value_conservative": 0.000999,
+        "q_value_bh": 0.032079,
+        "is_significant_fdr": true,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.1082,
+            "q_value_bh": 0.541334
+          },
+          {
+            "lag": -7,
+            "ccf": 0.0104,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": -6,
+            "ccf": 0.066,
+            "q_value_bh": 0.762198
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0468,
+            "q_value_bh": 0.841201
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0644,
+            "q_value_bh": 0.768223
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0301,
+            "q_value_bh": 0.931037
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0294,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0221,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 0,
+            "ccf": 0.2472,
+            "q_value_bh": 0.032079
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0612,
+            "q_value_bh": 0.796906
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0224,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 3,
+            "ccf": -0.1004,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0739,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": 5,
+            "ccf": -0.0105,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0536,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0247,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0017,
+            "q_value_bh": 0.999472
+          }
+        ]
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "health_wellness_pharma",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.207,
+        "p_value_conservative": 0.002997,
+        "q_value_bh": 0.069291,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0864,
+            "q_value_bh": 0.652761
+          },
+          {
+            "lag": -7,
+            "ccf": -0.013,
+            "q_value_bh": 0.979411
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0455,
+            "q_value_bh": 0.881601
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0649,
+            "q_value_bh": 0.7773
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0709,
+            "q_value_bh": 0.733409
+          },
+          {
+            "lag": -3,
+            "ccf": 0.0372,
+            "q_value_bh": 0.924499
+          },
+          {
+            "lag": -2,
+            "ccf": 0.103,
+            "q_value_bh": 0.551932
+          },
+          {
+            "lag": -1,
+            "ccf": -0.0651,
+            "q_value_bh": 0.762198
+          },
+          {
+            "lag": 0,
+            "ccf": 0.207,
+            "q_value_bh": 0.069291
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0139,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": 2,
+            "ccf": -0.0119,
+            "q_value_bh": 0.988128
+          },
+          {
+            "lag": 3,
+            "ccf": 0.0826,
+            "q_value_bh": 0.694324
+          },
+          {
+            "lag": 4,
+            "ccf": 0.0334,
+            "q_value_bh": 0.930292
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0287,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0572,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0206,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0465,
+            "q_value_bh": 0.865217
+          }
+        ]
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "home_living",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": 0,
+        "ccf": 0.1931,
+        "p_value_conservative": 0.004995,
+        "q_value_bh": 0.099556,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": -0.0153,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0384,
+            "q_value_bh": 0.914252
+          },
+          {
+            "lag": -6,
+            "ccf": -0.0653,
+            "q_value_bh": 0.768223
+          },
+          {
+            "lag": -5,
+            "ccf": 0.0792,
+            "q_value_bh": 0.699802
+          },
+          {
+            "lag": -4,
+            "ccf": -0.0138,
+            "q_value_bh": 0.976008
+          },
+          {
+            "lag": -3,
+            "ccf": -0.1184,
+            "q_value_bh": 0.473166
+          },
+          {
+            "lag": -2,
+            "ccf": -0.0467,
+            "q_value_bh": 0.841046
+          },
+          {
+            "lag": -1,
+            "ccf": 0.0531,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1931,
+            "q_value_bh": 0.099556
+          },
+          {
+            "lag": 1,
+            "ccf": 0.0118,
+            "q_value_bh": 0.98006
+          },
+          {
+            "lag": 2,
+            "ccf": -0.1046,
+            "q_value_bh": 0.542427
+          },
+          {
+            "lag": 3,
+            "ccf": -0.0379,
+            "q_value_bh": 0.906175
+          },
+          {
+            "lag": 4,
+            "ccf": 0.066,
+            "q_value_bh": 0.759349
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0542,
+            "q_value_bh": 0.828201
+          },
+          {
+            "lag": 6,
+            "ccf": -0.0234,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 7,
+            "ccf": 0.0674,
+            "q_value_bh": 0.768223
+          },
+          {
+            "lag": 8,
+            "ccf": -0.0055,
+            "q_value_bh": 0.993977
+          }
+        ]
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "travel_hospitality",
+        "prewhitening_ar_order": 1,
+        "best_lag_weeks": -6,
+        "ccf": 0.1609,
+        "p_value_conservative": 0.015984,
+        "q_value_bh": 0.243125,
+        "is_significant_fdr": false,
+        "lag_profile": [
+          {
+            "lag": -8,
+            "ccf": 0.034,
+            "q_value_bh": 0.931037
+          },
+          {
+            "lag": -7,
+            "ccf": -0.0028,
+            "q_value_bh": 0.999472
+          },
+          {
+            "lag": -6,
+            "ccf": 0.1609,
+            "q_value_bh": 0.243125
+          },
+          {
+            "lag": -5,
+            "ccf": -0.091,
+            "q_value_bh": 0.647985
+          },
+          {
+            "lag": -4,
+            "ccf": 0.0207,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": -3,
+            "ccf": -0.0275,
+            "q_value_bh": 0.934226
+          },
+          {
+            "lag": -2,
+            "ccf": 0.0729,
+            "q_value_bh": 0.725932
+          },
+          {
+            "lag": -1,
+            "ccf": -0.0989,
+            "q_value_bh": 0.572028
+          },
+          {
+            "lag": 0,
+            "ccf": 0.1394,
+            "q_value_bh": 0.281065
+          },
+          {
+            "lag": 1,
+            "ccf": 0.058,
+            "q_value_bh": 0.804267
+          },
+          {
+            "lag": 2,
+            "ccf": 0.0763,
+            "q_value_bh": 0.708845
+          },
+          {
+            "lag": 3,
+            "ccf": 0.018,
+            "q_value_bh": 0.966072
+          },
+          {
+            "lag": 4,
+            "ccf": -0.0249,
+            "q_value_bh": 0.94571
+          },
+          {
+            "lag": 5,
+            "ccf": 0.0694,
+            "q_value_bh": 0.737079
+          },
+          {
+            "lag": 6,
+            "ccf": 0.0199,
+            "q_value_bh": 0.949492
+          },
+          {
+            "lag": 7,
+            "ccf": -0.0378,
+            "q_value_bh": 0.914252
+          },
+          {
+            "lag": 8,
+            "ccf": 0.0372,
+            "q_value_bh": 0.912908
+          }
+        ]
+      }
+    ],
+    "excluded_series": [
+      {
+        "country_code": "ID",
+        "sector_id": "tech_electronics",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "ID",
+        "sector_id": "baby_kids_parenting",
+        "reason": "empty_payload"
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "fashion_apparel",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "food_beverage",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "baby_kids_parenting",
+        "reason": "empty_payload"
+      },
+      {
+        "country_code": "MY",
+        "sector_id": "automotive_mobility",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "tech_electronics",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "fashion_apparel",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "beauty_personal_care",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "food_beverage",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "home_living",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "health_wellness_pharma",
+        "reason": "low_iqr"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "travel_hospitality",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "baby_kids_parenting",
+        "reason": "empty_payload"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "automotive_mobility",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "gaming_toys_hobbies",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "pet_care",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "finance_fintech",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "SG",
+        "sector_id": "b2b_office_packaging_logistics",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "tech_electronics",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "fitness_sports",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "TH",
+        "sector_id": "baby_kids_parenting",
+        "reason": "empty_payload"
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "tech_electronics",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "food_beverage",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "baby_kids_parenting",
+        "reason": "empty_payload"
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "automotive_mobility",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "gaming_toys_hobbies",
+        "reason": "seasonal_only"
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "pet_care",
+        "reason": "rate_limited"
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "finance_fintech",
+        "reason": "rate_limited"
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "real_estate_property",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "VN",
+        "sector_id": "b2b_office_packaging_logistics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "tech_electronics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "fashion_apparel",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "beauty_personal_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "food_beverage",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "home_living",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "health_wellness_pharma",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "fitness_sports",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "travel_hospitality",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "baby_kids_parenting",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "automotive_mobility",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "gaming_toys_hobbies",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "education_edtech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "pet_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "finance_fintech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "real_estate_property",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "PH",
+        "sector_id": "b2b_office_packaging_logistics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "tech_electronics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "fashion_apparel",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "beauty_personal_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "food_beverage",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "home_living",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "health_wellness_pharma",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "fitness_sports",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "travel_hospitality",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "baby_kids_parenting",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "automotive_mobility",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "gaming_toys_hobbies",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "education_edtech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "pet_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "finance_fintech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "real_estate_property",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "BN",
+        "sector_id": "b2b_office_packaging_logistics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "tech_electronics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "fashion_apparel",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "beauty_personal_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "food_beverage",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "home_living",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "health_wellness_pharma",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "fitness_sports",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "travel_hospitality",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "baby_kids_parenting",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "automotive_mobility",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "gaming_toys_hobbies",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "education_edtech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "pet_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "finance_fintech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "real_estate_property",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "KH",
+        "sector_id": "b2b_office_packaging_logistics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "tech_electronics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "fashion_apparel",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "beauty_personal_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "food_beverage",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "home_living",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "health_wellness_pharma",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "fitness_sports",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "travel_hospitality",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "baby_kids_parenting",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "automotive_mobility",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "gaming_toys_hobbies",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "education_edtech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "pet_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "finance_fintech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "real_estate_property",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "LA",
+        "sector_id": "b2b_office_packaging_logistics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "tech_electronics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "fashion_apparel",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "beauty_personal_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "food_beverage",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "home_living",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "health_wellness_pharma",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "fitness_sports",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "travel_hospitality",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "baby_kids_parenting",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "automotive_mobility",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "gaming_toys_hobbies",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "education_edtech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "pet_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "finance_fintech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "real_estate_property",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "MM",
+        "sector_id": "b2b_office_packaging_logistics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "tech_electronics",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "fashion_apparel",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "beauty_personal_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "food_beverage",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "home_living",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "health_wellness_pharma",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "fitness_sports",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "travel_hospitality",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "baby_kids_parenting",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "automotive_mobility",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "gaming_toys_hobbies",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "education_edtech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "pet_care",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "finance_fintech",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "real_estate_property",
+        "reason": "not_yet_fetched"
+      },
+      {
+        "country_code": "TL",
+        "sector_id": "b2b_office_packaging_logistics",
+        "reason": "not_yet_fetched"
+      }
+    ]
+  },
+  "generated_at_utc": "2026-12-31T19:28:45Z"
+}

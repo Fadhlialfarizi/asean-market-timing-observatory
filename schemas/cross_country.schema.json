@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cross_country.schema.json",
+  "title": "Cross-Country Clustering & Pre-Whitened Lead-Lag",
+  "type": "object",
+  "required": ["clustering", "lead_lag_vs_id"],
+  "properties": {
+    "generated_at_utc": { "type": "string" },
+    "clustering": {
+      "type": "object",
+      "required": ["country_aggregate", "by_sector"],
+      "properties": {
+        "country_aggregate": {
+          "type": "object",
+          "required": ["cluster_status"],
+          "properties": {
+            "cluster_status": { "type": "string", "enum": ["ok", "insufficient_countries"] },
+            "k": { "type": ["integer", "null"] },
+            "silhouette_score": { "type": ["number", "null"] },
+            "cluster_quality": { "type": ["string", "null"] },
+            "bootstrap_ari_mean": { "type": ["number", "null"] },
+            "stability_label": { "type": ["string", "null"] },
+            "clusters": { "type": "array" },
+            "pearson_similarity_matrix": { "type": ["object", "null"] },
+            "dtw_distance_matrix": { "type": ["object", "null"] },
+            "excluded_series": { "type": "array" }
+          },
+          "additionalProperties": true
+        },
+        "by_sector": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["cluster_status"],
+            "properties": {
+              "cluster_status": { "type": "string", "enum": ["ok", "insufficient_countries"] }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "lead_lag_vs_id": {
+      "type": "object",
+      "required": [
+        "fdr_alpha",
+        "total_hypotheses_tested",
+        "interpretation_guardrail",
+        "pairs",
+        "excluded_series"
+      ],
+      "properties": {
+        "fdr_alpha": { "type": "number", "const": 0.05 },
+        "total_hypotheses_tested": { "type": "integer", "minimum": 0 },
+        "interpretation_guardrail": {
+          "type": "string",
+          "const": "statistical_lead_lag_not_causality"
+        },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "country_code",
+              "sector_id",
+              "prewhitening_ar_order",
+              "best_lag_weeks",
+              "ccf",
+              "p_value_conservative",
+              "q_value_bh",
+              "is_significant_fdr",
+              "lag_profile"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "excluded_series": { "type": "array" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
