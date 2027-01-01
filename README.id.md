@@ -32,14 +32,14 @@ Observatorium ini menyatukan keempat lapis data terbuka tersebut dalam satu pipe
 
 ## Cakupan Snapshot Terverifikasi
 
-Seluruh angka di bawah diambil langsung dari `docs/data/manifest.json`, `docs/data/overview.json`, `docs/data/cross_country.json`, dan `docs/data/validation_retail.json` (dibangun `2027-01-01T01:19:32Z`, `pipeline_run_id: local-20270101T011932Z`, `target_action_year: 2027`, `partial_refresh: true`):
+Seluruh angka di bawah diambil langsung dari `docs/data/manifest.json`, `docs/data/overview.json`, `docs/data/cross_country.json`, dan `docs/data/validation_retail.json` (dibangun `2027-01-01T15:54:57Z`, `pipeline_run_id: local-20270101T155457Z`, `target_action_year: 2027`, `partial_refresh: true`):
 
 - **Ruang lingkup:** `11` negara ASEAN (`6` Tier 1: `ID, MY, SG, TH, VN, PH`; `5` Tier 2: `BN, KH, LA, MM, TL`) × `16` sektor = **`176` seri**.
-- **Google Trends (`status: partial`):** **`128 / 176`** seri mingguan nyata tersimpan (`8 / 11` negara lengkap `16 / 16` sektor; ukuran maksimum `77,0 KB` gzipped per file negara, jauh di bawah batas `250 KB`). Kategori `baby_kids_parenting` dipindahkan ke kategori resmi `1132` (`Family`) setelah `cat=58`, `1374`, dan `115` mengembalikan `timelineData` kosong. Sisa `3` negara Tier 2 (`LA, MM, TL`, `48` seri) siap ditarik pada *cursor sweep* berikutnya.
-- **Kelayakan *Quality Gate*:** **`90`** `full_analytics`, **`37`** `seasonal_only`, **`49`** `macro_only_sparse` (`66,67%` cakupan analitik penuh Tier 1; `32` seri Tier 2 terbuka pada `BN` dan `KH`).
-- **World Bank WDI (`status: ok`):** **`281`** observasi non-kosong (`2019–2026`, 11 negara × 4 indikator).
+- **Google Trends (`status: partial`):** **`168 / 176` (`95,45%`)** seri mingguan nyata tersimpan (`10 / 11` negara lengkap `16 / 16` sektor, ditambah `TL` `8 / 16` sebelum *circuit breaker* berhenti rapi pada HTTP `429` di `TL/baby_kids_parenting`; ukuran maksimum `78,6 KB` gzipped per file negara, jauh di bawah batas `250 KB`). Kategori `baby_kids_parenting` memakai kategori resmi `1132` (`Family`) setelah `cat=58`, `1374`, dan `115` mengembalikan `timelineData` kosong.
+- **Kelayakan *Quality Gate*:** **`127`** `full_analytics`, **`40`** `seasonal_only`, **`9`** `macro_only_sparse` (`66,67%` cakupan analitik penuh Tier 1; `72` seri Tier 2 terbuka pada `BN, KH, LA, MM, TL`).
+- **World Bank WDI (`status: ok`):** **`451`** observasi non-kosong (`2015–2027`, 11 negara × 4 indikator; konsumsi rumah tangga `LA` terisi tahun `2016`, sedangkan `MM` memang belum memiliki rilis resmi `NE.CON.PRVT.CD` di WDI).
 - **UN Comtrade v1 (`status: ok`):** **`12 / 12`** sektor barang/proksi terisi (`9` `merchandise_direct`, `3` `proxy_only`; `4` sektor jasa ditandai `not_applicable`), selesai dalam `8` panggilan API dengan `0` error.
-- **Jendela Aksi Terdekat (`overview.json`):** `5` jendela `launch_prep` dimulai dalam 90 hari ke depan; `0` seri sedang menyalakan sinyal lonjakan EWMA 4 minggu terakhir.
+- **Jendela Aksi Terdekat (`overview.json`):** `7` jendela `launch_prep` dimulai dalam 90 hari ke depan; `2` seri sedang menyalakan sinyal lonjakan EWMA 4 minggu terakhir.
 
 ### Cakupan per Negara & Validasi Ritel
 
@@ -53,32 +53,32 @@ Seluruh angka di bawah diambil langsung dari `docs/data/manifest.json`, `docs/da
 | `PH` | 1 | 16 / 16 | 9 | 7 | 0 | 72,3 KB | `unavailable_price_only` (PSA GRPI dikecualikan) |
 | `BN` | 2 | 16 / 16 | 13 | 3 | 0 | 75,0 KB | `unavailable` |
 | `KH` | 2 | 16 / 16 | 13 | 3 | 0 | 75,2 KB | `unavailable` |
-| `LA` | 2 | 0 / 16 | 0 | 0 | 16 | 1,1 KB | `unavailable` |
-| `MM` | 2 | 0 / 16 | 0 | 0 | 16 | 1,1 KB | `unavailable` |
-| `TL` | 2 | 0 / 16 | 0 | 0 | 16 | 1,1 KB | `unavailable` |
+| `LA` | 2 | 16 / 16 | 15 | 1 | 0 | 78,6 KB | `unavailable` |
+| `MM` | 2 | 16 / 16 | 15 | 1 | 0 | 75,4 KB | `unavailable` |
+| `TL` | 2 | 8 / 16 | 7 | 1 | 8 | 41,0 KB | `unavailable` |
 
 > Pada `SG`, seluruh `16` seri yang berhasil ditarik tetap diuji secara adil: `SG/health_wellness_pharma` gagal gate kuantitatif (`low_iqr`) sehingga turun ke `macro_only_sparse`, dan `12` seri masuk `seasonal_only`.
 
 ### Distribusi Rezim (`overview.json`)
 
-- **Tier 1 (`96` seri):** `stable`: `30` · `seasonal_only_unclassified`: `31` · `hype_volatile`: `17` · `strong_seasonal`: `15` · `structural_growth`: `2` · `insufficient_data`: `1`.
-- **Tier 2 (`80` seri):** `stable`: `19` · `seasonal_only_unclassified`: `6` · `hype_volatile`: `4` · `strong_seasonal`: `2` · `structural_growth`: `1` · `insufficient_data`: `48`.
+- **Tier 1 (`96` seri):** `seasonal_only_unclassified`: `31` · `stable`: `30` · `hype_volatile`: `17` · `strong_seasonal`: `15` · `structural_growth`: `2` · `insufficient_data`: `1`.
+- **Tier 2 (`80` seri):** `stable`: `33` · `hype_volatile`: `17` · `seasonal_only_unclassified`: `9` · `structural_growth`: `9` · `strong_seasonal`: `4` · `insufficient_data`: `8`.
 
 ---
 
 ## Metodologi Statistika & Hasil Terverifikasi
 
-Mesin statistika (`stats/`, versi `1.0.0`) berjalan di Python 3.12 memakai `numpy`, `pandas`, `scipy`, `statsmodels`, dan `scikit-learn` (mendukung eksekusi proyeksi *multi-core* via `ProcessPoolExecutor`):
+Mesin statistika (`stats/`, versi `1.0.0`) berjalan di Python 3.12 memakai `numpy`, `pandas`, `scipy`, `statsmodels`, dan `scikit-learn` (eksekusi *multi-core* `ProcessPoolExecutor` menyelesaikan `127` proyeksi dalam `217,71` detik pada 8 worker):
 
 1. **Prapemrosesan & Quality Gate:** Memetakan `"<1"` ke `0,5` dan `"0"` ke `0,0`, mempertahankan minggu kabisat `W53`, menghindari *winsorization* buta, serta memodelkan seri pada skala `log1p(Y)` agar koefisien hari raya mudah diterjemahkan ke persentase angkatan. Ambang gate identik untuk Tier 1 maupun Tier 2.
 2. **Dekomposisi:** *Iterative robust backfitting* (`STL(period=52, seasonal=13, trend=89, low_pass=53, robust=True)` + `HuberRegressor` pada harmonik Fourier `K=4` dan regresor hari raya spesifik negara). Identitas `observed ≈ trend + seasonal + holiday + residual` dijaga di bawah `1e-8` dan diverifikasi oleh CI.
 3. **Klasifikasi Rezim:** Aturan prioritas deterministik berbasis Modified Mann-Kendall (Hamed-Rao), kemiringan tahunan Theil-Sen, rasio kekuatan varians (`F_T`, `F_{S+H}`), Modified Z-score berbasis MAD, dan Robust EWMA (`λ = 0,25`).
 4. **3 Jendela Aksi Dinamis:** Proyeksi 52 minggu ke depan mengikuti pergeseran aktual tanggal hari raya (`peak_surge`, `launch_prep` 4–8 minggu sebelumnya, `cooldown_validation`), dengan deteksi puncak ganda hingga 2 puncak atau `evergreen_no_distinct_peak` jika permintaan datar.
 5. **Clustering & Lead-Lag Lintas Negara:**
-   - **Ward hierarchical clustering** pada profil musiman + hari raya terstandar (`cluster_status: "ok"`, `k = 3`, `silhouette_score = 0,4246` `moderate`, `bootstrap_ari_mean = 0,6385` `moderate`). Hasil empiris mengelompokkan blok hari raya ASEAN secara alami: **`[BN, ID, MY]`** (Ramadan/Idul Fitri, `ID–MY r = 0,9002`, `ID–BN r = 0,8123`), **`[KH, TH]`** (Songkran/Tahun Baru Khmer, `KH–TH r = 0,9037`), dan **`[PH, SG, VN]`** (Imlek/Tết & Ber Months, `PH–SG r = 0,6215`, `SG–VN r = 0,4426`).
-   - **Lead-lag CCF pre-whitened AR(p) vs `ID`:** `71` pasangan memenuhi syarat, `1.207` hipotesis diuji dengan koreksi global Benjamini-Hochberg FDR (`q = 0,05`, `|CCF| >= 0,15`), menghasilkan `33` entri signifikan FDR. Seluruh output menyertakan `interpretation_guardrail: "statistical_lead_lag_not_causality"`.
+   - **Ward hierarchical clustering** pada profil musiman + hari raya terstandar di seluruh **11 negara ASEAN** (`cluster_status: "ok"`, `k = 3`, `silhouette_score = 0,3889` `moderate`, **`bootstrap_ari_mean = 0,7497` `stable`**). Pengelompokan tanpa supervisi membentuk tiga blok budaya-hari raya ASEAN secara alami: **`[BN, ID, MY]`** (Ramadan/Idul Fitri), **`[KH, LA, MM, TH]`** (Songkran/Tahun Baru Theravada), dan **`[PH, SG, TL, VN]`** (Imlek/Tết & Ber Months/Natal).
+   - **Lead-lag CCF pre-whitened AR(p) vs `ID`:** `105` pasangan memenuhi syarat, `1.785` hipotesis diuji dengan koreksi global Benjamini-Hochberg FDR (`q = 0,05`, `|CCF| >= 0,15`), menghasilkan `36` entri signifikan FDR. Seluruh output menyertakan `interpretation_guardrail: "statistical_lead_lag_not_causality"`.
 6. **Proyeksi 26 Minggu & Kalibrasi Conformal:** *Rolling-origin CV* bebas bocor membandingkan `dhr_ridge_holiday`, `holiday_theta`, dan `arimax_fourier_holiday` terhadap `seasonal_naive` (`beat_baseline` hanya `true` jika `MASE_26w < 1,0` dan `RelMAE_26w < 0,98`), dilengkapi pita Conformal Prediction per *bucket* horizon (`h1_4`, `h5_13`, `h14_26`).
-   - Hasil pada `90` seri `full_analytics`: **`forecast_beat_baseline_rate: 0,7778`** (77,78%), **`global_conformal_coverage_80: 0,8089`** (80,89%), **`global_conformal_coverage_95: 0,9604`** (96,04%).
+   - Hasil pada `127` seri `full_analytics`: **`forecast_beat_baseline_rate: 0,8031`** (80,31%), **`global_conformal_coverage_80: 0,8084`** (80,84%), **`global_conformal_coverage_95: 0,9597`** (95,97%).
 
 ---
 

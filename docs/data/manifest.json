@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2027-01-01T01:19:32Z",
-  "pipeline_run_id": "local-20270101T011932Z",
+  "generated_at_utc": "2027-01-01T15:54:57Z",
+  "pipeline_run_id": "local-20270101T155457Z",
   "target_action_year": 2027,
   "partial_refresh": true,
   "counts": {
@@ -12,23 +12,23 @@
     "total_series": 176
   },
   "stats_summary": {
-    "full_analytics_count": 90,
-    "seasonal_only_count": 37,
-    "macro_only_sparse_count": 49,
-    "forecast_beat_baseline_rate": 0.7778,
-    "global_conformal_coverage_80": 0.8089,
-    "global_conformal_coverage_95": 0.9604,
+    "full_analytics_count": 127,
+    "seasonal_only_count": 40,
+    "macro_only_sparse_count": 9,
+    "forecast_beat_baseline_rate": 0.8031,
+    "global_conformal_coverage_80": 0.8084,
+    "global_conformal_coverage_95": 0.9597,
     "stats_engine_version": "1.0.0"
   },
   "sources": {
     "trends": {
-      "last_success_utc": "2027-01-01T11:03:40Z",
+      "last_success_utc": "2027-01-01T15:53:35Z",
       "stale_flag": false,
       "status": "partial",
-      "fetched_series_count": 128
+      "fetched_series_count": 168
     },
     "world_bank": {
-      "last_success_utc": "2026-12-31T15:06:42Z",
+      "last_success_utc": "2027-01-01T15:50:22Z",
       "stale_flag": false,
       "status": "ok"
     },
@@ -43,7 +43,7 @@
       "status": "ok"
     },
     "holidays": {
-      "last_success_utc": "2027-01-01T01:19:32Z",
+      "last_success_utc": "2027-01-01T15:54:57Z",
       "stale_flag": false,
       "status": "ok"
     }
@@ -108,23 +108,23 @@
     "LA": {
       "tier": 2,
       "file": "data/countries/la.json",
-      "fresh_series_count": 0,
-      "stale_series_count": 16,
-      "oldest_fetch_utc": null
+      "fresh_series_count": 16,
+      "stale_series_count": 0,
+      "oldest_fetch_utc": "2027-01-01T15:49:51Z"
     },
     "MM": {
       "tier": 2,
       "file": "data/countries/mm.json",
-      "fresh_series_count": 0,
-      "stale_series_count": 16,
-      "oldest_fetch_utc": null
+      "fresh_series_count": 16,
+      "stale_series_count": 0,
+      "oldest_fetch_utc": "2027-01-01T15:51:25Z"
     },
     "TL": {
       "tier": 2,
       "file": "data/countries/tl.json",
-      "fresh_series_count": 0,
-      "stale_series_count": 16,
-      "oldest_fetch_utc": null
+      "fresh_series_count": 8,
+      "stale_series_count": 8,
+      "oldest_fetch_utc": "2027-01-01T15:53:02Z"
     }
   }
 }

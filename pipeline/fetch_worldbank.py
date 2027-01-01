@@ -33,7 +33,7 @@ def fetch_worldbank(*, root: Path = ROOT, timeout_s: float = 30.0) -> dict[str, 
     country_param = ";".join(iso3_list)
 
     current_year = datetime.now(timezone.utc).year
-    start_year = current_year - 7
+    start_year = current_year - 12
     date_range = f"{start_year}:{current_year}"
 
     panel: dict[str, dict[str, list[dict[str, Any]]]] = {c["iso2"]: {k: [] for k in INDICATORS} for c in countries_cfg}

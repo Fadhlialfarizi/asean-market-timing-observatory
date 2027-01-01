@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2027-01-01T01:19:32Z",
+  "generated_at_utc": "2027-01-01T15:54:57Z",
   "disclaimer_version": "1.0.0",
   "headline_kpis": {
-    "active_surges_count": 0,
-    "upcoming_prep_windows_count": 5,
+    "active_surges_count": 2,
+    "upcoming_prep_windows_count": 7,
     "tier1_coverage_pct": 66.67,
-    "tier2_unlocked_series": 32
+    "tier2_unlocked_series": 72
   },
   "regime_distribution": {
     "tier1": {
@@ -17,12 +17,12 @@
       "structural_growth": 2
     },
     "tier2": {
-      "stable": 19,
-      "seasonal_only_unclassified": 6,
-      "strong_seasonal": 2,
-      "hype_volatile": 4,
-      "structural_growth": 1,
-      "insufficient_data": 48
+      "stable": 33,
+      "seasonal_only_unclassified": 9,
+      "strong_seasonal": 4,
+      "hype_volatile": 17,
+      "structural_growth": 9,
+      "insufficient_data": 8
     }
   },
   "top_upcoming_windows": [
@@ -60,6 +60,17 @@
       "market_regime": "seasonal_only_unclassified"
     },
     {
+      "iso2": "MM",
+      "sector_id": "travel_hospitality",
+      "window_type": "launch_prep",
+      "date_start": "2026-12-14",
+      "date_end": "2027-01-17",
+      "iso_week_start": "2026-W51",
+      "iso_week_end": "2027-W02",
+      "window_confidence_score": 0.1891,
+      "market_regime": "hype_volatile"
+    },
+    {
       "iso2": "ID",
       "sector_id": "fashion_apparel",
       "window_type": "launch_prep",
@@ -91,6 +102,28 @@
       "iso_week_end": "2027-W04",
       "window_confidence_score": 0.283,
       "market_regime": "seasonal_only_unclassified"
+    },
+    {
+      "iso2": "LA",
+      "sector_id": "pet_care",
+      "window_type": "peak_surge",
+      "date_start": "2026-12-28",
+      "date_end": "2027-01-31",
+      "iso_week_start": "2026-W53",
+      "iso_week_end": "2027-W04",
+      "window_confidence_score": 0.2456,
+      "market_regime": "structural_growth"
+    },
+    {
+      "iso2": "LA",
+      "sector_id": "fitness_sports",
+      "window_type": "peak_surge",
+      "date_start": "2026-12-28",
+      "date_end": "2027-02-14",
+      "iso_week_start": "2026-W53",
+      "iso_week_end": "2027-W06",
+      "window_confidence_score": 0.1914,
+      "market_regime": "hype_volatile"
     },
     {
       "iso2": "SG",
@@ -148,6 +181,17 @@
       "market_regime": "strong_seasonal"
     },
     {
+      "iso2": "TL",
+      "sector_id": "travel_hospitality",
+      "window_type": "launch_prep",
+      "date_start": "2027-01-18",
+      "date_end": "2027-02-21",
+      "iso_week_start": "2027-W03",
+      "iso_week_end": "2027-W07",
+      "window_confidence_score": 0.2416,
+      "market_regime": "structural_growth"
+    },
+    {
       "iso2": "TH",
       "sector_id": "finance_fintech",
       "window_type": "peak_surge",
@@ -170,6 +214,17 @@
       "market_regime": "hype_volatile"
     },
     {
+      "iso2": "TL",
+      "sector_id": "health_wellness_pharma",
+      "window_type": "launch_prep",
+      "date_start": "2027-02-01",
+      "date_end": "2027-03-07",
+      "iso_week_start": "2027-W05",
+      "iso_week_end": "2027-W09",
+      "window_confidence_score": 0.4336,
+      "market_regime": "hype_volatile"
+    },
+    {
       "iso2": "SG",
       "sector_id": "gaming_toys_hobbies",
       "window_type": "peak_surge",
@@ -179,6 +234,17 @@
       "iso_week_end": "2027-W06",
       "window_confidence_score": 0.4047,
       "market_regime": "seasonal_only_unclassified"
+    },
+    {
+      "iso2": "MM",
+      "sector_id": "travel_hospitality",
+      "window_type": "peak_surge",
+      "date_start": "2027-02-08",
+      "date_end": "2027-03-14",
+      "iso_week_start": "2027-W06",
+      "iso_week_end": "2027-W10",
+      "window_confidence_score": 0.1891,
+      "market_regime": "hype_volatile"
     },
     {
       "iso2": "ID",
@@ -223,72 +289,6 @@
       "iso_week_end": "2027-W11",
       "window_confidence_score": 0.3256,
       "market_regime": "seasonal_only_unclassified"
-    },
-    {
-      "iso2": "MY",
-      "sector_id": "finance_fintech",
-      "window_type": "peak_surge",
-      "date_start": "2027-03-08",
-      "date_end": "2027-04-11",
-      "iso_week_start": "2027-W10",
-      "iso_week_end": "2027-W14",
-      "window_confidence_score": 0.2313,
-      "market_regime": "stable"
-    },
-    {
-      "iso2": "MY",
-      "sector_id": "education_edtech",
-      "window_type": "peak_surge",
-      "date_start": "2027-03-15",
-      "date_end": "2027-04-18",
-      "iso_week_start": "2027-W11",
-      "iso_week_end": "2027-W15",
-      "window_confidence_score": 0.3557,
-      "market_regime": "strong_seasonal"
-    },
-    {
-      "iso2": "TH",
-      "sector_id": "education_edtech",
-      "window_type": "launch_prep",
-      "date_start": "2027-03-22",
-      "date_end": "2027-04-25",
-      "iso_week_start": "2027-W12",
-      "iso_week_end": "2027-W16",
-      "window_confidence_score": 0.4819,
-      "market_regime": "strong_seasonal"
-    },
-    {
-      "iso2": "VN",
-      "sector_id": "home_living",
-      "window_type": "launch_prep",
-      "date_start": "2027-03-29",
-      "date_end": "2027-05-02",
-      "iso_week_start": "2027-W13",
-      "iso_week_end": "2027-W17",
-      "window_confidence_score": 0.3192,
-      "market_regime": "stable"
-    },
-    {
-      "iso2": "VN",
-      "sector_id": "fashion_apparel",
-      "window_type": "launch_prep",
-      "date_start": "2027-04-05",
-      "date_end": "2027-05-09",
-      "iso_week_start": "2027-W14",
-      "iso_week_end": "2027-W18",
-      "window_confidence_score": 0.1903,
-      "market_regime": "hype_volatile"
-    },
-    {
-      "iso2": "VN",
-      "sector_id": "fitness_sports",
-      "window_type": "launch_prep",
-      "date_start": "2027-04-05",
-      "date_end": "2027-05-09",
-      "iso_week_start": "2027-W14",
-      "iso_week_end": "2027-W18",
-      "window_confidence_score": 0.1862,
-      "market_regime": "hype_volatile"
     }
   ]
 }

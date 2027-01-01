@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2027-01-01T11:03:40Z",
+  "updated_at_utc": "2027-01-01T15:54:42Z",
   "series": {
     "ID:tech_electronics": {
       "last_fetched_at": "2027-01-01T01:08:47Z",
@@ -1027,6 +1027,344 @@
       "fetch_status": "ok",
       "consecutive_failures": 0,
       "n_points": 262
+    },
+    "LA:tech_electronics": {
+      "last_fetched_at": "2027-01-01T15:49:51Z",
+      "last_attempt_at": "2027-01-01T15:49:51Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:fashion_apparel": {
+      "last_fetched_at": "2027-01-01T15:49:57Z",
+      "last_attempt_at": "2027-01-01T15:49:57Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:beauty_personal_care": {
+      "last_fetched_at": "2027-01-01T15:50:02Z",
+      "last_attempt_at": "2027-01-01T15:50:02Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:food_beverage": {
+      "last_fetched_at": "2027-01-01T15:50:08Z",
+      "last_attempt_at": "2027-01-01T15:50:08Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:home_living": {
+      "last_fetched_at": "2027-01-01T15:50:12Z",
+      "last_attempt_at": "2027-01-01T15:50:12Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:health_wellness_pharma": {
+      "last_fetched_at": "2027-01-01T15:50:18Z",
+      "last_attempt_at": "2027-01-01T15:50:18Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:fitness_sports": {
+      "last_fetched_at": "2027-01-01T15:50:22Z",
+      "last_attempt_at": "2027-01-01T15:50:22Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:travel_hospitality": {
+      "last_fetched_at": "2027-01-01T15:50:28Z",
+      "last_attempt_at": "2027-01-01T15:50:28Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:baby_kids_parenting": {
+      "last_fetched_at": "2027-01-01T15:50:32Z",
+      "last_attempt_at": "2027-01-01T15:50:32Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:automotive_mobility": {
+      "last_fetched_at": "2027-01-01T15:50:38Z",
+      "last_attempt_at": "2027-01-01T15:50:38Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:gaming_toys_hobbies": {
+      "last_fetched_at": "2027-01-01T15:50:43Z",
+      "last_attempt_at": "2027-01-01T15:50:43Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:education_edtech": {
+      "last_fetched_at": "2027-01-01T15:50:48Z",
+      "last_attempt_at": "2027-01-01T15:50:48Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:pet_care": {
+      "last_fetched_at": "2027-01-01T15:50:53Z",
+      "last_attempt_at": "2027-01-01T15:50:53Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:finance_fintech": {
+      "last_fetched_at": "2027-01-01T15:50:59Z",
+      "last_attempt_at": "2027-01-01T15:50:59Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:real_estate_property": {
+      "last_fetched_at": "2027-01-01T15:51:02Z",
+      "last_attempt_at": "2027-01-01T15:51:02Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "LA:b2b_office_packaging_logistics": {
+      "last_fetched_at": "2027-01-01T15:51:08Z",
+      "last_attempt_at": "2027-01-01T15:51:08Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:tech_electronics": {
+      "last_fetched_at": "2027-01-01T15:51:25Z",
+      "last_attempt_at": "2027-01-01T15:51:25Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:fashion_apparel": {
+      "last_fetched_at": "2027-01-01T15:51:31Z",
+      "last_attempt_at": "2027-01-01T15:51:31Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:beauty_personal_care": {
+      "last_fetched_at": "2027-01-01T15:51:36Z",
+      "last_attempt_at": "2027-01-01T15:51:36Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:food_beverage": {
+      "last_fetched_at": "2027-01-01T15:51:40Z",
+      "last_attempt_at": "2027-01-01T15:51:40Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:home_living": {
+      "last_fetched_at": "2027-01-01T15:51:44Z",
+      "last_attempt_at": "2027-01-01T15:51:44Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:health_wellness_pharma": {
+      "last_fetched_at": "2027-01-01T15:51:50Z",
+      "last_attempt_at": "2027-01-01T15:51:50Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:fitness_sports": {
+      "last_fetched_at": "2027-01-01T15:51:55Z",
+      "last_attempt_at": "2027-01-01T15:51:55Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:travel_hospitality": {
+      "last_fetched_at": "2027-01-01T15:52:00Z",
+      "last_attempt_at": "2027-01-01T15:52:00Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:baby_kids_parenting": {
+      "last_fetched_at": "2027-01-01T15:52:04Z",
+      "last_attempt_at": "2027-01-01T15:52:04Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:automotive_mobility": {
+      "last_fetched_at": "2027-01-01T15:52:09Z",
+      "last_attempt_at": "2027-01-01T15:52:09Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:gaming_toys_hobbies": {
+      "last_fetched_at": "2027-01-01T15:52:15Z",
+      "last_attempt_at": "2027-01-01T15:52:15Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:education_edtech": {
+      "last_fetched_at": "2027-01-01T15:52:21Z",
+      "last_attempt_at": "2027-01-01T15:52:21Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:pet_care": {
+      "last_fetched_at": "2027-01-01T15:52:26Z",
+      "last_attempt_at": "2027-01-01T15:52:26Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:finance_fintech": {
+      "last_fetched_at": "2027-01-01T15:52:32Z",
+      "last_attempt_at": "2027-01-01T15:52:32Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:real_estate_property": {
+      "last_fetched_at": "2027-01-01T15:52:36Z",
+      "last_attempt_at": "2027-01-01T15:52:36Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "MM:b2b_office_packaging_logistics": {
+      "last_fetched_at": "2027-01-01T15:52:42Z",
+      "last_attempt_at": "2027-01-01T15:52:42Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "TL:tech_electronics": {
+      "last_fetched_at": "2027-01-01T15:53:02Z",
+      "last_attempt_at": "2027-01-01T15:53:02Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "TL:fashion_apparel": {
+      "last_fetched_at": "2027-01-01T15:53:06Z",
+      "last_attempt_at": "2027-01-01T15:53:06Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "TL:beauty_personal_care": {
+      "last_fetched_at": "2027-01-01T15:53:11Z",
+      "last_attempt_at": "2027-01-01T15:53:11Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "TL:food_beverage": {
+      "last_fetched_at": "2027-01-01T15:53:16Z",
+      "last_attempt_at": "2027-01-01T15:53:16Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "TL:home_living": {
+      "last_fetched_at": "2027-01-01T15:53:22Z",
+      "last_attempt_at": "2027-01-01T15:53:22Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "TL:health_wellness_pharma": {
+      "last_fetched_at": "2027-01-01T15:53:27Z",
+      "last_attempt_at": "2027-01-01T15:53:27Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "TL:fitness_sports": {
+      "last_fetched_at": "2027-01-01T15:53:30Z",
+      "last_attempt_at": "2027-01-01T15:53:30Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "TL:travel_hospitality": {
+      "last_fetched_at": "2027-01-01T15:53:35Z",
+      "last_attempt_at": "2027-01-01T15:53:35Z",
+      "data_through_date": "2026-12-20",
+      "fetch_status": "ok",
+      "consecutive_failures": 0,
+      "n_points": 262
+    },
+    "TL:baby_kids_parenting": {
+      "last_fetched_at": null,
+      "last_attempt_at": "2027-01-01T15:54:22Z",
+      "data_through_date": null,
+      "fetch_status": "rate_limited",
+      "last_error": "HTTP 429 on /trends/api/explore",
+      "consecutive_failures": 1,
+      "n_points": 0
+    },
+    "TL:automotive_mobility": {
+      "last_fetched_at": null,
+      "last_attempt_at": "2027-01-01T15:54:42Z",
+      "data_through_date": null,
+      "fetch_status": "rate_limited",
+      "last_error": "HTTP 429 on /trends/api/explore",
+      "consecutive_failures": 1,
+      "n_points": 0
     }
   }
 }
