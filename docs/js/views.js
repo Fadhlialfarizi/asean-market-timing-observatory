@@ -179,14 +179,32 @@ export function renderOverviewTab(container, state) {
 
   const deckHtml = `${deckCopyHtml(0)}${deckCopyHtml(1)}${deckCopyHtml(2)}`;
 
+  const ctaExploreLabel = t('nav.ctaExplore', null, 'Jelajahi');
+  const ctaCrossLabel = t('nav.crossCountry', null, 'Lintas Negara');
+
   container.innerHTML = `
     <div class="overview-stage">
       <section class="editorial-hero">
         <h1 class="editorial-hero-title">
-          <span class="g">${esc(t('overview.heroLine1Muted', null, 'Ritme pasar'))}</span>
+          ${esc(t('overview.heroLine1Muted', null, 'Ritme pasar'))}
           <span class="hero-chip"><img src="./assets/photos/harbour-chip.webp" alt="${esc(t('overview.photoAltHarbour', null, 'Southeast Asian harbour at dawn'))}" loading="eager" decoding="async"></span>
           ${esc(t('overview.heroLine1Ink', null, 'ASEAN'))}
         </h1>
+        <p class="editorial-hero-sub">${esc(t('brand.subtitle'))}</p>
+        <div class="hero-cta-row">
+          <button type="button" class="hero-pill-cta" data-action="go-explorer">
+            <span class="pill-cta-mask">
+              <span class="pill-cta-track">
+                <span>${esc(ctaExploreLabel)}</span>
+                <span aria-hidden="true">${esc(ctaExploreLabel)}</span>
+              </span>
+            </span>
+            <span class="pill-cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+            </span>
+          </button>
+          <button type="button" class="hero-ghost-cta" data-action="go-cross-country">${esc(ctaCrossLabel)}</button>
+        </div>
       </section>
 
       <section class="photo-wheel" aria-label="${esc(t('overview.quickJumpTitle'))}">

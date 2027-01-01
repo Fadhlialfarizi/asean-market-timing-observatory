@@ -33,6 +33,7 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: background-color 260ms var(--ease-out), color 220ms var(--ease-out);
 }
 
 img,
@@ -133,7 +134,7 @@ a:hover {
   padding-inline: clamp(14px, 1.8vw, 26px);
 }
 
-/* --- 3. Single-Row Floating Tidewell Topbar --- */
+/* --- 3. Tidy Header: Logo Mark Left, Nav + Controls Right --- */
 .topbar {
   position: sticky;
   top: 0;
@@ -142,28 +143,30 @@ a:hover {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
-  transition: border-color var(--dur-base) var(--ease-standard);
+  transition: border-color var(--dur-base) var(--ease-standard),
+              background-color 260ms var(--ease-out);
 }
 
 .topbar-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "brand controls"
-    "nav nav";
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   column-gap: var(--space-3);
   row-gap: var(--space-1);
   padding-block: var(--space-2);
 }
 
 .topbar-brand {
-  grid-area: brand;
   min-width: 0;
+  flex-shrink: 0;
+}
+
+.topbar-right {
+  display: contents;
 }
 
 .topbar-controls {
-  grid-area: controls;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -171,7 +174,8 @@ a:hover {
 }
 
 .tab-nav {
-  grid-area: nav;
+  order: 3;
+  flex: 1 0 100%;
   min-width: 0;
 }
 
@@ -192,20 +196,32 @@ a:hover {
   display: none;
 }
 
-/* Single-Row Floating Header on Desktop (>= 1024px) */
-@media (min-width: 1024px) {
+/* Single-Row Tidy Header on Desktop (>= 960px): Logo Left, Menu + Controls Right */
+@media (min-width: 960px) {
   .topbar-inner {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "brand nav controls";
+    flex-wrap: nowrap;
     min-height: var(--topbar-height);
     column-gap: var(--space-5);
     row-gap: 0;
-    padding-block: var(--space-2);
+    padding-block: 6px;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .tab-nav {
+    order: 0;
+    flex: 0 1 auto;
   }
 
   .tab-nav-inner {
-    justify-content: center;
-    gap: var(--space-2);
+    justify-content: flex-end;
+    gap: var(--space-1);
   }
 }
 
@@ -404,7 +420,7 @@ a:hover {
   scrollbar-width: none;
   scroll-behavior: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 36px 0 54px;
+  padding: 28px 0 36px;
   cursor: grab;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
@@ -420,8 +436,8 @@ a:hover {
 
 @media (min-width: 768px) {
   .photo-wheel-track {
-    gap: clamp(18px, 1.8vw, 28px);
-    padding: 48px 0 72px;
+    gap: clamp(18px, 1.8vw, 26px);
+    padding: 36px 0 42px;
   }
 }
 

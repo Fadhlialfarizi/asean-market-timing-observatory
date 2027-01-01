@@ -9,9 +9,14 @@
   <title>ASEAN Market Timing Observatory</title>
   <script>
     try {
-      if (window.self !== window.top) document.documentElement.classList.add('is-embedded');
+      var isEmb = window.self !== window.top;
+      if (isEmb) document.documentElement.classList.add('is-embedded');
+      var redMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = window.sessionStorage.getItem('amto.preloaderSeen') === '1'; } catch (_) {}
+      if (isEmb || redMotion || seen) document.documentElement.classList.add('preloader-skip');
     } catch (_) {
-      document.documentElement.classList.add('is-embedded');
+      document.documentElement.classList.add('is-embedded', 'preloader-skip');
     }
   </script>
   <link rel="stylesheet" href="./css/tokens.css">
@@ -19,6 +24,12 @@
   <link rel="stylesheet" href="./css/components.css">
 </head>
 <body>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-frame">
+      <img id="preloader-img" src="./assets/photos/harbour-chip.webp" alt="" decoding="sync" loading="eager">
+    </div>
+  </div>
+
   <a class="skip-link" href="#main-content" id="skip-link">Lewati ke konten utama</a>
 
   <div class="app-shell">
@@ -26,61 +37,58 @@
       <div class="container topbar-inner">
         <div class="topbar-brand">
           <a class="brand-lockup" href="#overview" id="brand-home" aria-label="ASEAN Timing">
-            <svg class="brand-logo-svg" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="12.5" r="7.5" fill="currentColor"></circle>
-              <path d="M6 27c6-5 13-5 18 0s12 5 18 0v5.5c-6 5-13 5-18 0S12 27.5 6 32.5z" fill="currentColor"></path>
-              <path d="M10 38.5c5-3.4 10-3.4 14 0s9 3.4 14 0" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"></path>
-            </svg>
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <circle cx="12" cy="7.5" r="3.2" fill="currentColor"></circle>
+                <path d="M4.5 14.5c2.6-2.2 5-2.2 7.5 0s4.9 2.2 7.5 0v2.4c-2.6 2.2-5 2.2-7.5 0s-4.9-2.2-7.5 0z" fill="currentColor"></path>
+              </svg>
+            </span>
             <span class="brand-title" id="brand-title">ASEAN Timing</span>
           </a>
         </div>
 
-        <nav class="tab-nav" id="tab-nav" aria-label="Navigasi observatorium">
-          <div class="tab-nav-inner" role="tablist" id="tablist">
-            <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
-            <button class="tab-btn" type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">
-              <span class="tab-btn-label" id="tab-label-overview">Ringkasan</span>
-            </button>
-            <button class="tab-btn" type="button" role="tab" id="tab-explorer" data-tab="explorer" aria-controls="panel-explorer" aria-selected="false" tabindex="-1">
-              <span class="tab-btn-label" id="tab-label-explorer">Eksplorator</span>
-            </button>
-            <button class="tab-btn" type="button" role="tab" id="tab-crossCountry" data-tab="crossCountry" aria-controls="panel-crossCountry" aria-selected="false" tabindex="-1">
-              <span class="tab-btn-label" id="tab-label-crossCountry">Lintas Negara</span>
-            </button>
-            <button class="tab-btn" type="button" role="tab" id="tab-tradeMacro" data-tab="tradeMacro" aria-controls="panel-tradeMacro" aria-selected="false" tabindex="-1">
-              <span class="tab-btn-label" id="tab-label-tradeMacro">Makro &amp; Ekspor</span>
-            </button>
-            <button class="tab-btn" type="button" role="tab" id="tab-methodology" data-tab="methodology" aria-controls="panel-methodology" aria-selected="false" tabindex="-1">
-              <span class="tab-btn-label" id="tab-label-methodology">Metodologi</span>
+        <div class="topbar-right">
+          <nav class="tab-nav" id="tab-nav" aria-label="Navigasi observatorium">
+            <div class="tab-nav-inner" role="tablist" id="tablist">
+              <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+              <button class="tab-btn" type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">
+                <span class="tab-btn-label" id="tab-label-overview">Ringkasan</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" id="tab-explorer" data-tab="explorer" aria-controls="panel-explorer" aria-selected="false" tabindex="-1">
+                <span class="tab-btn-label" id="tab-label-explorer">Eksplorator</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" id="tab-crossCountry" data-tab="crossCountry" aria-controls="panel-crossCountry" aria-selected="false" tabindex="-1">
+                <span class="tab-btn-label" id="tab-label-crossCountry">Lintas Negara</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" id="tab-tradeMacro" data-tab="tradeMacro" aria-controls="panel-tradeMacro" aria-selected="false" tabindex="-1">
+                <span class="tab-btn-label" id="tab-label-tradeMacro">Makro &amp; Ekspor</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" id="tab-methodology" data-tab="methodology" aria-controls="panel-methodology" aria-selected="false" tabindex="-1">
+                <span class="tab-btn-label" id="tab-label-methodology">Metodologi</span>
+              </button>
+            </div>
+          </nav>
+
+          <div class="topbar-controls">
+            <label class="sr-only" for="lang-select" id="lang-label">Bahasa</label>
+            <select id="lang-select" class="lang-select" aria-label="Bahasa"></select>
+            <button
+              id="theme-toggle"
+              class="theme-toggle"
+              type="button"
+              aria-label="Ganti tema terang/gelap"
+              aria-pressed="false"
+              title="Ganti tema"
+            >
+              <svg id="theme-icon-sun" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41 1.41"></path>
+              </svg>
+              <svg id="theme-icon-moon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
             </button>
           </div>
-        </nav>
-
-        <div class="topbar-controls">
-          <label class="sr-only" for="lang-select" id="lang-label">Bahasa</label>
-          <select id="lang-select" class="lang-select" aria-label="Bahasa"></select>
-          <button
-            id="theme-toggle"
-            class="theme-toggle"
-            type="button"
-            aria-label="Ganti tema terang/gelap"
-            aria-pressed="false"
-            title="Ganti tema"
-          >
-            <svg id="theme-icon-sun" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41 1.41"></path>
-            </svg>
-            <svg id="theme-icon-moon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-          </button>
-          <button id="nav-cta" class="nav-cta" type="button" data-action="go-explorer">
-            <span id="nav-cta-label">Jelajahi</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 8h10M9 4l4 4-4 4"></path>
-            </svg>
-          </button>
         </div>
       </div>
     </header>

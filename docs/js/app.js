@@ -27,6 +27,55 @@ import {
 let wheelCleanup = null;
 let lastRenderedTab = null;
 
+function runPreloader() {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) return;
+  if (document.documentElement.classList.contains('preloader-skip')) {
+    preloader.remove();
+    return;
+  }
+
+  const img = document.getElementById('preloader-img');
+  const frames = [
+    './assets/photos/harbour-chip.webp',
+    './assets/photos/sector-fashion.webp',
+    './assets/photos/sector-fb.webp',
+    './assets/photos/sector-realestate.webp',
+  ];
+
+  // Warm frame images quietly so swaps feel crisp
+  frames.forEach((src) => {
+    const p = new Image();
+    p.src = src;
+  });
+
+  let idx = 0;
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    try { window.sessionStorage.setItem('amto.preloaderSeen', '1'); } catch (_) {}
+    preloader.classList.add('is-leaving');
+    window.setTimeout(() => preloader.remove(), 620);
+  };
+
+  const intervalId = window.setInterval(() => {
+    idx += 1;
+    if (idx >= frames.length) {
+      window.clearInterval(intervalId);
+      window.setTimeout(finish, 180);
+      return;
+    }
+    if (img) img.src = frames[idx];
+  }, 210);
+
+  // Hard failsafe so preloader can never stall
+  window.setTimeout(() => {
+    window.clearInterval(intervalId);
+    finish();
+  }, 2200);
+}
+
 function populateLanguageSelect() {
   const select = document.getElementById('lang-select');
   if (!select) return;
@@ -234,9 +283,11 @@ function bindPhotoWheel(panel) {
       // Skip far off-screen cards to keep 60fps silky smooth
       if (r.right < wRect.left - 320 || r.left > wRect.right + 320) continue;
       const norm = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - center) / half));
-      const rot = norm * (isMobile ? 7.0 : 12.5);
-      const y = Math.pow(norm, 2) * (isMobile ? 18 : 34);
-      const sc = 1 - Math.abs(norm) * (isMobile ? 0.03 : 0.04);
+      const absNorm = Math.abs(norm);
+      // Stepped center-focus silhouette (Reel #9) + subtle editorial tilt
+      const sc = Math.max(0.84, 1.10 - absNorm * 0.22);
+      const y = -10 + Math.pow(norm, 2) * (isMobile ? 16 : 30);
+      const rot = norm * (isMobile ? 4.0 : 6.5);
       c.style.setProperty('--arc-rot', `${rot.toFixed(2)}deg`);
       c.style.setProperty('--arc-y', `${y.toFixed(1)}px`);
       c.style.setProperty('--arc-scale', sc.toFixed(3));
@@ -311,12 +362,19 @@ function bindPhotoWheel(panel) {
     }
   }, { passive: false, signal });
 
-  // Pointer drag-to-scroll (distinguishing click vs drag)
+  // Pointer drag-to-scroll with release velocity inertia (momentum glide)
+  let lastDragX = 0;
+  let lastDragT = 0;
+  let dragVelocity = 0;
+
   wheel.addEventListener('pointerdown', (ev) => {
     if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
     dragging = true;
     moved = false;
     startX = ev.clientX;
+    lastDragX = ev.clientX;
+    lastDragT = performance.now();
+    dragVelocity = 0;
     startScroll = wheel.scrollLeft;
     targetLeft = startScroll;
     if (inertiaRafId) {
@@ -328,6 +386,11 @@ function bindPhotoWheel(panel) {
 
   window.addEventListener('pointermove', (ev) => {
     if (!dragging) return;
+    const now = performance.now();
+    const dt = Math.max(8, now - lastDragT);
+    dragVelocity = (ev.clientX - lastDragX) / dt;
+    lastDragX = ev.clientX;
+    lastDragT = now;
     const dx = ev.clientX - startX;
     if (Math.abs(dx) > 5) moved = true;
     wheel.scrollLeft = startScroll - dx;
@@ -340,6 +403,11 @@ function bindPhotoWheel(panel) {
     if (!dragging) return;
     dragging = false;
     wheel.classList.remove('is-dragging');
+    if (moved && Math.abs(dragVelocity) > 0.08 && !prefersReduced) {
+      targetLeft = wheel.scrollLeft - dragVelocity * 190;
+      kickInertia();
+    }
+    dragVelocity = 0;
   };
   window.addEventListener('pointerup', endDrag, { signal });
   window.addEventListener('pointercancel', endDrag, { signal });
@@ -528,6 +596,8 @@ function bindEvents() {
         }
       } else if (action === 'go-explorer') {
         setActiveTab('explorer');
+      } else if (action === 'go-cross-country') {
+        setActiveTab('crossCountry');
       } else if (action === 'go-trade-sector') {
         const sec = el.getAttribute('data-sector');
         if (sec) state.tradeSector = sec;
@@ -594,6 +664,7 @@ function bindEvents() {
 
 async function init() {
   initEmbedBridge();
+  runPreloader();
   applyTheme(detectInitialTheme());
   populateLanguageSelect();
   bindEvents();

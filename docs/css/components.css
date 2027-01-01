@@ -4,14 +4,80 @@
    fanned 4-card photo deck, dark obsidian stage, collapsible tech drawers
    ========================================================================== */
 
-/* --- 1. Minimalist Tidewell Brand Lockup & Floating Controls --- */
+/* --- 0. Minimal Editorial Preloader Curtain (Reel #11) --- */
+html.preloader-skip .preloader {
+  display: none !important;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0E1015;
+  transform: translate3d(0, 0, 0);
+  transition: transform 560ms cubic-bezier(0.76, 0, 0.24, 1),
+              opacity 420ms var(--ease-out);
+  will-change: transform;
+}
+
+.preloader.is-leaving {
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+
+.preloader-frame {
+  width: clamp(104px, 14vw, 136px);
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1A1E28;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  transform: scale(1);
+  transition: transform 320ms var(--ease-out), opacity 280ms var(--ease-out);
+}
+
+.preloader.is-leaving .preloader-frame {
+  transform: scale(0.92);
+  opacity: 0.7;
+}
+
+.preloader-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- 1. Minimalist Logo Mark & Floating Controls --- */
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 10px;
   min-width: 0;
   text-decoration: none;
   color: var(--ink-primary);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--brand-primary);
+  color: var(--ink-inverse);
+  flex-shrink: 0;
+  transition: background-color 240ms var(--ease-out),
+              color 220ms var(--ease-out),
+              transform 220ms var(--ease-spring);
+}
+
+.brand-lockup:hover .brand-mark {
+  transform: rotate(-6deg) scale(1.06);
 }
 
 .brand-logo-svg {
@@ -160,31 +226,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border-radius: var(--radius-pill);
-  border: 1px solid transparent;
-  background: transparent;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
   color: var(--ink-secondary);
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease-standard),
-              background-color var(--dur-fast) var(--ease-standard),
-              transform 220ms var(--ease-spring);
+              background-color 220ms var(--ease-out),
+              border-color 220ms var(--ease-out),
+              transform 240ms var(--ease-spring);
 }
 
 .theme-toggle:hover {
   color: var(--ink-primary);
-  background: rgba(56, 76, 82, 0.07);
-  transform: scale(1.06);
+  border-color: var(--border-strong);
+  transform: rotate(12deg) scale(1.06);
 }
 
 .theme-toggle:active {
-  transform: scale(0.92);
-}
-
-[data-theme="dark"] .theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.09);
+  transform: rotate(-12deg) scale(0.92);
 }
 
 /* Tidewell Sea-Slate Squircle CTA (#384C52 light / #FFFFFF dark) */
@@ -243,27 +306,27 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 42px;
-  padding: 0 var(--space-4);
-  border-radius: 13px;
+  min-height: 40px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard),
-              border-color var(--dur-fast) var(--ease-standard),
-              color var(--dur-fast) var(--ease-standard),
+  transition: background-color 220ms var(--ease-out),
+              border-color 220ms var(--ease-out),
+              color 220ms var(--ease-out),
               box-shadow 220ms var(--ease-out),
               transform 220ms var(--ease-spring);
 }
 
 .btn-compact {
-  min-height: 36px;
+  min-height: 34px;
   padding: 0 var(--space-3);
   font-size: var(--text-xs);
-  border-radius: 10px;
+  border-radius: var(--radius-pill);
 }
 
 .btn:hover {
@@ -365,25 +428,26 @@
   animation: pulseRing 2.6s var(--ease-out) infinite;
 }
 
-/* --- 3. Ultra-Clean Single-Line Two-Tone Editorial Hero --- */
+/* --- 3. Editorial Serif Hero + Balanced Subtext + Kinetic Pill CTA Row --- */
 .editorial-hero {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-block: clamp(14px, 3vh, 36px) 0;
-  max-width: 1100px;
+  gap: clamp(12px, 1.8vh, 18px);
+  padding-block: clamp(12px, 2.8vh, 28px) 0;
+  max-width: 820px;
   padding-inline: var(--space-3);
   margin-inline: auto;
 }
 
 .editorial-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5.2vw, 4.25rem);
+  font-size: clamp(2.15rem, 4.1vw, 3.55rem);
   font-weight: var(--weight-display);
-  line-height: 1.04;
-  letter-spacing: -0.038em;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
   color: var(--ink-primary);
   text-wrap: balance;
 }
@@ -392,17 +456,17 @@
   color: var(--ink-display-muted);
 }
 
-/* Inline Rounded Photo Chip (Exact Tidewell Signature) */
+/* Inline Rounded Photo Chip */
 .hero-chip {
   display: inline-block;
-  width: 1.08em;
-  height: 0.88em;
-  border-radius: 0.16em;
-  vertical-align: -0.1em;
+  width: 0.96em;
+  height: 0.72em;
+  border-radius: 0.14em;
+  vertical-align: -0.06em;
   margin-inline: 0.14em;
   overflow: hidden;
   background: var(--bg-subtle);
-  box-shadow: 0 4px 14px rgba(31, 36, 48, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 18px rgba(14, 16, 21, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
 .hero-chip img {
@@ -413,11 +477,148 @@
 }
 
 .editorial-hero-sub {
+  font-family: var(--font-sans);
   font-size: var(--text-md);
   font-weight: var(--weight-regular);
   color: var(--ink-secondary);
-  max-width: 46ch;
+  max-width: 48ch;
   line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+.hero-cta-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  margin-top: 2px;
+}
+
+/* Signature Kinetic Pill Primary CTA (Reel #4: dual-layer sliding text + arrow glide) */
+.hero-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 8px 0 22px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+  color: var(--ink-inverse);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(14, 16, 21, 0.12);
+  transition: background-color 240ms var(--ease-out),
+              color 220ms var(--ease-out),
+              box-shadow 260ms var(--ease-out),
+              transform 240ms var(--ease-spring);
+}
+
+.hero-pill-cta:hover {
+  background: var(--brand-primary-hover);
+  box-shadow: 0 12px 28px rgba(14, 16, 21, 0.20);
+  transform: translateY(-2px);
+}
+
+.hero-pill-cta:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.pill-cta-mask {
+  position: relative;
+  display: inline-block;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+}
+
+.pill-cta-track {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  transition: transform 340ms var(--ease-spring);
+}
+
+.hero-pill-cta:hover .pill-cta-track,
+.hero-pill-cta:focus-visible .pill-cta-track {
+  transform: translate3d(0, -50%, 0);
+}
+
+.pill-cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  color: currentColor;
+  transition: transform 300ms var(--ease-spring),
+              background-color 220ms var(--ease-out);
+}
+
+[data-theme="dark"] .pill-cta-arrow {
+  background: rgba(14, 16, 21, 0.10);
+}
+
+.pill-cta-arrow svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 280ms var(--ease-spring);
+}
+
+.hero-pill-cta:hover .pill-cta-arrow svg,
+.hero-pill-cta:focus-visible .pill-cta-arrow svg {
+  transform: translateX(2.5px);
+}
+
+/* Secondary Minimal Ghost Text CTA w/ Animated Hairline Underline */
+.hero-ghost-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: color 200ms var(--ease-out), transform 220ms var(--ease-spring);
+}
+
+.hero-ghost-cta::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 10px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-out);
+}
+
+.hero-ghost-cta:hover {
+  color: var(--ink-primary);
+}
+
+.hero-ghost-cta:hover::after,
+.hero-ghost-cta:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.hero-ghost-cta:active {
+  transform: scale(0.96);
 }
 
 .hero-cta {
@@ -454,28 +655,28 @@
   transform: translateX(3px);
 }
 
-/* --- 4. Infinite Looping 16-Sector Tilted Photo Wheel + Hover/Click Physics --- */
+/* --- 4. Infinite Looping 16-Sector Stepped Center-Focus Carousel --- */
 .wheel-card {
   position: relative;
   flex: 0 0 auto;
-  height: clamp(200px, 46vh, 360px);
+  height: clamp(185px, 38vh, 300px);
   width: auto;
   aspect-ratio: 3 / 4;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: var(--space-3);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 18px;
   overflow: hidden;
   background: var(--bg-subtle);
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 12px 28px rgba(38, 45, 56, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 28px rgba(14, 16, 21, 0.11);
   transform: translate3d(0, var(--arc-y, 0px), 0)
              rotate(var(--arc-rot, 0deg))
              scale(var(--arc-scale, 1));
-  transform-origin: center 80%;
+  transform-origin: center 55%;
   will-change: transform;
   transition: transform 320ms var(--ease-spring),
               box-shadow 300ms var(--ease-out),
@@ -490,10 +691,10 @@
 /* Tactile hover straighten + lift + subtle parting of siblings */
 .wheel-card:hover,
 .wheel-card:focus-visible {
-  transform: translate3d(0, -24px, 0) rotate(0deg) scale(1.065);
+  transform: translate3d(0, -18px, 0) rotate(0deg) scale(1.13);
   z-index: 6;
   border-color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 28px 56px rgba(38, 45, 56, 0.22);
+  box-shadow: 0 28px 56px rgba(14, 16, 21, 0.24);
 }
 
 .wheel-card:hover + .wheel-card {
@@ -1359,6 +1560,8 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--hairline-inner), var(--shadow-xs);
   min-width: 0;
+  transition: background-color 260ms var(--ease-out),
+              border-color 220ms var(--ease-out);
 }
 
 @media (min-width: 768px) {

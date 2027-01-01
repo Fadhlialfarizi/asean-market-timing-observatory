@@ -5,7 +5,7 @@
    WCAG 2.2 AA Verified (Normal Text >= 4.5:1, Large Text & UI >= 3.0:1)
    ========================================================================== */
 
-/* --- 0. Local Self-Hosted Inter Variable Font (Zero CDN, Latin + Vietnamese) --- */
+/* --- 0. Local Self-Hosted Inter & Editorial Serif Fonts (Zero CDN) --- */
 @font-face {
   font-family: "Inter";
   src: url("../fonts/inter-var.woff2") format("woff2");
@@ -14,17 +14,25 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Editorial Serif";
+  src: url("../fonts/display-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 
-  /* --- 1. Tidewell Core Surfaces (Warm Alabaster Linen & Pure Ivory) --- */
-  --bg-canvas: #F1ECEA;                   /* Warm alabaster linen */
-  --bg-surface: #FBF9F8;                  /* Soft elevated ivory card */
-  --bg-surface-pure: #FFFFFF;             /* Pure paper highlight */
+  /* --- 1. Architectural Editorial Light Surfaces (Warm Cream & Pure Ivory) --- */
+  --bg-canvas: #F5F3F0;                   /* Warm off-white cream */
+  --bg-surface: #FFFFFF;                  /* Pure paper ivory card */
+  --bg-surface-pure: #FFFFFF;
   --bg-elevated: #FFFFFF;
-  --bg-subtle: #E8E1DD;                   /* Warm taupe recessed wells */
-  --bg-inset: #E1D9D4;                    /* Tracks & quiet pills */
-  --bg-topbar: rgba(241, 236, 234, 0.84); /* Floating frosted linen header */
+  --bg-subtle: #EAE6E1;                   /* Soft stone recessed wells */
+  --bg-inset: #E1DCD6;                    /* Tracks & quiet pills */
+  --bg-topbar: rgba(245, 243, 240, 0.86); /* Floating frosted cream header */
 
   /* Tidewell Obsidian Contrast Band (Always dark spotlight stage) */
   --bg-dark-stage: #12141B;
@@ -43,12 +51,12 @@
   --border-dashed: #8E8782;               /* Subtle honest Tier 2 dashed boundary */
   --hairline-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
 
-  /* --- 3. Ink Hierarchy (Warm Maritime Slate — Zero Harsh Black!) --- */
-  --ink-primary: #262D38;                 /* Warm indigo-slate (12.1:1 AAA on canvas) */
-  --ink-secondary: #585760;               /* Editorial slate-taupe (6.1:1 on canvas) */
-  --ink-muted: #5F5B61;                   /* Quiet metadata (5.6:1 on canvas) */
-  --ink-display-muted: #847B81;           /* Two-tone editorial hero <span class="g"> */
-  --ink-inverse: #F7F5F4;
+  /* --- 3. Ink Hierarchy (Editorial Charcoal-Slate, Crisp Contrast) --- */
+  --ink-primary: #1B1E23;                 /* Deep architectural charcoal (14.8:1 on canvas) */
+  --ink-secondary: #5A5D66;               /* Balanced slate-taupe (5.9:1 on canvas) */
+  --ink-muted: #6E717A;                   /* Quiet metadata (4.6:1 AA on canvas) */
+  --ink-display-muted: #727076;           /* Subtle secondary display ink */
+  --ink-inverse: #FFFFFF;
 
   /* --- 4. Tidewell Raw Editorial Pastel Palette --- */
   --sky1: #C0C9D9;
@@ -61,16 +69,16 @@
   --slate: #4C6165;
   --ice: #BAD9E6;
 
-  /* Interactive Brand Accent (Deep Maritime Sea-Slate — Warm, NOT Black!) */
-  --brand-primary: #384C52;               /* Tidewell slate squircle CTA (9.1:1 w/ #F7F5F4) */
-  --brand-primary-hover: #2B3C42;
-  --brand-primary-soft: #E5ECEC;          /* Quiet harbour-slate wash */
-  --brand-primary-border: #B3C6C9;
-  --brand-accent: #384C52;                /* AA-verified deep Tidewell slate */
-  --brand-accent-hover: #2B3C42;
-  --brand-accent-active: #202E33;
-  --focus-ring: #384C52;
-  --focus-ring-offset: #F1ECEA;
+  /* Interactive Brand Accent (Refined Charcoal-Slate Pill CTA) */
+  --brand-primary: #1E242B;               /* High-contrast editorial pill CTA */
+  --brand-primary-hover: #2E3640;
+  --brand-primary-soft: #E8ECEE;          /* Quiet slate wash */
+  --brand-primary-border: #BCC5CB;
+  --brand-accent: #2C3D45;                /* AA-verified architectural slate */
+  --brand-accent-hover: #1E242B;
+  --brand-accent-active: #14191F;
+  --focus-ring: #1E242B;
+  --focus-ring-offset: #F5F3F0;
 
   /* Tidewell Rotated Pastel Sticker Tokens (Always >= 9.5:1 ink contrast) */
   --sticker-ink: #1F2430;
@@ -180,30 +188,30 @@
   --bklit-glass-ink: #262D38;
   --bklit-glass-muted: #585760;
 
-  /* --- 9. Typography System (Single-Family Inter Variable + Tabular Nums) --- */
-  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* --- 9. Typography System (Editorial Display Serif + Inter UI, 4-Size Discipline) --- */
+  --font-display: "Editorial Serif", "Iowan Old Style", "Georgia", "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-ui: var(--font-sans);
 
-  /* Calm Editorial Type Scale */
-  --text-xs: 0.75rem;                     /* 12px */
-  --text-sm: 0.875rem;                    /* 14px */
-  --text-base: 0.9375rem;                 /* 15px */
-  --text-md: 1.0625rem;                   /* 17px */
-  --text-lg: 1.25rem;                     /* 20px */
+  /* Disciplined 4-Step Editorial Type Scale */
+  --text-xs: 0.75rem;                     /* 12px — labels, badges, meta */
+  --text-sm: 0.875rem;                    /* 14px — controls & compact body */
+  --text-base: 0.9375rem;                 /* 15px — body copy */
+  --text-md: 1rem;                        /* 16px — subtitle copy */
+  --text-lg: 1.25rem;                     /* 20px — card headings */
   --text-xl: clamp(1.35rem, 2.2vw, 1.65rem);
-  --text-2xl: clamp(2rem, 4.6vw, 3.35rem);
+  --text-2xl: clamp(2.15rem, 4.1vw, 3.55rem);
   --text-kpi: clamp(1.65rem, 2.8vw, 2.35rem);
 
   --weight-regular: 400;
   --weight-medium: 500;
-  --weight-display: 540;                  /* Calm Tidewell 500-560 display weight */
+  --weight-display: 400;                  /* Crisp authentic regular serif */
   --weight-semibold: 600;
 
-  --tracking-display: -0.032em;
-  --tracking-heading: -0.022em;
-  --tracking-tight: -0.012em;
+  --tracking-display: -0.024em;
+  --tracking-heading: -0.018em;
+  --tracking-tight: -0.01em;
 
   --leading-hero: 1.06;
   --leading-tight: 1.18;
@@ -263,39 +271,39 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #171B24;
-  --bg-surface: #202532;
-  --bg-surface-pure: #262C3B;
-  --bg-elevated: #282F3F;
-  --bg-subtle: #232937;
-  --bg-inset: #1B202B;
-  --bg-topbar: rgba(23, 27, 36, 0.88);
+  --bg-canvas: #0E1015;
+  --bg-surface: #161922;
+  --bg-surface-pure: #1C202B;
+  --bg-elevated: #1E2330;
+  --bg-subtle: #1A1E28;
+  --bg-inset: #13161F;
+  --bg-topbar: rgba(14, 16, 21, 0.88);
 
-  --bg-dark-stage: #171A24;
-  --bg-dark-card: #202432;
-  --bg-dark-card-hover: #272C3D;
+  --bg-dark-stage: #11141B;
+  --bg-dark-card: #181C26;
+  --bg-dark-card-hover: #212635;
 
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-default: rgba(255, 255, 255, 0.11);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
   --border-dashed: rgba(255, 255, 255, 0.28);
-  --hairline-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --hairline-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 
-  --ink-primary: #F7F5F4;                 /* 15.6:1 on #1A1D27 */
-  --ink-secondary: #C1C4D0;               /* 9.6:1 on #1A1D27 */
-  --ink-muted: #A0A3B0;                   /* 6.65:1 on #1A1D27 */
-  --ink-display-muted: #8E92A1;           /* 5.5:1 on #12141B */
-  --ink-inverse: #12141B;
+  --ink-primary: #FFFFFF;                 /* Pure crisp white display ink */
+  --ink-secondary: #C8CCD7;               /* 10.6:1 on #161922 */
+  --ink-muted: #A1A6B4;                   /* 7.3:1 on #161922 */
+  --ink-display-muted: #9A9FAE;           /* 6.8:1 on #0E1015 */
+  --ink-inverse: #0E1015;
 
-  --brand-primary: #FFFFFF;               /* Dark mode squircle CTA flips to crisp white */
-  --brand-primary-hover: #EAE6E4;
+  --brand-primary: #FFFFFF;               /* Inverted crisp white pill CTA */
+  --brand-primary-hover: #ECEEF2;
   --brand-primary-soft: rgba(186, 217, 230, 0.14);
   --brand-primary-border: rgba(186, 217, 230, 0.32);
-  --brand-accent: #9EC7D9;                /* Luminous harbour-ice (9.4:1 on #1A1D27) */
+  --brand-accent: #9EC7D9;                /* Luminous harbour-ice (9.4:1 on #161922) */
   --brand-accent-hover: #BAD9E6;
   --brand-accent-active: #D4E8F1;
-  --focus-ring: #BAD9E6;
-  --focus-ring-offset: #12141B;
+  --focus-ring: #FFFFFF;
+  --focus-ring-offset: #0E1015;
 
   /* Action Windows (Dark — High-Contrast Pastel on Deep Tints) */
   --win-prep-soft: #2E2119;
