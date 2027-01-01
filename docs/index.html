@@ -25,8 +25,15 @@
 </head>
 <body>
   <div id="preloader" class="preloader" aria-hidden="true">
-    <div class="preloader-frame">
-      <img id="preloader-img" src="./assets/photos/harbour-chip.webp" alt="" decoding="sync" loading="eager">
+    <div class="preloader-inner">
+      <div class="preloader-frame">
+        <img id="preloader-img" src="./assets/photos/harbour-chip.webp" alt="" decoding="sync" loading="eager">
+      </div>
+      <div class="preloader-meta">
+        <span class="preloader-brand">ASEAN Timing</span>
+        <div class="preloader-bar"><span id="preloader-fill" class="preloader-fill"></span></div>
+        <span id="preloader-pct" class="preloader-pct tabular-nums">00%</span>
+      </div>
     </div>
   </div>
 
@@ -71,7 +78,29 @@
 
           <div class="topbar-controls">
             <label class="sr-only" for="lang-select" id="lang-label">Bahasa</label>
-            <select id="lang-select" class="lang-select" aria-label="Bahasa"></select>
+            <select id="lang-select" class="sr-only" tabindex="-1" aria-hidden="true"></select>
+            <div class="lang-picker" id="lang-picker">
+              <button
+                id="lang-picker-btn"
+                class="lang-picker-btn"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="lang-picker-menu"
+                aria-label="Bahasa"
+              >
+                <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5"></circle>
+                  <path d="M2.5 12h19"></path>
+                  <path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z"></path>
+                </svg>
+                <span id="lang-picker-code" class="lang-picker-code">ID</span>
+                <svg class="lang-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div id="lang-picker-menu" class="lang-picker-menu" role="listbox" aria-label="Bahasa" hidden></div>
+            </div>
             <button
               id="theme-toggle"
               class="theme-toggle"

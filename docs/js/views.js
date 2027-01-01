@@ -186,11 +186,10 @@ export function renderOverviewTab(container, state) {
     <div class="overview-stage">
       <section class="editorial-hero">
         <h1 class="editorial-hero-title">
-          ${esc(t('overview.heroLine1Muted', null, 'Ritme pasar'))}
-          <span class="hero-chip"><img src="./assets/photos/harbour-chip.webp" alt="${esc(t('overview.photoAltHarbour', null, 'Southeast Asian harbour at dawn'))}" loading="eager" decoding="async"></span>
-          ${esc(t('overview.heroLine1Ink', null, 'ASEAN'))}
+          <span class="hero-line">${esc(t('overview.heroLine1Muted', null, 'Ritme pasar'))} ${esc(t('overview.heroLine1Ink', null, 'ASEAN'))}</span>
+          <span class="hero-line">${esc(t('overview.heroLine2Muted', null, 'terbaca sebelum'))} ${esc(t('overview.heroLine2Ink', null, 'musim dimulai'))}</span>
         </h1>
-        <p class="editorial-hero-sub">${esc(t('brand.subtitle'))}</p>
+        <p class="editorial-hero-sub">${esc(t('brand.subtitle'))}. ${esc(t('overview.heroLead'))}</p>
         <div class="hero-cta-row">
           <button type="button" class="hero-pill-cta" data-action="go-explorer">
             <span class="pill-cta-mask">
@@ -326,7 +325,7 @@ export function renderExplorerTab(container, state) {
     </div>
   `;
 
-  // Honest Lock Card for macro_only_sparse
+  // Honest Lock Card for macro_only_sparse (balanced 2-col full-height bento)
   if (status === 'macro_only_sparse') {
     const reasons = Array.isArray(gate.gate_failed_reasons) && gate.gate_failed_reasons.length
       ? gate.gate_failed_reasons
@@ -337,38 +336,38 @@ export function renderExplorerTab(container, state) {
       ? activeTier1.map((code) => `<button type="button" class="btn btn-secondary btn-compact" data-action="jump-pair" data-country="${esc(code)}" data-sector="${esc(secId)}">${esc(code)} · ${esc(tCountry(code))}</button>`).join('')
       : '';
     container.innerHTML = `
-      <div class="section-block section-block--compact">
+      <div class="bento-page">
         ${explorerTopbarHtml}
-        <article class="honesty-card">
-          <div class="honesty-header">
-            <span class="honesty-icon" aria-hidden="true">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-            </span>
-            <div>
-              <h2 class="honesty-title">${esc(t('honestyGate.lockTitle'))}</h2>
-              <p class="honesty-desc">${esc(t('honestyGate.lockSubtitleSparse', { country: tCountry(cc), sector: tSector(secId) }))}</p>
-            </div>
-          </div>
-          <div class="honesty-reasons">${reasons.map((r) => `<span class="honesty-reason-pill">${esc(t(`honestyGate.reasons.${r}`, null, r))}</span>`).join('')}</div>
-          ${macroTilesHtml}
-          <div class="honesty-actions">
-            ${quickJumpHtml}
-            <button type="button" class="btn btn-primary btn-compact" data-action="go-trade-sector" data-sector="${esc(secId)}">${esc(t('nav.tradeMacroShort', null, t('nav.tradeMacro')))} →</button>
-          </div>
-          <details class="tech-drawer">
-            <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
-            <div class="tech-drawer-body">
-              <div class="metrics-mini-grid">
-                <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.validWeeks'))}</div><div class="metric-tile-val">${formatNumber(gate.n_valid_weeks)}</div></div>
-                <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.zeroRatio'))}</div><div class="metric-tile-val">${gate.zero_week_ratio !== null ? formatPct(gate.zero_week_ratio * 100, 1) : '—'}</div></div>
-                <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.iqr'))}</div><div class="metric-tile-val">${gate.iqr !== null ? formatNumber(gate.iqr, { maximumFractionDigits: 1 }) : '—'}</div></div>
+        <div class="bento-grid bento-grid--explorer-sparse">
+          <article class="honesty-card bento-card">
+            <div class="honesty-header">
+              <span class="honesty-icon" aria-hidden="true">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <div>
+                <h2 class="honesty-title">${esc(t('honestyGate.lockTitle'))}</h2>
+                <p class="honesty-desc">${esc(t('honestyGate.lockSubtitleSparse', { country: tCountry(cc), sector: tSector(secId) }))}</p>
               </div>
             </div>
-          </details>
-        </article>
+            <div class="honesty-reasons">${reasons.map((r) => `<span class="honesty-reason-pill">${esc(t(`honestyGate.reasons.${r}`, null, r))}</span>`).join('')}</div>
+            <div class="metrics-mini-grid">
+              <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.validWeeks'))}</div><div class="metric-tile-val">${formatNumber(gate.n_valid_weeks)}</div></div>
+              <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.zeroRatio'))}</div><div class="metric-tile-val">${gate.zero_week_ratio !== null ? formatPct(gate.zero_week_ratio * 100, 1) : '—'}</div></div>
+              <div class="metric-tile"><div class="metric-tile-label">${esc(t('honestyGate.metricsLabels.iqr'))}</div><div class="metric-tile-val">${gate.iqr !== null ? formatNumber(gate.iqr, { maximumFractionDigits: 1 }) : '—'}</div></div>
+            </div>
+          </article>
+          <article class="surface-card bento-card">
+            <h3 class="chart-title">${esc(t('explorer.macroSnapshotTitle'))} · ${esc(tCountry(cc))}</h3>
+            ${macroTilesHtml}
+            <div class="honesty-actions" style="margin-top:auto;">
+              ${quickJumpHtml}
+              <button type="button" class="btn btn-primary btn-compact" data-action="go-trade-sector" data-sector="${esc(secId)}">${esc(t('nav.tradeMacroShort', null, t('nav.tradeMacro')))} →</button>
+            </div>
+          </article>
+        </div>
       </div>
     `;
     hydrateCombos();
@@ -429,77 +428,69 @@ export function renderExplorerTab(container, state) {
     : `<div class="empty-card"><p>${esc(t('windows.emptyEvergreen'))}</p></div>`;
 
   const fc = sectorObj.forecast;
-  const traits = Array.isArray(pattern.secondary_traits) ? pattern.secondary_traits : [];
-  let techDrawerBodyHtml = `
-    <p style="font-size:var(--text-sm);color:var(--ink-secondary);">${esc(tRegimeExplain(regime))}</p>
-    ${traits.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">${traits.map((tr) => `<span class="trait-chip">${esc(t(`regimes.traits.${tr}`, null, tr))}</span>`).join('')}</div>` : ''}
-    <div class="metrics-mini-grid">
-      <div class="metric-tile"><div class="metric-tile-label">F<sub>Trend</sub></div><div class="metric-tile-val">${formatNumber(metrics.f_trend, { maximumFractionDigits: 2 })}</div></div>
-      <div class="metric-tile"><div class="metric-tile-label">F<sub>S+H</sub></div><div class="metric-tile-val">${formatNumber(metrics.f_seasonal_holiday, { maximumFractionDigits: 2 })}</div></div>
-      <div class="metric-tile"><div class="metric-tile-label">Growth/yr</div><div class="metric-tile-val">${metrics.annualized_growth_rate !== undefined && metrics.annualized_growth_rate !== null ? formatPct(metrics.annualized_growth_rate * 100, 1, true) : '—'}</div></div>
-      <div class="metric-tile"><div class="metric-tile-label">Peak / Trough</div><div class="metric-tile-val">${formatNumber(metrics.peak_to_trough_ratio, { maximumFractionDigits: 2 })}×</div></div>
-      <div class="metric-tile"><div class="metric-tile-label">MK p-val</div><div class="metric-tile-val">${formatNumber(metrics.mk_p_value, { maximumFractionDigits: 3 })}</div></div>
-      <div class="metric-tile"><div class="metric-tile-label">Spikes</div><div class="metric-tile-val">${formatNumber(metrics.spike_count)}</div></div>
-    </div>
-  `;
-  if (fc) {
-    const m26 = fc.cv_metrics?.h1_26 || {};
-    const m13 = fc.cv_metrics?.h1_13 || {};
-    const warn = Boolean(fc.conformal_calibration?.calibration_warning);
-    techDrawerBodyHtml += `
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:var(--space-2);border-top:1px solid var(--border-subtle);">
-        <span class="trait-chip">${esc(t('forecast.modelSelected'))}: <strong>${esc(t(`forecast.models.${fc.selected_model}`, null, fc.selected_model))}</strong></span>
-        <span class="conformal-badge ${warn ? 'conformal-badge--warn' : 'conformal-badge--pass'}">${esc(warn ? t('forecast.calibrationWarning') : t('forecast.calibrationOk'))}</span>
-        <span class="trait-chip">${esc(fc.beat_baseline ? t('forecast.beatBaselineTrue') : t('forecast.beatBaselineFalse'))}</span>
+  const m26 = fc?.cv_metrics?.h1_26 || {};
+  const warn = Boolean(fc?.conformal_calibration?.calibration_warning);
+  const statsStripHtml = `
+    <section class="surface-card bento-card bento-card--tight">
+      <div class="bento-card-head">
+        <span class="bento-card-label">${esc(t('explorer.metricsTitle'))}</span>
+        ${fc ? `<span class="conformal-badge ${warn ? 'conformal-badge--warn' : 'conformal-badge--pass'}">${esc(warn ? t('forecast.calibrationWarning') : t('forecast.calibrationOk'))}</span>` : `<span class="trait-chip">${esc(t('honestyGate.statusLabels.seasonal_only'))}</span>`}
       </div>
-      <div class="metrics-mini-grid">
-        <div class="metric-tile"><div class="metric-tile-label">MASE (26w)</div><div class="metric-tile-val">${formatNumber(m26.mase, { maximumFractionDigits: 3 })}</div></div>
-        <div class="metric-tile"><div class="metric-tile-label">RelMAE (26w)</div><div class="metric-tile-val">${formatNumber(m26.rel_mae, { maximumFractionDigits: 3 })}</div></div>
-        <div class="metric-tile"><div class="metric-tile-label">sMAPE (13w)</div><div class="metric-tile-val">${formatPct(m13.smape, 1)}</div></div>
-        <div class="metric-tile"><div class="metric-tile-label">Skill (26w)</div><div class="metric-tile-val">${formatNumber(m26.skill_score, { maximumFractionDigits: 3 })}</div></div>
-        <div class="metric-tile"><div class="metric-tile-label">RMSE (26w)</div><div class="metric-tile-val">${formatNumber(m26.rmse, { maximumFractionDigits: 2 })}</div></div>
-        <div class="metric-tile"><div class="metric-tile-label">MASE (13w)</div><div class="metric-tile-val">${formatNumber(m13.mase, { maximumFractionDigits: 3 })}</div></div>
+      <div class="metrics-strip-6">
+        <div class="metric-tile"><div class="metric-tile-label">F<sub>Trend</sub></div><div class="metric-tile-val">${formatNumber(metrics.f_trend, { maximumFractionDigits: 2 })}</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">F<sub>S+H</sub></div><div class="metric-tile-val">${formatNumber(metrics.f_seasonal_holiday, { maximumFractionDigits: 2 })}</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">Growth/yr</div><div class="metric-tile-val">${metrics.annualized_growth_rate !== undefined && metrics.annualized_growth_rate !== null ? formatPct(metrics.annualized_growth_rate * 100, 1, true) : '—'}</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">Peak / Trough</div><div class="metric-tile-val">${formatNumber(metrics.peak_to_trough_ratio, { maximumFractionDigits: 2 })}×</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">${fc ? esc(t(`forecast.models.${fc.selected_model}`, null, fc.selected_model)) : 'MK p-val'}</div><div class="metric-tile-val">${fc ? `MASE ${formatNumber(m26.mase, { maximumFractionDigits: 2 })}` : formatNumber(metrics.mk_p_value, { maximumFractionDigits: 3 })}</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">${fc ? 'RelMAE 26w' : 'Spikes'}</div><div class="metric-tile-val">${fc ? formatNumber(m26.rel_mae, { maximumFractionDigits: 2 }) : formatNumber(metrics.spike_count)}</div></div>
       </div>
-    `;
-  } else if (status === 'seasonal_only') {
-    techDrawerBodyHtml += `<p class="chart-subtitle">${esc(t('honestyGate.lockSubtitleSeasonal'))}</p>`;
-  }
-  techDrawerBodyHtml += `
-    <div style="padding-top:var(--space-2);border-top:1px solid var(--border-subtle);">${macroTilesHtml}</div>
-    <p class="chart-footnote">${esc(t('explorer.trendsCaveat'))} ${esc(t('explorer.decompositionIdentityNote'))}</p>
+    </section>
   `;
 
   container.innerHTML = `
-    <div class="section-block section-block--compact">
+    <div class="bento-page">
       ${explorerTopbarHtml}
 
-      <div class="explorer-split">
-        <article class="chart-card chart-card--compact">
-          <div class="bklit-chart-header">
-            <div>
-              <h2 class="chart-title">${esc(t('charts.titles.decompForecast'))}</h2>
-              <div class="bklit-readout" id="explorer-bklit-readout"></div>
+      <div class="bento-grid bento-grid--explorer">
+        <div class="bento-col bento-col--explorer-left">
+          <article class="chart-card bento-card bento-card--fill">
+            <div class="bklit-chart-header">
+              <div>
+                <h2 class="chart-title">${esc(t('charts.titles.decompForecast'))}</h2>
+                <div class="bklit-readout" id="explorer-bklit-readout"></div>
+              </div>
+              ${rangeSegmentedHtml}
             </div>
-            ${rangeSegmentedHtml}
-          </div>
-          <div class="layer-chips" id="explorer-layer-legend" role="group" aria-label="${esc(t('charts.legend'))}">${layerChipsHtml}</div>
-          <div class="chart-stage" id="explorer-decomp-chart"></div>
-        </article>
+            <div class="layer-chips" id="explorer-layer-legend" role="group" aria-label="${esc(t('charts.legend'))}">${layerChipsHtml}</div>
+            <div class="chart-stage chart-stage--fill" id="explorer-decomp-chart"></div>
+          </article>
+          ${statsStripHtml}
+        </div>
 
-        <article class="chart-card chart-card--compact">
-          <div class="chart-header">
-            <h2 class="chart-title">${esc(t('windows.sectionTitle'))}</h2>
-            ${zoomSegmentedHtml}
-          </div>
-          <div id="explorer-kibo-gantt"></div>
-          ${windowsCardsHtml}
-        </article>
+        <div class="bento-col bento-col--explorer-right">
+          <article class="chart-card bento-card bento-card--fill">
+            <div class="chart-header">
+              <h2 class="chart-title">${esc(t('windows.sectionTitle'))}</h2>
+              ${zoomSegmentedHtml}
+            </div>
+            <div id="explorer-kibo-gantt"></div>
+            <div class="windows-fill-wrap">${windowsCardsHtml}</div>
+          </article>
+
+          <section class="surface-card bento-card bento-card--tight">
+            <div class="bento-card-head">
+              <span class="bento-card-label">${esc(t('explorer.macroSnapshotTitle'))} · ${esc(tCountry(cc))}</span>
+              <span class="lag-note">${esc(t('explorer.trendsCaveat'))}</span>
+            </div>
+            <div class="metrics-mini-grid metrics-mini-grid--4">
+              <div class="metric-tile"><div class="metric-tile-label">${esc(t('tradeMacro.indicators.population'))} (${esc(macro.population?.year ?? '—')})</div><div class="metric-tile-val">${formatMacroValue('population', macro.population?.value)}</div></div>
+              <div class="metric-tile"><div class="metric-tile-label">${esc(t('tradeMacro.indicators.gdpPerCapita'))} (${esc(macro.gdp_per_capita_usd?.year ?? '—')})</div><div class="metric-tile-val">${formatMacroValue('gdp_per_capita_usd', macro.gdp_per_capita_usd?.value)}</div></div>
+              <div class="metric-tile"><div class="metric-tile-label">${esc(t('tradeMacro.indicators.householdConsumption'))} (${esc(macro.household_consumption_usd?.year ?? '—')})</div><div class="metric-tile-val">${formatMacroValue('household_consumption_usd', macro.household_consumption_usd?.value)}</div></div>
+              <div class="metric-tile"><div class="metric-tile-label">${esc(t('tradeMacro.indicators.internetUsers'))} (${esc(macro.internet_users_pct?.year ?? '—')})</div><div class="metric-tile-val">${formatMacroValue('internet_users_pct', macro.internet_users_pct?.value)}</div></div>
+            </div>
+          </section>
+        </div>
       </div>
-
-      <details class="tech-drawer">
-        <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
-        <div class="tech-drawer-body">${techDrawerBodyHtml}</div>
-      </details>
     </div>
   `;
 
@@ -583,30 +574,89 @@ export function renderCrossCountryTab(container, state) {
 
   let clusterBodyHtml = '';
   if (!clusterObj || clusterObj.cluster_status === 'insufficient_countries') {
-    clusterBodyHtml = `<div class="honesty-card" style="padding:var(--space-4);"><p class="honesty-desc">${esc(t('crossCountry.insufficientCountries'))}</p></div>`;
+    clusterBodyHtml = `<div class="honesty-card" style="padding:var(--space-3);"><p class="honesty-desc">${esc(t('crossCountry.insufficientCountries'))}</p></div>`;
   } else {
     const groups = Array.isArray(clusterObj.clusters) ? clusterObj.clusters : [];
     clusterBodyHtml = `
       <div class="cluster-grid">
         ${groups.map((grp, i) => `
           <div class="cluster-card">
-            <strong style="font-size:var(--text-sm);color:var(--brand-primary);">Cluster ${i + 1}</strong>
+            <strong style="font-size:var(--text-xs);color:var(--brand-accent);">Cluster ${i + 1}</strong>
             <div class="cluster-members">${(grp.members || grp.countries || []).map((m) => `<span class="cluster-member-chip">${esc(m)} · ${esc(tCountry(m))}</span>`).join('')}</div>
           </div>
         `).join('')}
       </div>
-      <details class="tech-drawer">
-        <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
-        <div class="tech-drawer-body">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <span class="trait-chip">k = <strong>${formatNumber(clusterObj.k)}</strong></span>
-            <span class="trait-chip">${esc(t('crossCountry.silhouetteLabel'))}: <strong>${formatNumber(clusterObj.silhouette_score, { maximumFractionDigits: 3 })}</strong></span>
-            <span class="trait-chip">${esc(t('crossCountry.ariLabel'))}: <strong>${formatNumber(clusterObj.bootstrap_ari_mean, { maximumFractionDigits: 3 })}</strong> (${esc(t(`crossCountry.stabilityLabels.${clusterObj.stability_label}`, null, clusterObj.stability_label || '—'))})</span>
-          </div>
-        </div>
-      </details>
     `;
   }
+
+  const clusterMetaHtml = (clusterObj && clusterObj.cluster_status !== 'insufficient_countries')
+    ? `<div class="cluster-meta-pills">
+        <span class="trait-chip">k = <strong>${formatNumber(clusterObj.k)}</strong></span>
+        <span class="trait-chip">${esc(t('crossCountry.silhouetteLabel'))}: <strong>${formatNumber(clusterObj.silhouette_score, { maximumFractionDigits: 3 })}</strong></span>
+        <span class="trait-chip">${esc(t('crossCountry.ariLabel'))}: <strong>${formatNumber(clusterObj.bootstrap_ari_mean, { maximumFractionDigits: 3 })}</strong></span>
+      </div>`
+    : '';
+
+  // Bottom-right Regional Insight Card (eliminates empty void on Cross-Country!)
+  const rightView = state.crossRightView === 'similarity' ? 'similarity' : 'signals';
+  const topSignals = [...allPairs]
+    .filter((p) => p.is_significant_fdr)
+    .sort((a, b) => Math.abs(b.ccf || 0) - Math.abs(a.ccf || 0))
+    .slice(0, 12);
+
+  const pearsonMat = clustering.country_aggregate?.pearson_similarity_matrix || {};
+  const corrPairs = [];
+  const matKeys = Object.keys(pearsonMat).sort();
+  for (let i = 0; i < matKeys.length; i++) {
+    for (let j = i + 1; j < matKeys.length; j++) {
+      const a = matKeys[i];
+      const b = matKeys[j];
+      const r = Number(pearsonMat[a]?.[b]);
+      if (Number.isFinite(r)) corrPairs.push({ a, b, r });
+    }
+  }
+  corrPairs.sort((x, y) => Math.abs(y.r) - Math.abs(x.r));
+
+  const insightBodyHtml = rightView === 'similarity'
+    ? `<div class="insight-scroll-list">
+        ${corrPairs.slice(0, 12).map((cp) => {
+          const pct = Math.max(4, Math.min(100, Math.abs(cp.r) * 100));
+          const pos = cp.r >= 0;
+          return `
+            <div class="corr-pair-row">
+              <span class="country-iso">${esc(cp.a)}–${esc(cp.b)}</span>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill ${pos ? 'bar-fill--export' : 'bar-fill--import'}" style="width:${pct.toFixed(1)}%;"></div>
+              </div>
+              <strong class="tabular-nums">${cp.r >= 0 ? '+' : ''}${formatNumber(cp.r, { maximumFractionDigits: 2 })}</strong>
+            </div>
+          `;
+        }).join('')}
+      </div>`
+    : `<div class="insight-scroll-list">
+        ${topSignals.length ? topSignals.map((p) => {
+          const active = selectedKey === `${p.country_code}::${p.sector_id}`;
+          return `
+            <button type="button" class="signal-row-btn${active ? ' is-selected' : ''}" data-action="select-leadlag" data-country="${esc(p.country_code)}" data-sector="${esc(p.sector_id)}">
+              <span class="country-iso">${esc(p.country_code)}</span>
+              <span class="signal-row-sector">${esc(tSector(p.sector_id))}</span>
+              <span class="signal-row-lag tabular-nums">${p.best_lag_weeks > 0 ? '+' : ''}${p.best_lag_weeks}w</span>
+              <strong class="signal-row-ccf tabular-nums">${formatNumber(p.ccf, { maximumFractionDigits: 2 })}</strong>
+            </button>
+          `;
+        }).join('') : `<p class="chart-subtitle">${esc(t('crossCountry.noLeadLagPairs'))}</p>`}
+      </div>`;
+
+  const insightSegmentedHtml = buildSegmentedHtml({
+    ariaLabel: 'Regional insight view',
+    options: [
+      { value: 'signals', label: t('crossCountry.significantOnly') },
+      { value: 'similarity', label: 'Pearson r' },
+    ],
+    value: rightView,
+    action: 'set-cross-right-view',
+    dataAttr: 'view',
+  });
 
   let heatmapHtml = '';
   if (!pairCountries.length || !pairSectors.length) {
@@ -656,7 +706,7 @@ export function renderCrossCountryTab(container, state) {
   }
 
   container.innerHTML = `
-    <div class="section-block section-block--compact">
+    <div class="bento-page">
       <div class="compact-topbar">
         <div class="non-causal-banner non-causal-banner--inline" role="note">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
@@ -668,45 +718,57 @@ export function renderCrossCountryTab(container, state) {
         </div>
       </div>
 
-      <section class="cross-split">
-        <div class="cross-left-col">
-          <article class="surface-card card--compact">
+      <section class="bento-grid bento-grid--cross">
+        <div class="bento-col bento-col--cross-left">
+          <article class="surface-card bento-card bento-card--tight">
             <div class="chart-header">
               <h2 class="chart-title">${esc(t('crossCountry.clusteringTitle'))}</h2>
+              ${clusterMetaHtml}
             </div>
             ${clusterBodyHtml}
           </article>
 
-          <article class="chart-card chart-card--compact">
+          <article class="chart-card bento-card bento-card--fill">
             <div class="chart-header">
               <h2 class="chart-title">${esc(t('crossCountry.leadLagTitle'))}</h2>
+              <span class="lag-note">${esc(t('crossCountry.fdrTotalTested', { n: formatNumber(leadLag.total_hypotheses_tested || allPairs.length * 17), q: '0.05' }))}</span>
             </div>
-            ${heatmapHtml}
+            <div class="heatmap-scroll-fill">${heatmapHtml}</div>
           </article>
         </div>
 
-        <aside class="ccf-drawer">
-          <h3 class="chart-title" style="font-size:var(--text-base);margin-bottom:var(--space-2);">${esc(t('crossCountry.drawerTitle'))}</h3>
-          ${selectedPair ? `
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--space-3);">
-              <span class="country-iso">${esc(selectedPair.country_code)}</span>
-              <strong>${esc(tSector(selectedPair.sector_id))}</strong>
+        <div class="bento-col bento-col--cross-right">
+          <aside class="surface-card bento-card bento-card--tight">
+            <div class="chart-header">
+              <h3 class="chart-title">${esc(t('crossCountry.drawerTitle'))}</h3>
+              ${selectedPair ? `<div style="display:flex;align-items:center;gap:6px;"><span class="country-iso">${esc(selectedPair.country_code)}</span><strong style="font-size:var(--text-xs);">${esc(tSector(selectedPair.sector_id))}</strong></div>` : ''}
             </div>
-            <div class="metrics-mini-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:var(--space-3);">
-              <div class="metric-tile"><div class="metric-tile-label">${esc(t('crossCountry.bestLag'))}</div><div class="metric-tile-val">${selectedPair.best_lag_weeks > 0 ? '+' : ''}${selectedPair.best_lag_weeks}w</div></div>
-              <div class="metric-tile"><div class="metric-tile-label">CCF</div><div class="metric-tile-val">${formatNumber(selectedPair.ccf, { maximumFractionDigits: 3 })}</div></div>
+            ${selectedPair ? `
+              <div class="metrics-mini-grid metrics-mini-grid--4">
+                <div class="metric-tile"><div class="metric-tile-label">${esc(t('crossCountry.bestLag'))}</div><div class="metric-tile-val">${selectedPair.best_lag_weeks > 0 ? '+' : ''}${selectedPair.best_lag_weeks}w</div></div>
+                <div class="metric-tile"><div class="metric-tile-label">CCF</div><div class="metric-tile-val">${formatNumber(selectedPair.ccf, { maximumFractionDigits: 3 })}</div></div>
+                <div class="metric-tile"><div class="metric-tile-label">${esc(t('crossCountry.qValueBh'))}</div><div class="metric-tile-val">${formatNumber(selectedPair.q_value_bh, { maximumFractionDigits: 3 })}</div></div>
+                <div class="metric-tile"><div class="metric-tile-label">${esc(t('crossCountry.arOrder'))}</div><div class="metric-tile-val">AR(${formatNumber(selectedPair.prewhitening_ar_order)})</div></div>
+              </div>
+              <div id="ccf-profile-chart"></div>
+              <p class="chart-footnote">
+                ${esc(selectedPair.best_lag_weeks > 0
+                  ? t('crossCountry.lagPositiveExplain', { country: tCountry(selectedPair.country_code), k: selectedPair.best_lag_weeks })
+                  : selectedPair.best_lag_weeks < 0
+                    ? t('crossCountry.lagNegativeExplain', { country: tCountry(selectedPair.country_code), k: Math.abs(selectedPair.best_lag_weeks) })
+                    : t('crossCountry.lagZeroExplain'))}
+              </p>
+            ` : `<p class="chart-subtitle">${esc(t('charts.tooltips.clickCellHint'))}</p>`}
+          </aside>
+
+          <section class="surface-card bento-card bento-card--fill">
+            <div class="chart-header">
+              <h3 class="chart-title">${esc(rightView === 'similarity' ? t('charts.titles.clusterSummary') : t('crossCountry.leadLagTitle'))}</h3>
+              ${insightSegmentedHtml}
             </div>
-            <div id="ccf-profile-chart"></div>
-            <p class="chart-footnote" style="margin-top:var(--space-2);">
-              ${esc(selectedPair.best_lag_weeks > 0
-                ? t('crossCountry.lagPositiveExplain', { country: tCountry(selectedPair.country_code), weeks: selectedPair.best_lag_weeks })
-                : selectedPair.best_lag_weeks < 0
-                  ? t('crossCountry.lagNegativeExplain', { country: tCountry(selectedPair.country_code), weeks: Math.abs(selectedPair.best_lag_weeks) })
-                  : t('crossCountry.lagZeroExplain'))}
-              · q=${formatNumber(selectedPair.q_value_bh, { maximumFractionDigits: 3 })} · AR(${formatNumber(selectedPair.prewhitening_ar_order)})
-            </p>
-          ` : `<p class="chart-subtitle">${esc(t('charts.tooltips.clickCellHint'))}</p>`}
-        </aside>
+            ${insightBodyHtml}
+          </section>
+        </div>
       </section>
     </div>
   `;
@@ -797,25 +859,44 @@ export function renderTradeMacroTab(container, state) {
 
   const modeClass = tradeMode === 'merchandise_direct' ? 'direct' : tradeMode === 'proxy_only' ? 'proxy' : 'na';
 
-  const comtradeBodyHtml = tradeMode === 'not_applicable'
-    ? `<div class="honesty-card" style="padding:var(--space-5);">
-        <h3 class="honesty-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.notApplicableTitle'))}</h3>
-        <p class="honesty-desc">${esc(t('tradeMacro.notApplicableBody'))}</p>
-      </div>`
-    : `${tradeMode === 'proxy_only' ? `<div class="non-causal-banner" style="margin-bottom:var(--space-3);">${esc(t('tradeMacro.proxyOnlyNote'))}</div>` : ''}
-      <div class="split-6-6">
-        <div class="surface-card">
-          <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.exportsTitle'))}</h3>
+  const serviceReadinessItems = buildWdiSeriesItems('IT.NET.USER.ZS')
+    .sort((a, b) => (b.value || 0) - (a.value || 0))
+    .slice(0, 6);
+
+  const tradeLeftCardsHtml = tradeMode === 'not_applicable'
+    ? `<article class="honesty-card bento-card bento-card--fill">
+        <h2 class="honesty-title">${esc(t('tradeMacro.notApplicableTitle'))}</h2>
+        <p class="honesty-desc">${esc(t('tradeMacro.notApplicableBody', { sector: tSector(secId) }))}</p>
+        <p class="chart-footnote" style="margin-top:auto;">${esc(t('tradeMacro.nonAdditiveNote'))}</p>
+      </article>
+      <section class="surface-card bento-card bento-card--fill bar-compare-list--compact">
+        <div class="bento-card-head">
+          <h3 class="chart-title">${esc(t('tradeMacro.indicators.internetUsers'))} · Digital Readiness</h3>
+          <span class="trait-chip">${esc(t('tradeMacro.wdiTitle'))}</span>
+        </div>
+        ${buildCompareBarsHtml(serviceReadinessItems, { valueFormatter: (v) => formatPct(v, 1), fillClass: 'bar-fill--import', maxVal: 100 })}
+      </section>`
+    : `<section class="surface-card bento-card bento-card--fill bar-compare-list--compact">
+        <div class="bento-card-head">
+          <h3 class="chart-title">${esc(t('tradeMacro.exportsTitle'))}</h3>
+          ${tradeMode === 'proxy_only' ? `<span class="trade-mode-badge trade-mode--proxy">${esc(t('tradeMacro.tradeModes.proxy_only'))}</span>` : ''}
+        </div>
+        <div class="bento-scroll-body">
           ${expItems.length ? buildCompareBarsHtml(expItems, { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--export' }) : `<p class="chart-subtitle">${esc(t('tradeMacro.noComtradeData'))}</p>`}
         </div>
-        <div class="surface-card">
-          <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.importsTitle'))}</h3>
+      </section>
+      <section class="surface-card bento-card bento-card--fill bar-compare-list--compact">
+        <div class="bento-card-head">
+          <h3 class="chart-title">${esc(t('tradeMacro.importsTitle'))}</h3>
+          <span class="lag-note">${esc(t('tradeMacro.nonAdditiveNote'))}</span>
+        </div>
+        <div class="bento-scroll-body">
           ${impItems.length ? buildCompareBarsHtml(impItems, { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' }) : `<p class="chart-subtitle">${esc(t('tradeMacro.noComtradeData'))}</p>`}
         </div>
-      </div>`;
+      </section>`;
 
   container.innerHTML = `
-    <div class="section-block section-block--compact">
+    <div class="bento-page">
       <section class="explorer-topbar">
         <div class="explorer-topbar-selects">
           <div class="filter-field" id="trade-sector-cb"></div>
@@ -826,33 +907,29 @@ export function renderTradeMacroTab(container, state) {
         </div>
       </section>
 
-      <div class="trade-macro-split">
-        <section class="surface-card card--compact">
-          <h2 class="chart-title">${esc(t('tradeMacro.comtradeTitle'))}</h2>
-          ${comtradeBodyHtml}
-        </section>
+      <div class="bento-grid bento-grid--trade">
+        <div class="bento-col bento-col--equal-2">
+          ${tradeLeftCardsHtml}
+        </div>
 
-        <section class="surface-card card--compact bar-compare-list--compact">
-          <h2 class="chart-title">${esc(t('tradeMacro.wdiTitle'))}</h2>
-          <div class="split-6-6 wdi-grid-compact">
-            <div class="wdi-subcard">
-              <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.gdpPerCapita'))}</h3>
-              ${buildCompareBarsHtml(buildWdiSeriesItems('NY.GDP.PCAP.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--export' })}
-            </div>
-            <div class="wdi-subcard">
-              <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.internetUsers'))}</h3>
-              ${buildCompareBarsHtml(buildWdiSeriesItems('IT.NET.USER.ZS'), { valueFormatter: (v) => formatPct(v, 1), fillClass: 'bar-fill--import', maxVal: 100 })}
-            </div>
-            <div class="wdi-subcard">
-              <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.population'))}</h3>
-              ${buildCompareBarsHtml(buildWdiSeriesItems('SP.POP.TOTL'), { valueFormatter: (v) => formatMacroValue('population', v), fillClass: 'bar-fill--export' })}
-            </div>
-            <div class="wdi-subcard">
-              <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.householdConsumption'))}</h3>
-              ${buildCompareBarsHtml(buildWdiSeriesItems('NE.CON.PRVT.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' })}
-            </div>
-          </div>
-        </section>
+        <div class="bento-grid-2x2 bar-compare-list--compact">
+          <section class="surface-card bento-card bento-card--fill">
+            <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.gdpPerCapita'))}</h3>
+            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('NY.GDP.PCAP.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--export' })}</div>
+          </section>
+          <section class="surface-card bento-card bento-card--fill">
+            <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.internetUsers'))}</h3>
+            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('IT.NET.USER.ZS'), { valueFormatter: (v) => formatPct(v, 1), fillClass: 'bar-fill--import', maxVal: 100 })}</div>
+          </section>
+          <section class="surface-card bento-card bento-card--fill">
+            <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.population'))}</h3>
+            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('SP.POP.TOTL'), { valueFormatter: (v) => formatMacroValue('population', v), fillClass: 'bar-fill--export' })}</div>
+          </section>
+          <section class="surface-card bento-card bento-card--fill">
+            <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.householdConsumption'))}</h3>
+            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('NE.CON.PRVT.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' })}</div>
+          </section>
+        </div>
       </div>
     </div>
   `;
@@ -948,18 +1025,58 @@ export function renderMethodologyTab(container, state) {
   `).join('');
 
   const stats = manifest?.stats_summary || {};
+  const tableView = state.methodologyTableView === 'sources' ? 'sources' : 'countries';
+  const fetchedCount = manifest?.sources?.trends?.fetched_series_count || 0;
+  const totalSeries = manifest?.counts?.total_series || 176;
+
+  const disclaimerCardHtml = `
+    <article class="validation-card validation-card--note">
+      <div class="bento-card-head">
+        <strong>${esc(t('banners.disclaimerTitle'))}</strong>
+      </div>
+      <p class="chart-subtitle">${esc(t('banners.disclaimerShort'))}</p>
+      <p class="chart-subtitle">${esc(t('methodology.translationBody'))}</p>
+    </article>
+  `;
+
+  const tableSegmentedHtml = buildSegmentedHtml({
+    ariaLabel: 'Data freshness table',
+    options: [
+      { value: 'countries', label: t('controls.countryLabel') },
+      { value: 'sources', label: t('freshness.columns.source') },
+    ],
+    value: tableView,
+    action: 'set-methodology-table',
+    dataAttr: 'table',
+  });
+
+  const freshnessTableHtml = tableView === 'sources'
+    ? `<table class="data-table">
+        <thead>
+          <tr>
+            <th>${esc(t('freshness.columns.source'))}</th>
+            <th>${esc(t('freshness.columns.status'))}</th>
+            <th>${esc(t('freshness.columns.lastFetch'))}</th>
+          </tr>
+        </thead>
+        <tbody>${sourcesRows}</tbody>
+      </table>`
+    : `<table class="data-table">
+        <thead>
+          <tr>
+            <th>${esc(t('freshness.columns.country'))}</th>
+            <th>Tier</th>
+            <th>${esc(t('freshness.columns.freshCount'))}</th>
+            <th>${esc(t('freshness.columns.staleCount'))}</th>
+            <th>${esc(t('freshness.columns.lastFetch'))}</th>
+          </tr>
+        </thead>
+        <tbody>${telemetryRows}</tbody>
+      </table>`;
 
   container.innerHTML = `
-    <div class="section-block">
-      <section class="surface-card">
-        <div class="chart-header">
-          <h2 class="chart-title">${esc(t('retail.title'))}</h2>
-          <span class="trait-chip">${esc(t('freshness.statsVersion'))}: <strong>${esc(stats.stats_engine_version || '—')}</strong></span>
-        </div>
-        <div class="validation-grid">${retailCardsHtml}</div>
-      </section>
-
-      <section class="kpi-strip" aria-label="Calibration summary">
+    <div class="bento-page">
+      <section class="kpi-strip kpi-strip--compact" aria-label="Calibration summary">
         <div class="kpi-item">
           <span class="kpi-label">${esc(t('kpis.beatBaselineRate'))}</span>
           <span class="kpi-value">${stats.forecast_beat_baseline_rate !== null && stats.forecast_beat_baseline_rate !== undefined ? formatPct(stats.forecast_beat_baseline_rate * 100, 1) : '—'}</span>
@@ -974,51 +1091,38 @@ export function renderMethodologyTab(container, state) {
         </div>
         <div class="kpi-item">
           <span class="kpi-label">${esc(t('kpis.totalSeries'))}</span>
-          <span class="kpi-value">${formatNumber(manifest?.counts?.total_series || 176)}</span>
+          <span class="kpi-value">${formatNumber(fetchedCount)}/${formatNumber(totalSeries)}</span>
         </div>
       </section>
 
-      <details class="tech-drawer">
-        <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
-        <div class="tech-drawer-body">
-          <div class="split-6-6">
-            <div class="data-table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>${esc(t('freshness.columns.country'))}</th>
-                    <th>Tier</th>
-                    <th>${esc(t('freshness.columns.freshCount'))}</th>
-                    <th>${esc(t('freshness.columns.staleCount'))}</th>
-                    <th>${esc(t('freshness.columns.lastFetch'))}</th>
-                  </tr>
-                </thead>
-                <tbody>${telemetryRows}</tbody>
-              </table>
-            </div>
-            <div class="data-table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>${esc(t('freshness.columns.source'))}</th>
-                    <th>${esc(t('freshness.columns.status'))}</th>
-                    <th>${esc(t('freshness.columns.lastFetch'))}</th>
-                  </tr>
-                </thead>
-                <tbody>${sourcesRows}</tbody>
-              </table>
-            </div>
+      <div class="bento-grid bento-grid--method">
+        <section class="surface-card bento-card bento-card--fill">
+          <div class="chart-header">
+            <h2 class="chart-title">${esc(t('retail.title'))}</h2>
+            <span class="trait-chip">${esc(t('freshness.statsVersion'))}: <strong>${esc(stats.stats_engine_version || '—')}</strong></span>
           </div>
-          <div class="split-6-6">
-            <div class="cluster-card"><strong>${esc(t('methodology.layers.l1Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l1Body'))}</p></div>
-            <div class="cluster-card"><strong>${esc(t('methodology.layers.l2Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l2Body'))}</p></div>
-            <div class="cluster-card"><strong>${esc(t('methodology.layers.l3Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l3Body'))}</p></div>
-            <div class="cluster-card"><strong>${esc(t('methodology.layers.l4Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l4Body'))}</p></div>
-          </div>
-          <p class="chart-footnote">${esc(t('methodology.translationBody'))} · ${esc(t('methodology.hijriCaveat'))}</p>
-          <p class="chart-footnote"><strong>${esc(t('banners.disclaimerTitle'))}:</strong> ${esc(t('banners.disclaimerShort'))}</p>
+          <div class="validation-grid-12">${retailCardsHtml}${disclaimerCardHtml}</div>
+        </section>
+
+        <div class="bento-col bento-col--method-right">
+          <section class="surface-card bento-card bento-card--fill">
+            <div class="chart-header">
+              <h2 class="chart-title">${esc(t('freshness.columns.status'))}</h2>
+              ${tableSegmentedHtml}
+            </div>
+            <div class="data-table-wrap bento-scroll-body">${freshnessTableHtml}</div>
+          </section>
+
+          <section class="surface-card bento-card bento-card--tight">
+            <div class="layers-grid-2x2">
+              <div class="cluster-card"><strong>${esc(t('methodology.layers.l1Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l1Body'))}</p></div>
+              <div class="cluster-card"><strong>${esc(t('methodology.layers.l2Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l2Body'))}</p></div>
+              <div class="cluster-card"><strong>${esc(t('methodology.layers.l3Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l3Body'))}</p></div>
+              <div class="cluster-card"><strong>${esc(t('methodology.layers.l4Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l4Body'))}</p></div>
+            </div>
+          </section>
         </div>
-      </details>
+      </div>
     </div>
   `;
 }

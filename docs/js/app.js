@@ -26,65 +26,212 @@ import {
 
 let wheelCleanup = null;
 let lastRenderedTab = null;
+let closeLangPickerFn = null;
 
 function runPreloader() {
   const preloader = document.getElementById('preloader');
-  if (!preloader) return;
+  const markCoverReady = () => {
+    const ov = document.getElementById('panel-overview');
+    if (ov) ov.classList.add('cover-ready');
+  };
+
+  if (!preloader) {
+    markCoverReady();
+    return;
+  }
   if (document.documentElement.classList.contains('preloader-skip')) {
     preloader.remove();
+    markCoverReady();
     return;
   }
 
   const img = document.getElementById('preloader-img');
+  const fill = document.getElementById('preloader-fill');
+  const pct = document.getElementById('preloader-pct');
   const frames = [
     './assets/photos/harbour-chip.webp',
     './assets/photos/sector-fashion.webp',
     './assets/photos/sector-fb.webp',
+    './assets/photos/sector-travel.webp',
     './assets/photos/sector-realestate.webp',
   ];
 
-  // Warm frame images quietly so swaps feel crisp
+  // Warm images quietly for crisp transitions
   frames.forEach((src) => {
     const p = new Image();
     p.src = src;
   });
 
-  let idx = 0;
+  const totalMs = 1350;
+  const startTime = performance.now();
+  let lastIdx = 0;
   let finished = false;
+  let rafId = 0;
+
   const finish = () => {
     if (finished) return;
     finished = true;
+    if (rafId) window.cancelAnimationFrame(rafId);
+    if (fill) fill.style.width = '100%';
+    if (pct) pct.textContent = '100%';
     try { window.sessionStorage.setItem('amto.preloaderSeen', '1'); } catch (_) {}
     preloader.classList.add('is-leaving');
-    window.setTimeout(() => preloader.remove(), 620);
+    window.setTimeout(markCoverReady, 220);
+    window.setTimeout(() => preloader.remove(), 760);
   };
 
-  const intervalId = window.setInterval(() => {
-    idx += 1;
-    if (idx >= frames.length) {
-      window.clearInterval(intervalId);
-      window.setTimeout(finish, 180);
-      return;
+  const tick = (now) => {
+    if (finished) return;
+    const progress = Math.min(1, (now - startTime) / totalMs);
+    const eased = 1 - Math.pow(1 - progress, 2.2);
+    const pctVal = Math.round(eased * 100);
+    if (fill) fill.style.width = `${(eased * 100).toFixed(1)}%`;
+    if (pct) pct.textContent = `${String(pctVal).padStart(2, '0')}%`;
+
+    const frameIdx = Math.min(frames.length - 1, Math.floor(progress * frames.length));
+    if (frameIdx !== lastIdx) {
+      lastIdx = frameIdx;
+      if (img) {
+        img.classList.remove('is-swap');
+        void img.offsetWidth;
+        img.src = frames[frameIdx];
+        img.classList.add('is-swap');
+      }
     }
-    if (img) img.src = frames[idx];
-  }, 210);
+
+    if (progress < 1) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      window.setTimeout(finish, 140);
+    }
+  };
+
+  rafId = window.requestAnimationFrame(tick);
 
   // Hard failsafe so preloader can never stall
+  window.setTimeout(finish, 2600);
+}
+
+function toggleThemeWithRipple(ev) {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isHidden = document.documentElement.classList.contains('is-embed-hidden');
+  if (prefersReduced || isHidden) {
+    toggleTheme();
+    return;
+  }
+
+  const btn = document.getElementById('theme-toggle');
+  const rect = btn ? btn.getBoundingClientRect() : null;
+  const x = ev && ev.clientX ? ev.clientX : (rect ? rect.left + rect.width / 2 : window.innerWidth - 36);
+  const y = ev && ev.clientY ? ev.clientY : (rect ? rect.top + rect.height / 2 : 32);
+  const maxR = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  // Preferred modern browser API: circular clip-path spreading cleanly from button
+  if (typeof document.startViewTransition === 'function') {
+    const vt = document.startViewTransition(() => {
+      toggleTheme();
+    });
+    vt.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
+            `circle(${Math.ceil(maxR)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
+          ],
+        },
+        {
+          duration: 580,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    }).catch(() => {});
+    return;
+  }
+
+  // Fallback for browsers without startViewTransition
+  const nextIsDark = state.theme !== 'dark';
+  const overlay = document.createElement('div');
+  overlay.className = 'theme-ripple-overlay';
+  overlay.style.background = nextIsDark ? '#0E1015' : '#F5F3F0';
+  overlay.style.clipPath = `circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+  document.body.appendChild(overlay);
+  requestAnimationFrame(() => {
+    overlay.style.transition = 'clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
+    overlay.style.clipPath = `circle(${Math.ceil(maxR)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+  });
   window.setTimeout(() => {
-    window.clearInterval(intervalId);
-    finish();
-  }, 2200);
+    toggleTheme();
+    overlay.style.opacity = '0';
+    window.setTimeout(() => overlay.remove(), 240);
+  }, 320);
 }
 
 function populateLanguageSelect() {
   const select = document.getElementById('lang-select');
-  if (!select) return;
-  select.innerHTML = '';
-  for (const lang of LANGUAGES) {
-    const opt = document.createElement('option');
-    opt.value = lang.code;
-    opt.textContent = lang.label;
-    select.appendChild(opt);
+  const menu = document.getElementById('lang-picker-menu');
+  const curCode = document.documentElement.lang || 'id';
+
+  if (select) {
+    select.innerHTML = '';
+    for (const lang of LANGUAGES) {
+      const opt = document.createElement('option');
+      opt.value = lang.code;
+      opt.textContent = lang.label;
+      select.appendChild(opt);
+    }
+    select.value = curCode;
+  }
+
+  if (menu) {
+    menu.innerHTML = '';
+    for (const lang of LANGUAGES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lang-option';
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('data-lang-code', lang.code);
+      const isSelected = lang.code === curCode;
+      btn.setAttribute('aria-selected', String(isSelected));
+      const aiBadge = lang.quality !== 'curated'
+        ? '<span class="lang-option-badge">AI</span>'
+        : '';
+      const checkSvg = '<svg class="lang-check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>';
+      btn.innerHTML = `
+        <span class="lang-option-main">
+          <span class="lang-option-label">${lang.label}</span>
+          ${aiBadge}
+        </span>
+        <span class="lang-option-right">${isSelected ? checkSvg : ''}</span>
+      `;
+      menu.appendChild(btn);
+    }
+  }
+}
+
+function syncLangPickerState() {
+  const curCode = document.documentElement.lang || 'id';
+  const codeEl = document.getElementById('lang-picker-code');
+  const btn = document.getElementById('lang-picker-btn');
+  const menu = document.getElementById('lang-picker-menu');
+  const meta = getLanguageMeta(curCode);
+
+  if (codeEl) codeEl.textContent = curCode.toUpperCase();
+  if (btn) {
+    btn.setAttribute('title', meta.label);
+    btn.setAttribute('aria-label', `${t('controls.languageLabel')}: ${meta.label}`);
+  }
+  if (menu) {
+    const checkSvg = '<svg class="lang-check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>';
+    menu.querySelectorAll('.lang-option').forEach((opt) => {
+      const sel = opt.getAttribute('data-lang-code') === curCode;
+      opt.setAttribute('aria-selected', String(sel));
+      const right = opt.querySelector('.lang-option-right');
+      if (right) right.innerHTML = sel ? checkSvg : '';
+    });
   }
 }
 
@@ -135,6 +282,7 @@ function syncChromeText() {
     langSel.setAttribute('aria-label', t('controls.languageLabel'));
     langSel.value = document.documentElement.lang || 'id';
   }
+  syncLangPickerState();
 
   for (const id of TAB_IDS) {
     setText(`tab-label-${id}`, t(`nav.${id}Short`, null, t(`nav.${id}`)));
@@ -284,10 +432,10 @@ function bindPhotoWheel(panel) {
       if (r.right < wRect.left - 320 || r.left > wRect.right + 320) continue;
       const norm = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - center) / half));
       const absNorm = Math.abs(norm);
-      // Stepped center-focus silhouette (Reel #9) + subtle editorial tilt
-      const sc = Math.max(0.84, 1.10 - absNorm * 0.22);
-      const y = -10 + Math.pow(norm, 2) * (isMobile ? 16 : 30);
-      const rot = norm * (isMobile ? 4.0 : 6.5);
+      // Upright architectural stepped gallery silhouette (Reel #8 / #9 — poised, zero clumsy tilt)
+      const sc = Math.max(0.84, 1.12 - absNorm * 0.24);
+      const y = -6 + Math.pow(absNorm, 1.5) * (isMobile ? 14 : 24);
+      const rot = norm * (isMobile ? 0 : 1.8);
       c.style.setProperty('--arc-rot', `${rot.toFixed(2)}deg`);
       c.style.setProperty('--arc-y', `${y.toFixed(1)}px`);
       c.style.setProperty('--arc-scale', sc.toFixed(3));
@@ -505,24 +653,88 @@ function renderAll(reason) {
 }
 
 function bindEvents() {
+  const langPicker = document.getElementById('lang-picker');
+  const langPickerBtn = document.getElementById('lang-picker-btn');
+  const langPickerMenu = document.getElementById('lang-picker-menu');
   const langSelect = document.getElementById('lang-select');
+
+  const switchLang = async (code) => {
+    if (!code) return;
+    if (langPickerBtn) langPickerBtn.disabled = true;
+    try {
+      await setLanguage(code);
+    } catch (err) {
+      console.error('[app] language switch failed:', err);
+    } finally {
+      if (langPickerBtn) langPickerBtn.disabled = false;
+    }
+  };
+
   if (langSelect) {
-    langSelect.addEventListener('change', async (ev) => {
-      const code = ev.target.value;
-      langSelect.disabled = true;
-      try {
-        await setLanguage(code);
-      } catch (err) {
-        console.error('[app] language switch failed:', err);
-      } finally {
-        langSelect.disabled = false;
+    langSelect.addEventListener('change', (ev) => switchLang(ev.target.value));
+  }
+
+  if (langPicker && langPickerBtn && langPickerMenu) {
+    const closeMenu = () => {
+      if (langPickerMenu.hidden) return;
+      langPickerMenu.hidden = true;
+      langPickerBtn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', onOutsideLang, true);
+    };
+    const onOutsideLang = (ev) => {
+      if (!langPicker.contains(ev.target)) closeMenu();
+    };
+    closeLangPickerFn = closeMenu;
+
+    const openMenu = () => {
+      langPickerMenu.hidden = false;
+      langPickerBtn.setAttribute('aria-expanded', 'true');
+      document.addEventListener('pointerdown', onOutsideLang, true);
+      const activeOpt = langPickerMenu.querySelector('[aria-selected="true"]') || langPickerMenu.querySelector('.lang-option');
+      requestAnimationFrame(() => activeOpt?.focus());
+    };
+
+    langPickerBtn.addEventListener('click', () => {
+      if (langPickerMenu.hidden) openMenu();
+      else closeMenu();
+    });
+
+    langPickerBtn.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown' || ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        if (langPickerMenu.hidden) openMenu();
+      }
+    });
+
+    langPickerMenu.addEventListener('click', (ev) => {
+      const opt = ev.target.closest('[data-lang-code]');
+      if (!opt) return;
+      const code = opt.getAttribute('data-lang-code');
+      closeMenu();
+      langPickerBtn.focus();
+      if (code && code !== document.documentElement.lang) switchLang(code);
+    });
+
+    langPickerMenu.addEventListener('keydown', (ev) => {
+      const opts = Array.from(langPickerMenu.querySelectorAll('.lang-option'));
+      const curIdx = opts.indexOf(document.activeElement);
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        opts[(curIdx + 1) % opts.length]?.focus();
+      } else if (ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        opts[(curIdx - 1 + opts.length) % opts.length]?.focus();
+      } else if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeMenu();
+        langPickerBtn.focus();
       }
     });
   }
 
   const themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
-    themeBtn.addEventListener('click', toggleTheme);
+    themeBtn.addEventListener('click', (ev) => toggleThemeWithRipple(ev));
   }
 
   const navCta = document.getElementById('nav-cta');
@@ -626,6 +838,18 @@ function bindEvents() {
         if (cc && sec) {
           state.selectedLeadLagPair = { country_code: cc, sector_id: sec };
           emit('leadLagSelect');
+        }
+      } else if (action === 'set-cross-right-view') {
+        const view = el.getAttribute('data-view');
+        if (view === 'signals' || view === 'similarity') {
+          state.crossRightView = view;
+          emit('crossRightView');
+        }
+      } else if (action === 'set-methodology-table') {
+        const view = el.getAttribute('data-table');
+        if (view === 'countries' || view === 'sources') {
+          state.methodologyTableView = view;
+          emit('methodologyTable');
         }
       } else if (action === 'retry-render') {
         emit('retry');

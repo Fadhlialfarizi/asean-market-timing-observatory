@@ -670,6 +670,212 @@ html.is-embed-hidden .panel-enter--fade {
 }
 
 /* ==========================================================================
+   9. Zero-Void Full-Height 1-Viewport Precision Bento Grids (Desktop >= 1080px)
+   ========================================================================== */
+.bento-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+}
+
+.bento-grid,
+.bento-col,
+.bento-grid-2x2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+}
+
+.bento-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) !important;
+  border-radius: var(--radius-md) !important;
+  min-width: 0;
+  min-height: 0;
+}
+
+.bento-card--tight {
+  gap: var(--space-2);
+}
+
+.bento-card--fill {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.bento-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.bento-card-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+  color: var(--ink-secondary);
+}
+
+.bento-scroll-body,
+.heatmap-scroll-fill {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.chart-stage--fill {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.chart-stage--fill .chart-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
+.windows-fill-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+}
+
+.windows-fill-wrap .window-cards-grid {
+  flex: 1 1 auto;
+}
+
+.validation-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.layers-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 1080px) {
+  .tab-panel:not(#panel-overview) {
+    overflow: hidden;
+    padding-block: var(--space-2) var(--space-3);
+  }
+
+  .bento-page {
+    flex: 1 1 auto;
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .bento-grid--explorer {
+    grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .bento-grid--explorer-sparse {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .bento-col--explorer-left {
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100%;
+  }
+
+  .bento-col--explorer-right {
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100%;
+  }
+
+  .bento-grid--cross {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .bento-col--cross-left {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .bento-col--cross-right {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .bento-grid--trade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    height: 100%;
+  }
+
+  .bento-col--equal-2 {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .bento-grid-2x2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    height: 100%;
+  }
+
+  .bento-grid--method {
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .bento-col--method-right {
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100%;
+  }
+
+  .validation-grid-12 {
+    flex: 1 1 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 1079px) {
+  .tab-panel:not(#panel-overview) {
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1079px) {
+  .bento-grid-2x2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .validation-grid-12 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .validation-grid-12,
+  .layers-grid-2x2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
    8. Reduced Motion Accessibility
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

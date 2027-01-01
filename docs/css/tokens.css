@@ -17,7 +17,7 @@
 @font-face {
   font-family: "Editorial Serif";
   src: url("../fonts/display-serif.woff2") format("woff2");
-  font-weight: 400;
+  font-weight: 300 600;
   font-style: normal;
   font-display: swap;
 }
