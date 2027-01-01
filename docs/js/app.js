@@ -48,12 +48,22 @@ function runPreloader() {
   const fill = document.getElementById('preloader-fill');
   const pct = document.getElementById('preloader-pct');
   const skipBtn = document.getElementById('preloader-skip-btn');
+  const stage3d = document.getElementById('intro-stage-3d');
 
   // 5-second modern kinetic choreography matching CSS keyframes
-  const totalMs = 4650;
+  const totalMs = 4700;
   const startTime = performance.now();
   let finished = false;
   let rafId = 0;
+
+  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const onPointerMove = (ev) => {
+    if (!stage3d || finished) return;
+    const nx = (ev.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+    const ny = (ev.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+    stage3d.style.setProperty('--tilt-y', `${(nx * 10).toFixed(2)}deg`);
+    stage3d.style.setProperty('--tilt-x', `${(-ny * 10).toFixed(2)}deg`);
+  };
 
   const onKeyDown = (ev) => {
     if (ev.key === 'Escape') finish();
@@ -64,14 +74,18 @@ function runPreloader() {
     finished = true;
     if (rafId) window.cancelAnimationFrame(rafId);
     document.removeEventListener('keydown', onKeyDown);
+    if (isFinePointer) window.removeEventListener('pointermove', onPointerMove);
     if (fill) fill.style.width = '100%';
     if (pct) pct.textContent = '100%';
     preloader.classList.add('is-leaving');
     window.setTimeout(markCoverReady, 220);
-    window.setTimeout(() => preloader.remove(), 760);
+    window.setTimeout(() => preloader.remove(), 780);
   };
 
   document.addEventListener('keydown', onKeyDown);
+  if (isFinePointer && stage3d) {
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+  }
   if (skipBtn) {
     skipBtn.addEventListener('click', finish, { once: true });
     window.setTimeout(() => {
@@ -99,8 +113,8 @@ function runPreloader() {
 
   rafId = window.requestAnimationFrame(tick);
 
-  // Hard failsafe (~5.8s) so intro can never stall
-  window.setTimeout(finish, 5800);
+  // Hard failsafe (~5.9s) so intro can never stall
+  window.setTimeout(finish, 5900);
 }
 
 let themeTransitioning = false;
