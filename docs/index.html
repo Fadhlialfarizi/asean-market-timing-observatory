@@ -6,6 +6,7 @@
   <meta name="description" content="Observatorium statis terbuka untuk membaca momentum musiman, hari raya bergerak, jendela aksi bisnis, dan perdagangan 11 negara ASEAN × 16 sektor.">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='4' y='4' width='56' height='56' rx='16'/%3E%3C/clipPath%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23101828'/%3E%3Cstop offset='100%25' stop-color='%231b1630'/%3E%3C/linearGradient%3E%3ClinearGradient id='p1' x1='4' y1='4' x2='38' y2='38' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2338bdf8' stop-opacity='.9'/%3E%3Cstop offset='100%25' stop-color='%232dd4bf' stop-opacity='.55'/%3E%3C/linearGradient%3E%3ClinearGradient id='p2' x1='60' y1='4' x2='26' y2='38' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23fb7185' stop-opacity='.9'/%3E%3Cstop offset='100%25' stop-color='%23f472b6' stop-opacity='.55'/%3E%3C/linearGradient%3E%3ClinearGradient id='p3' x1='4' y1='60' x2='38' y2='26' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23818cf8' stop-opacity='.92'/%3E%3Cstop offset='100%25' stop-color='%23a78bfa' stop-opacity='.55'/%3E%3C/linearGradient%3E%3ClinearGradient id='p4' x1='60' y1='60' x2='26' y2='26' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23fbbf24' stop-opacity='.92'/%3E%3Cstop offset='100%25' stop-color='%2334d399' stop-opacity='.58'/%3E%3C/linearGradient%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='35%25' stop-color='%23c4b5fd'/%3E%3Cstop offset='68%25' stop-color='%23fda4af'/%3E%3Cstop offset='100%25' stop-color='%23fde68a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='4' y='4' width='56' height='56' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='31' height='31' rx='9' fill='url(%23p1)'/%3E%3Crect x='27' y='6' width='31' height='31' rx='9' fill='url(%23p2)'/%3E%3Crect x='6' y='27' width='31' height='31' rx='9' fill='url(%23p3)'/%3E%3Crect x='27' y='27' width='31' height='31' rx='9' fill='url(%23p4)'/%3E%3Cpath d='M4 26 Q32 6 60 22 L60 4 L4 4 Z' fill='%23ffffff' fill-opacity='.22'/%3E%3C/g%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='none' stroke='url(%23rim)' stroke-width='2.6'/%3E%3Cpath d='M32 18L35.6 28.4L46 32L35.6 35.6L32 46L28.4 35.6L18 32L28.4 28.4Z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='2.4' fill='%23e0f2fe'/%3E%3C/svg%3E">
   <title>ASEAN PULSE — Market Timing Observatory</title>
   <script>
     try {
@@ -30,61 +31,104 @@
       <div class="intro-beacon-wrap">
         <div class="intro-halo" aria-hidden="true"></div>
         <div class="intro-halo intro-halo--delayed" aria-hidden="true"></div>
-        <svg class="intro-beacon-svg" width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <div class="intro-prism-orb" aria-hidden="true"></div>
+        <svg class="intro-beacon-svg" width="132" height="132" viewBox="0 0 132 132" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="meridianBorderGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"></stop>
-              <stop offset="48%" stop-color="#BAD9E6" stop-opacity="0.65"></stop>
-              <stop offset="100%" stop-color="#EFCEBE" stop-opacity="0.9"></stop>
+            <clipPath id="introGlassClip">
+              <rect x="14" y="14" width="104" height="104" rx="26"></rect>
+            </clipPath>
+            <linearGradient id="introGlassBase" x1="14" y1="14" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#132238" stop-opacity="0.72"></stop>
+              <stop offset="50%" stop-color="#1D1730" stop-opacity="0.68"></stop>
+              <stop offset="100%" stop-color="#1B2229" stop-opacity="0.78"></stop>
             </linearGradient>
-            <linearGradient id="meridianPrismGrad" x1="36" y1="28" x2="84" y2="92" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"></stop>
-              <stop offset="55%" stop-color="#DDF0F8"></stop>
-              <stop offset="100%" stop-color="#F7DCCB"></stop>
+            <linearGradient id="introGlassRim" x1="14" y1="14" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.98"></stop>
+              <stop offset="34%" stop-color="#C4B5FD" stop-opacity="0.92"></stop>
+              <stop offset="68%" stop-color="#FDA4AF" stop-opacity="0.92"></stop>
+              <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.96"></stop>
             </linearGradient>
-            <linearGradient id="meridianSheenGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"></stop>
-              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.42"></stop>
+            <linearGradient id="introGlassInnerRim" x1="22" y1="22" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"></stop>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.14"></stop>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.34"></stop>
+            </linearGradient>
+            <linearGradient id="introGlassPane1" x1="14" y1="14" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.92"></stop>
+              <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.56"></stop>
+            </linearGradient>
+            <linearGradient id="introGlassPane2" x1="118" y1="14" x2="54" y2="78" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FB7185" stop-opacity="0.92"></stop>
+              <stop offset="100%" stop-color="#F472B6" stop-opacity="0.56"></stop>
+            </linearGradient>
+            <linearGradient id="introGlassPane3" x1="14" y1="118" x2="78" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#818CF8" stop-opacity="0.92"></stop>
+              <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.54"></stop>
+            </linearGradient>
+            <linearGradient id="introGlassPane4" x1="118" y1="118" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.92"></stop>
+              <stop offset="100%" stop-color="#34D399" stop-opacity="0.58"></stop>
+            </linearGradient>
+            <linearGradient id="introGlassGloss" x1="14" y1="14" x2="86" y2="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"></stop>
+              <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.08"></stop>
               <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
             </linearGradient>
-            <clipPath id="meridianChassisClip">
-              <rect x="14" y="14" width="92" height="92" rx="22"></rect>
-            </clipPath>
+            <linearGradient id="introGlassSheen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.52"></stop>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="introGlassPrism" x1="40" y1="36" x2="92" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"></stop>
+              <stop offset="55%" stop-color="#E0F2FE"></stop>
+              <stop offset="100%" stop-color="#FFF1F2"></stop>
+            </linearGradient>
           </defs>
 
-          <!-- Translucent glass square body -->
-          <rect class="intro-glass" x="14" y="14" width="92" height="92" rx="22" fill="rgba(255,255,255,0.04)"></rect>
+          <!-- Translucent frosted colored glass interior -->
+          <g clip-path="url(#introGlassClip)">
+            <rect class="intro-glass" x="14" y="14" width="104" height="104" fill="url(#introGlassBase)"></rect>
 
-          <!-- Specular diagonal light sheen sweeping across chassis -->
-          <g clip-path="url(#meridianChassisClip)">
-            <rect class="intro-sheen" x="-70" y="-10" width="46" height="145" fill="url(#meridianSheenGrad)" transform="rotate(24 60 60)"></rect>
+            <!-- 4 overlapping translucent stained-glass panes -->
+            <g class="intro-pane intro-pane--1">
+              <rect x="18" y="18" width="58" height="58" rx="16" fill="url(#introGlassPane1)" style="mix-blend-mode:screen;"></rect>
+              <rect x="18" y="18" width="58" height="58" rx="16" stroke="rgba(255,255,255,0.42)" stroke-width="1"></rect>
+            </g>
+            <g class="intro-pane intro-pane--2">
+              <rect x="56" y="18" width="58" height="58" rx="16" fill="url(#introGlassPane2)" style="mix-blend-mode:screen;"></rect>
+              <rect x="56" y="18" width="58" height="58" rx="16" stroke="rgba(255,255,255,0.38)" stroke-width="1"></rect>
+            </g>
+            <g class="intro-pane intro-pane--3">
+              <rect x="18" y="56" width="58" height="58" rx="16" fill="url(#introGlassPane3)" style="mix-blend-mode:screen;"></rect>
+              <rect x="18" y="56" width="58" height="58" rx="16" stroke="rgba(255,255,255,0.36)" stroke-width="1"></rect>
+            </g>
+            <g class="intro-pane intro-pane--4">
+              <rect x="56" y="56" width="58" height="58" rx="16" fill="url(#introGlassPane4)" style="mix-blend-mode:screen;"></rect>
+              <rect x="56" y="56" width="58" height="58" rx="16" stroke="rgba(255,255,255,0.4)" stroke-width="1"></rect>
+            </g>
+
+            <!-- Crisp cut-glass geometric bevel lines -->
+            <g class="intro-glass-cuts" stroke="rgba(255,255,255,0.34)" stroke-width="1.1">
+              <line x1="66" y1="14" x2="66" y2="118" pathLength="100"></line>
+              <line x1="14" y1="66" x2="118" y2="66" pathLength="100"></line>
+              <rect x="34" y="34" width="64" height="64" rx="16" stroke="rgba(255,255,255,0.28)" pathLength="100"></rect>
+            </g>
+
+            <!-- Top frosted glass reflection highlight -->
+            <path class="intro-glass-topgloss" d="M14 54 Q66 18 118 46 L118 14 L14 14 Z" fill="url(#introGlassGloss)"></path>
+
+            <!-- Specular diagonal light sheen sweeping across glass cube -->
+            <rect class="intro-sheen" x="-70" y="-12" width="50" height="162" fill="url(#introGlassSheen)" transform="rotate(24 66 66)"></rect>
           </g>
 
-          <!-- Self-drawing outer rounded-square light border -->
-          <rect class="intro-chassis" x="14" y="14" width="92" height="92" rx="22" stroke="url(#meridianBorderGrad)" stroke-width="1.8" pathLength="100"></rect>
+          <!-- Self-drawing iridescent outer glass rim -->
+          <rect class="intro-chassis" x="14" y="14" width="104" height="104" rx="26" stroke="url(#introGlassRim)" stroke-width="2.2" pathLength="100"></rect>
+          <rect class="intro-inner-sq" x="18.5" y="18.5" width="95" height="95" rx="22" stroke="url(#introGlassInnerRim)" stroke-width="1" pathLength="100"></rect>
 
-          <!-- Precision inset square aperture -->
-          <rect class="intro-inner-sq" x="28" y="28" width="64" height="64" rx="14" stroke="rgba(255,255,255,0.28)" stroke-width="1" pathLength="100"></rect>
-
-          <!-- 4 cardinal meridian light rays -->
-          <g class="intro-rays-cardinal" stroke="rgba(255,255,255,0.88)" stroke-width="1.4" stroke-linecap="round">
-            <line x1="60" y1="20" x2="60" y2="38"></line>
-            <line x1="60" y1="82" x2="60" y2="100"></line>
-            <line x1="20" y1="60" x2="38" y2="60"></line>
-            <line x1="82" y1="60" x2="100" y2="60"></line>
-          </g>
-
-          <!-- 4 diagonal orbiting light glints -->
-          <g class="intro-rays-diag" stroke="rgba(186,217,230,0.75)" stroke-width="1.2" stroke-linecap="round">
-            <line x1="35" y1="35" x2="43" y2="43"></line>
-            <line x1="85" y1="35" x2="77" y2="43"></line>
-            <line x1="35" y1="85" x2="43" y2="77"></line>
-            <line x1="85" y1="85" x2="77" y2="77"></line>
-          </g>
-
-          <!-- Luminous 4-point star prism core -->
-          <path class="intro-prism" d="M60 35 L65.8 54.2 L85 60 L65.8 65.8 L60 85 L54.2 65.8 L35 60 L54.2 54.2 Z" fill="url(#meridianPrismGrad)"></path>
-          <circle class="intro-core-dot" cx="60" cy="60" r="3.2" fill="#FFFFFF"></circle>
+          <!-- Luminous central 4-point crystal pulse spark -->
+          <path class="intro-prism" d="M66 38 L72.6 59.4 L94 66 L72.6 72.6 L66 94 L59.4 72.6 L38 66 L59.4 59.4 Z" fill="url(#introGlassPrism)"></path>
+          <circle class="intro-core-dot" cx="66" cy="66" r="3.6" fill="#FFFFFF"></circle>
         </svg>
       </div>
 
@@ -118,12 +162,59 @@
         <div class="topbar-brand">
           <a class="brand-lockup" href="#overview" id="brand-home" aria-label="ASEAN PULSE">
             <span class="brand-mark" aria-hidden="true">
-              <svg class="brand-beacon-svg" viewBox="0 0 32 32" width="28" height="28" fill="none">
-                <rect x="4" y="4" width="24" height="24" rx="6.5" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.2"></rect>
-                <g class="brand-star-group">
-                  <path d="M16 7.4L18.1 13.9L24.6 16L18.1 18.1L16 24.6L13.9 18.1L7.4 16L13.9 13.9Z" fill="currentColor"></path>
+              <svg class="brand-beacon-svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+                <defs>
+                  <clipPath id="brandGlassClip">
+                    <rect x="2" y="2" width="36" height="36" rx="10"></rect>
+                  </clipPath>
+                  <linearGradient id="brandGlassBase" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#132238"></stop>
+                    <stop offset="52%" stop-color="#1E1833"></stop>
+                    <stop offset="100%" stop-color="#1A252C"></stop>
+                  </linearGradient>
+                  <linearGradient id="brandGlassRim" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.95"></stop>
+                    <stop offset="36%" stop-color="#C4B5FD" stop-opacity="0.88"></stop>
+                    <stop offset="68%" stop-color="#FDA4AF" stop-opacity="0.88"></stop>
+                    <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.92"></stop>
+                  </linearGradient>
+                  <linearGradient id="brandGlassPane1" x1="2" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.92"></stop>
+                    <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.58"></stop>
+                  </linearGradient>
+                  <linearGradient id="brandGlassPane2" x1="38" y1="2" x2="16" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FB7185" stop-opacity="0.92"></stop>
+                    <stop offset="100%" stop-color="#F472B6" stop-opacity="0.58"></stop>
+                  </linearGradient>
+                  <linearGradient id="brandGlassPane3" x1="2" y1="38" x2="24" y2="16" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#818CF8" stop-opacity="0.92"></stop>
+                    <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.56"></stop>
+                  </linearGradient>
+                  <linearGradient id="brandGlassPane4" x1="38" y1="38" x2="16" y2="16" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.92"></stop>
+                    <stop offset="100%" stop-color="#34D399" stop-opacity="0.58"></stop>
+                  </linearGradient>
+                  <linearGradient id="brandGlassGloss" x1="2" y1="2" x2="28" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"></stop>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <g clip-path="url(#brandGlassClip)">
+                  <rect x="2" y="2" width="36" height="36" fill="url(#brandGlassBase)"></rect>
+                  <g class="brand-glass-facets">
+                    <rect class="brand-pane--1" x="3.5" y="3.5" width="20" height="20" rx="6" fill="url(#brandGlassPane1)" style="mix-blend-mode:screen;"></rect>
+                    <rect class="brand-pane--2" x="16.5" y="3.5" width="20" height="20" rx="6" fill="url(#brandGlassPane2)" style="mix-blend-mode:screen;"></rect>
+                    <rect class="brand-pane--3" x="3.5" y="16.5" width="20" height="20" rx="6" fill="url(#brandGlassPane3)" style="mix-blend-mode:screen;"></rect>
+                    <rect class="brand-pane--4" x="16.5" y="16.5" width="20" height="20" rx="6" fill="url(#brandGlassPane4)" style="mix-blend-mode:screen;"></rect>
+                  </g>
+                  <path d="M2 16 Q20 4 38 14 L38 2 L2 2 Z" fill="url(#brandGlassGloss)"></path>
                 </g>
-                <circle cx="16" cy="16" r="1.4" fill="var(--brand-primary)"></circle>
+                <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="9.4" stroke="url(#brandGlassRim)" stroke-width="1.3"></rect>
+                <rect x="5" y="5" width="30" height="30" rx="7.5" stroke="rgba(255,255,255,0.34)" stroke-width="0.75"></rect>
+                <g class="brand-star-group">
+                  <path d="M20 10.6L22.5 17.5L29.4 20L22.5 22.5L20 29.4L17.5 22.5L10.6 20L17.5 17.5Z" fill="#FFFFFF"></path>
+                </g>
+                <circle cx="20" cy="20" r="1.5" fill="#E0F2FE"></circle>
               </svg>
             </span>
             <span class="brand-title" id="brand-title">ASEAN PULSE</span>
