@@ -3470,15 +3470,28 @@ html.preloader-skip .preloader {
 }
 
 .coss-combobox-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
   padding: var(--space-2);
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-surface);
 }
 
+.coss-search-icon {
+  position: absolute;
+  left: 18px;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
 .coss-combobox-search {
   width: 100%;
   min-height: 36px;
-  padding: 6px 10px;
+  padding: 6px 10px 6px 30px;
   background: var(--bg-canvas);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-xs);
@@ -3800,4 +3813,19 @@ html.preloader-skip .preloader {
 
 .bento-col--cross-right .insight-scroll-list {
   min-height: 140px;
+}
+
+/* Compact Explorer action window cards so confidence row never clips */
+.bento-card .window-card {
+  padding: 10px 12px;
+  gap: 5px;
+}
+
+.bento-card .window-dates {
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.bento-card .confidence-row {
+  padding-top: 6px;
 }

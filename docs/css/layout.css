@@ -748,6 +748,8 @@ html.is-embed-hidden .panel-enter--fade {
 .windows-fill-wrap {
   flex: 1 1 auto;
   min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
   display: flex;
   flex-direction: column;
   justify-content: stretch;

@@ -85,7 +85,7 @@ export function mountCombobox(host, cfg = {}) {
     </button>
     <div class="coss-combobox-popover" hidden>
       <div class="coss-combobox-search-wrap">
-        <svg class="coss-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <svg class="coss-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
         <input type="text" class="coss-combobox-search" placeholder="${esc(searchPlaceholder)}" aria-label="${esc(searchPlaceholder)}" autocomplete="off">
       </div>
       <div class="coss-combobox-list" role="listbox" id="${esc(id)}-listbox"></div>
