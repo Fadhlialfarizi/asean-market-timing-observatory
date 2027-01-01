@@ -103,7 +103,67 @@ function runPreloader() {
   window.setTimeout(finish, 5800);
 }
 
+let themeTransitioning = false;
+
+/**
+ * Generates a unique, organic, blunt-lobed liquid water-wave polygon reveal
+ * radiating outward from (cx, cy) using randomized smooth Fourier harmonics.
+ * Every click produces a fresh abstract contour with zero sharp spikes.
+ */
+function buildLiquidWaveKeyframes(cx, cy, vw, vh) {
+  const maxR = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy));
+  const endR = maxR * 1.24;
+
+  // Fresh randomized smooth harmonic lobes per click (unique every time)
+  const f1 = Math.random() < 0.5 ? 3 : 4;
+  const f2 = Math.random() < 0.5 ? 5 : 6;
+  const f3 = 7 + Math.floor(Math.random() * 3); // 7, 8, or 9
+  const a1 = 0.08 + Math.random() * 0.06;     // dominant broad swell
+  const a2 = 0.04 + Math.random() * 0.045;    // secondary ripple
+  const a3 = 0.018 + Math.random() * 0.025;   // subtle organic shimmer
+  const p1 = Math.random() * Math.PI * 2;
+  const p2 = Math.random() * Math.PI * 2;
+  const p3 = Math.random() * Math.PI * 2;
+  const d1 = (Math.random() < 0.5 ? 1 : -1) * (0.9 + Math.random() * 0.7);
+  const d2 = (Math.random() < 0.5 ? 1 : -1) * (1.3 + Math.random() * 0.9);
+  const d3 = (Math.random() < 0.5 ? 1 : -1) * (1.8 + Math.random() * 1.1);
+
+  const STEPS = 42;
+  const POINTS = 96;
+  const frames = [];
+
+  for (let s = 0; s <= STEPS; s++) {
+    const tNorm = s / STEPS;
+    // Calm cubic ease-in-out radial expansion
+    const eased = tNorm < 0.5
+      ? 4 * tNorm * tNorm * tNorm
+      : 1 - Math.pow(-2 * tNorm + 2, 3) / 2;
+    const baseR = eased * endR;
+    // Smooth lobe envelope: organic wavy spread through mid-flight, cleanly covers corners at end
+    const waveEnv = Math.sin(Math.PI * Math.pow(tNorm, 0.72));
+
+    const pts = new Array(POINTS);
+    for (let i = 0; i < POINTS; i++) {
+      const ang = (i / POINTS) * Math.PI * 2;
+      const wobble = 1 + waveEnv * (
+        a1 * Math.sin(f1 * ang + p1 + tNorm * d1) +
+        a2 * Math.sin(f2 * ang + p2 + tNorm * d2) +
+        a3 * Math.sin(f3 * ang + p3 + tNorm * d3)
+      );
+      const r = Math.max(0, baseR * wobble);
+      const px = cx + Math.cos(ang) * r;
+      const py = cy + Math.sin(ang) * r;
+      pts[i] = `${px.toFixed(1)}px ${py.toFixed(1)}px`;
+    }
+    frames.push({ clipPath: `polygon(${pts.join(',')})` });
+  }
+
+  return frames;
+}
+
 function toggleThemeWithRipple(ev) {
+  if (themeTransitioning) return;
+
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isHidden = document.documentElement.classList.contains('is-embed-hidden');
   if (prefersReduced || isHidden) {
@@ -115,50 +175,55 @@ function toggleThemeWithRipple(ev) {
   const rect = btn ? btn.getBoundingClientRect() : null;
   const x = ev && ev.clientX ? ev.clientX : (rect ? rect.left + rect.width / 2 : window.innerWidth - 36);
   const y = ev && ev.clientY ? ev.clientY : (rect ? rect.top + rect.height / 2 : 32);
-  const maxR = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y)
-  );
+  const keyframes = buildLiquidWaveKeyframes(x, y, window.innerWidth, window.innerHeight);
 
-  // Preferred modern browser API: circular clip-path spreading cleanly from button
+  // Preferred modern API: slow, silky 1.2s abstract liquid water wave spreading from button
   if (typeof document.startViewTransition === 'function') {
+    themeTransitioning = true;
     const vt = document.startViewTransition(() => {
       toggleTheme();
     });
     vt.ready.then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
-            `circle(${Math.ceil(maxR)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
-          ],
-        },
-        {
-          duration: 580,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          pseudoElement: '::view-transition-new(root)',
-        }
-      );
+      const anim = document.documentElement.animate(keyframes, {
+        duration: 1200,
+        easing: 'linear',
+        fill: 'forwards',
+        pseudoElement: '::view-transition-new(root)',
+      });
+      anim.finished.catch(() => {});
     }).catch(() => {});
+    vt.finished.finally(() => {
+      themeTransitioning = false;
+    });
     return;
   }
 
   // Fallback for browsers without startViewTransition
+  themeTransitioning = true;
   const nextIsDark = state.theme !== 'dark';
   const overlay = document.createElement('div');
   overlay.className = 'theme-ripple-overlay';
   overlay.style.background = nextIsDark ? '#0E1015' : '#F5F3F0';
-  overlay.style.clipPath = `circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
   document.body.appendChild(overlay);
-  requestAnimationFrame(() => {
-    overlay.style.transition = 'clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
-    overlay.style.clipPath = `circle(${Math.ceil(maxR)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+
+  const anim = overlay.animate(keyframes, {
+    duration: 1200,
+    easing: 'linear',
+    fill: 'forwards',
   });
+
   window.setTimeout(() => {
     toggleTheme();
+  }, 900);
+
+  anim.finished.finally(() => {
+    overlay.style.transition = 'opacity 360ms ease';
     overlay.style.opacity = '0';
-    window.setTimeout(() => overlay.remove(), 240);
-  }, 320);
+    window.setTimeout(() => {
+      overlay.remove();
+      themeTransitioning = false;
+    }, 380);
+  });
 }
 
 function populateLanguageSelect() {

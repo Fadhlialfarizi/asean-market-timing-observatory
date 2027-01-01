@@ -394,9 +394,9 @@ html.preloader-skip .preloader {
   font-weight: var(--weight-semibold);
   letter-spacing: 0.02em;
   cursor: pointer;
-  transition: border-color 200ms var(--ease-out),
-              background-color 220ms var(--ease-out),
-              transform 220ms var(--ease-spring);
+  transition: border-color 300ms var(--ease-out),
+              background-color 340ms var(--ease-out),
+              transform 360ms var(--ease-out);
 }
 
 .lang-picker-btn:hover {
@@ -446,7 +446,7 @@ html.preloader-skip .preloader {
   background: var(--bg-surface);
   box-shadow: var(--shadow-md);
   transform-origin: top right;
-  animation: popoverReveal 180ms var(--ease-out) both;
+  animation: popoverReveal 320ms var(--ease-out) both;
 }
 
 .lang-option {
@@ -619,9 +619,9 @@ html.preloader-skip .preloader {
   opacity: 0;
   pointer-events: none;
   transform: translate3d(0, 0, 0);
-  transition: transform 320ms var(--ease-spring),
-              width 320ms var(--ease-spring),
-              opacity 180ms var(--ease-out);
+  transition: transform 460ms var(--ease-out),
+              width 460ms var(--ease-out),
+              opacity 300ms var(--ease-out);
   will-change: transform, width;
 }
 
@@ -736,10 +736,10 @@ html.preloader-skip .preloader {
   background: var(--bg-surface);
   color: var(--ink-secondary);
   cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-standard),
-              background-color 220ms var(--ease-out),
-              border-color 220ms var(--ease-out),
-              transform 240ms var(--ease-spring);
+  transition: color 340ms var(--ease-out),
+              background-color 360ms var(--ease-out),
+              border-color 320ms var(--ease-out),
+              transform 480ms var(--ease-out);
 }
 
 .theme-toggle:hover {
@@ -1044,10 +1044,10 @@ html.preloader-skip .preloader {
   letter-spacing: -0.01em;
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(14, 16, 21, 0.12);
-  transition: background-color 240ms var(--ease-out),
-              color 220ms var(--ease-out),
-              box-shadow 260ms var(--ease-out),
-              transform 240ms var(--ease-spring);
+  transition: background-color 360ms var(--ease-out),
+              color 320ms var(--ease-out),
+              box-shadow 420ms var(--ease-out),
+              transform 420ms var(--ease-out);
 }
 
 .hero-pill-cta:hover {
@@ -1072,7 +1072,7 @@ html.preloader-skip .preloader {
   display: flex;
   flex-direction: column;
   transform: translate3d(0, 0, 0);
-  transition: transform 340ms var(--ease-spring);
+  transition: transform 460ms var(--ease-out);
 }
 
 .hero-pill-cta:hover .pill-cta-track,
@@ -1089,8 +1089,8 @@ html.preloader-skip .preloader {
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.14);
   color: currentColor;
-  transition: transform 300ms var(--ease-spring),
-              background-color 220ms var(--ease-out);
+  transition: transform 440ms var(--ease-out),
+              background-color 320ms var(--ease-out);
 }
 
 [data-theme="dark"] .pill-cta-arrow {
@@ -1100,12 +1100,12 @@ html.preloader-skip .preloader {
 .pill-cta-arrow svg {
   width: 14px;
   height: 14px;
-  transition: transform 280ms var(--ease-spring);
+  transition: transform 420ms var(--ease-out);
 }
 
 .hero-pill-cta:hover .pill-cta-arrow svg,
 .hero-pill-cta:focus-visible .pill-cta-arrow svg {
-  transform: translateX(2.5px);
+  transform: translateX(3px);
 }
 
 /* Secondary Minimal Ghost Text CTA w/ Animated Hairline Underline */
@@ -1123,7 +1123,7 @@ html.preloader-skip .preloader {
   font-weight: var(--weight-medium);
   letter-spacing: -0.01em;
   cursor: pointer;
-  transition: color 200ms var(--ease-out), transform 220ms var(--ease-spring);
+  transition: color 320ms var(--ease-out), transform 360ms var(--ease-out);
 }
 
 .hero-ghost-cta::after {
@@ -1136,7 +1136,7 @@ html.preloader-skip .preloader {
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 280ms var(--ease-out);
+  transition: transform 440ms var(--ease-out);
 }
 
 .hero-ghost-cta:hover {
@@ -1209,9 +1209,9 @@ html.preloader-skip .preloader {
              scale(var(--arc-scale, 1));
   transform-origin: center 55%;
   will-change: transform;
-  transition: transform 320ms var(--ease-spring),
-              box-shadow 300ms var(--ease-out),
-              border-color 200ms var(--ease-standard);
+  transition: transform 440ms var(--ease-out),
+              box-shadow 420ms var(--ease-out),
+              border-color 300ms var(--ease-out);
 }
 
 [data-theme="dark"] .wheel-card {
@@ -2880,29 +2880,29 @@ html.preloader-skip .preloader {
 
 .panel-enter,
 .panel-enter--fade {
-  animation: panelFadeSlide 280ms var(--ease-out) both;
+  animation: panelFadeSlide 460ms var(--ease-out) both;
 }
 
 .panel-enter--right {
-  animation: panelSlideRight 280ms var(--ease-out) both;
+  animation: panelSlideRight 460ms var(--ease-out) both;
 }
 
 .panel-enter--left {
-  animation: panelSlideLeft 280ms var(--ease-out) both;
+  animation: panelSlideLeft 460ms var(--ease-out) both;
 }
 
 @keyframes panelFadeSlide {
-  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes panelSlideRight {
-  from { opacity: 0; transform: translate3d(18px, 0, 0); }
+  from { opacity: 0; transform: translate3d(22px, 0, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes panelSlideLeft {
-  from { opacity: 0; transform: translate3d(-18px, 0, 0); }
+  from { opacity: 0; transform: translate3d(-22px, 0, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
@@ -3460,7 +3460,7 @@ html.preloader-skip .preloader {
   box-shadow: var(--shadow-md);
   overflow: hidden;
   transform-origin: top center;
-  animation: popoverReveal 180ms var(--ease-out) both;
+  animation: popoverReveal 320ms var(--ease-out) both;
 }
 
 @keyframes popoverReveal {
