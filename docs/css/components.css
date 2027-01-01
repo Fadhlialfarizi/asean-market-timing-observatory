@@ -4,7 +4,7 @@
    fanned 4-card photo deck, dark obsidian stage, collapsible tech drawers
    ========================================================================== */
 
-/* --- 0. Colorful Prismatic Glass Square 5-Second Kinetic Intro --- */
+/* --- 0. Pure Colored Glass Square 5-Second Kinetic Intro --- */
 html.preloader-skip .preloader {
   display: none !important;
 }
@@ -34,13 +34,13 @@ html.preloader-skip .preloader {
   height: min(76vmin, 620px);
   border-radius: 50%;
   background:
-    radial-gradient(circle at 28% 30%, rgba(56, 189, 248, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 72% 28%, rgba(251, 113, 133, 0.24) 0%, transparent 46%),
-    radial-gradient(circle at 28% 72%, rgba(129, 140, 248, 0.26) 0%, transparent 46%),
-    radial-gradient(circle at 74% 72%, rgba(251, 191, 36, 0.20) 0%, transparent 48%);
-  filter: blur(42px);
+    radial-gradient(circle at 28% 30%, rgba(142, 197, 232, 0.3) 0%, transparent 48%),
+    radial-gradient(circle at 72% 34%, rgba(239, 206, 190, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 32% 72%, rgba(213, 198, 224, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 72% 74%, rgba(125, 163, 187, 0.26) 0%, transparent 48%);
+  filter: blur(44px);
   opacity: 0;
-  transform: scale(0.62) rotate(-14deg);
+  transform: scale(0.62) rotate(-12deg);
   animation: introAuraBloom 4.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   pointer-events: none;
 }
@@ -85,84 +85,104 @@ html.preloader-skip .preloader {
 
 .intro-prism-orb {
   position: absolute;
-  inset: 12px;
-  border-radius: 30px;
-  background: conic-gradient(from 0deg, #38BDF8, #A78BFA, #FB7185, #FBBF24, #34D399, #38BDF8);
+  inset: 10px;
+  border-radius: 32px;
+  background: conic-gradient(from 0deg, #8EC5E8, #D5C6E0, #EFCEBE, #EBC9AE, #7DA3BB, #8EC5E8);
   filter: blur(26px);
   opacity: 0;
   transform: scale(0.7);
   animation: introPrismOrbGlow 4.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-             introOrbSpin 8s linear infinite;
+             introOrbSpin 10s linear infinite;
   pointer-events: none;
 }
 
 .intro-halo {
   position: absolute;
-  inset: 14px;
-  border-radius: 26px;
-  border: 1px solid rgba(125, 211, 252, 0.5);
+  inset: 4px;
+  border-radius: 28px;
+  border: 1px solid rgba(156, 194, 222, 0.52);
   opacity: 0;
-  transform: scale(0.86);
+  transform: scale(0.9);
   animation: introHaloPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) 1.15s infinite;
   pointer-events: none;
 }
 
 .intro-halo--delayed {
-  border-color: rgba(253, 164, 175, 0.44);
+  border-color: rgba(239, 206, 190, 0.48);
   animation-delay: 2.05s;
 }
 
-.intro-beacon-svg {
+.intro-glass-tile {
   position: relative;
   z-index: 2;
+  width: 124px;
+  height: 124px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #1A222E;
+  box-shadow:
+    0 24px 60px rgba(8, 10, 15, 0.58),
+    0 8px 28px rgba(156, 194, 222, 0.28),
+    0 0 22px rgba(239, 206, 190, 0.22);
+  opacity: 0;
+  transform: scale(0.82) translateY(10px);
+  filter: blur(14px);
+  animation: introTileBloom 1.1s cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards,
+             introTileFloat 4.2s ease-in-out 1.35s infinite;
+}
+
+.intro-glass-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1.18);
+  filter: saturate(1.22) contrast(1.06);
+  animation: introPhotoDrift 4.4s cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
+}
+
+.intro-glass-chroma {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(circle at 24% 22%, rgba(142, 197, 232, 0.36) 0%, transparent 52%),
+    radial-gradient(circle at 78% 38%, rgba(239, 206, 190, 0.36) 0%, transparent 50%),
+    radial-gradient(circle at 28% 82%, rgba(213, 198, 224, 0.32) 0%, transparent 52%),
+    radial-gradient(circle at 78% 84%, rgba(95, 138, 150, 0.32) 0%, transparent 52%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: introChromaDrift 4.6s ease-in-out infinite alternate;
+}
+
+.intro-glass-gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.1) 34%, transparent 56%);
+  pointer-events: none;
+}
+
+.intro-glass-sheen {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -75%;
+  width: 52%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.54) 50%, transparent 100%);
+  transform: skewX(-18deg) translateX(0);
+  pointer-events: none;
+  animation: introTileSheen 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards,
+             introTileSheen 1.35s cubic-bezier(0.22, 1, 0.36, 1) 3.3s forwards;
+}
+
+.intro-rim-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
   width: 132px;
   height: 132px;
+  pointer-events: none;
   overflow: visible;
-  filter: drop-shadow(0 10px 28px rgba(56, 189, 248, 0.24)) drop-shadow(0 0 18px rgba(251, 113, 133, 0.16));
-  animation: introBeaconFloat 4.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.intro-glass {
-  opacity: 0;
-  animation: introFadeIn 650ms ease 250ms forwards;
-}
-
-.intro-pane {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.intro-pane--1 {
-  animation: introPaneAssemble1 920ms cubic-bezier(0.22, 1.15, 0.36, 1) 360ms forwards,
-             introPaneDrift1 3.4s ease-in-out 1.45s infinite;
-}
-
-.intro-pane--2 {
-  animation: introPaneAssemble2 920ms cubic-bezier(0.22, 1.15, 0.36, 1) 480ms forwards,
-             introPaneDrift2 3.6s ease-in-out 1.55s infinite;
-}
-
-.intro-pane--3 {
-  animation: introPaneAssemble3 920ms cubic-bezier(0.22, 1.15, 0.36, 1) 600ms forwards,
-             introPaneDrift3 3.5s ease-in-out 1.65s infinite;
-}
-
-.intro-pane--4 {
-  animation: introPaneAssemble4 920ms cubic-bezier(0.22, 1.15, 0.36, 1) 720ms forwards,
-             introPaneDrift4 3.7s ease-in-out 1.75s infinite;
-}
-
-.intro-glass-cuts line,
-.intro-glass-cuts rect {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: introStrokeDraw 820ms cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
-}
-
-.intro-glass-topgloss {
-  opacity: 0;
-  animation: introFadeIn 700ms ease 1.1s forwards;
 }
 
 .intro-chassis {
@@ -177,28 +197,6 @@ html.preloader-skip .preloader {
   transform-origin: 66px 66px;
   animation: introStrokeDraw 850ms cubic-bezier(0.22, 1, 0.36, 1) 760ms forwards,
              introInnerBreath 3.2s ease-in-out 1.65s infinite;
-}
-
-.intro-sheen {
-  transform: translateX(-132px) rotate(24deg);
-  transform-origin: 66px 66px;
-  animation: introSheenSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.75s forwards,
-             introSheenSweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) 3.35s forwards;
-}
-
-.intro-prism {
-  opacity: 0;
-  transform-origin: 66px 66px;
-  transform: scale(0.2) rotate(-52deg);
-  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.7));
-  animation: introPrismIgnite 900ms cubic-bezier(0.34, 1.42, 0.64, 1) 1.18s forwards,
-             introPrismPulse 2.6s ease-in-out 2.15s infinite;
-}
-
-.intro-core-dot {
-  opacity: 0;
-  transform-origin: 66px 66px;
-  animation: introFadeIn 450ms ease 1.5s forwards;
 }
 
 .intro-wordmark-block {
@@ -273,7 +271,7 @@ html.preloader-skip .preloader {
   display: block;
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #38BDF8, #A78BFA, #FB7185, #FBBF24);
+  background: linear-gradient(90deg, #9CC2DE, #EBC9AE, #EFCEBE, #7DA3BB);
 }
 
 .preloader-pct {
@@ -317,17 +315,17 @@ html.preloader-skip .preloader {
 }
 
 @keyframes introAuraBloom {
-  0%   { opacity: 0; transform: scale(0.62) rotate(-14deg); }
+  0%   { opacity: 0; transform: scale(0.62) rotate(-12deg); }
   30%  { opacity: 0.85; transform: scale(1.0) rotate(0deg); }
   72%  { opacity: 1; transform: scale(1.08) rotate(8deg); }
-  100% { opacity: 0.82; transform: scale(1.02) rotate(14deg); }
+  100% { opacity: 0.82; transform: scale(1.02) rotate(12deg); }
 }
 
 @keyframes introPrismOrbGlow {
   0%   { opacity: 0; transform: scale(0.65); }
-  30%  { opacity: 0.42; transform: scale(0.95); }
-  72%  { opacity: 0.52; transform: scale(1.06); }
-  100% { opacity: 0.44; transform: scale(1.02); }
+  30%  { opacity: 0.36; transform: scale(0.95); }
+  72%  { opacity: 0.46; transform: scale(1.06); }
+  100% { opacity: 0.38; transform: scale(1.02); }
 }
 
 @keyframes introOrbSpin {
@@ -335,57 +333,35 @@ html.preloader-skip .preloader {
   to   { transform: rotate(360deg) scale(1); }
 }
 
-@keyframes introPaneAssemble1 {
-  0%   { opacity: 0; transform: translate(-26px, -26px) scale(0.68) rotate(-14deg); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+@keyframes introTileBloom {
+  0%   { opacity: 0; transform: scale(0.82) translateY(10px); filter: blur(14px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
 }
 
-@keyframes introPaneAssemble2 {
-  0%   { opacity: 0; transform: translate(26px, -26px) scale(0.68) rotate(14deg); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+@keyframes introTileFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-4px) scale(1.02); }
 }
 
-@keyframes introPaneAssemble3 {
-  0%   { opacity: 0; transform: translate(-26px, 26px) scale(0.68) rotate(12deg); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+@keyframes introPhotoDrift {
+  from { transform: scale(1.18); }
+  to   { transform: scale(1.03); }
 }
 
-@keyframes introPaneAssemble4 {
-  0%   { opacity: 0; transform: translate(26px, 26px) scale(0.68) rotate(-12deg); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+@keyframes introChromaDrift {
+  0%   { transform: translate(-4%, -3%) scale(1); opacity: 0.72; }
+  100% { transform: translate(4%, 3%) scale(1.08); opacity: 0.94; }
 }
 
-@keyframes introPaneDrift1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(2px, 2px) scale(1.03); }
-}
-
-@keyframes introPaneDrift2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(-2px, 2px) scale(1.03); }
-}
-
-@keyframes introPaneDrift3 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(2px, -2px) scale(1.03); }
-}
-
-@keyframes introPaneDrift4 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(-2px, -2px) scale(1.03); }
+@keyframes introTileSheen {
+  from { transform: skewX(-18deg) translateX(0); }
+  to   { transform: skewX(-18deg) translateX(460%); }
 }
 
 @keyframes introGridFade {
   0%   { opacity: 0; }
   30%  { opacity: 0.9; }
   100% { opacity: 0.55; }
-}
-
-@keyframes introBeaconFloat {
-  0%   { transform: scale(0.86) translateY(10px); }
-  32%  { transform: scale(1) translateY(0); }
-  75%  { transform: scale(1.03) translateY(-4px); }
-  100% { transform: scale(1) translateY(0); }
 }
 
 @keyframes introStrokeDraw {
@@ -398,26 +374,12 @@ html.preloader-skip .preloader {
 
 @keyframes introInnerBreath {
   0%, 100% { opacity: 0.36; transform: scale(1); }
-  50%      { opacity: 0.78; transform: scale(1.02); }
-}
-
-@keyframes introSheenSweep {
-  from { transform: translateX(-132px) rotate(24deg); }
-  to   { transform: translateX(168px) rotate(24deg); }
-}
-
-@keyframes introPrismIgnite {
-  to { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-
-@keyframes introPrismPulse {
-  0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.55)); }
-  50%      { transform: scale(1.08) rotate(0deg); filter: drop-shadow(0 0 24px rgba(125, 211, 252, 0.85)) drop-shadow(0 0 12px rgba(251, 113, 133, 0.55)); }
+  50%      { opacity: 0.78; transform: scale(1.015); }
 }
 
 @keyframes introHaloPulse {
-  0%   { opacity: 0.6; transform: scale(0.95); }
-  100% { opacity: 0; transform: scale(1.66); }
+  0%   { opacity: 0.58; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(1.62); }
 }
 
 @keyframes introAxisGrow {
@@ -604,74 +566,77 @@ html.preloader-skip .preloader {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: transparent;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #E8ECEF;
   flex-shrink: 0;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.58);
   box-shadow:
-    0 5px 14px rgba(56, 189, 248, 0.22),
-    0 2px 8px rgba(251, 113, 133, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    0 5px 14px rgba(31, 36, 48, 0.14),
+    0 2px 8px rgba(156, 194, 222, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
   transition: box-shadow 280ms var(--ease-out),
               transform 260ms var(--ease-spring);
 }
 
 [data-theme="dark"] .brand-mark {
+  border-color: rgba(255, 255, 255, 0.42);
   box-shadow:
-    0 0 18px rgba(56, 189, 248, 0.34),
-    0 0 10px rgba(251, 113, 133, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    0 0 16px rgba(156, 194, 222, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
 }
 
 .brand-mark::after {
   content: "";
   position: absolute;
   inset: -40%;
-  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.52) 50%, transparent 65%);
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.58) 50%, transparent 65%);
   transform: translateX(-100%);
   transition: transform 560ms var(--ease-out);
   pointer-events: none;
   z-index: 2;
 }
 
-.brand-beacon-svg {
-  position: relative;
-  z-index: 1;
-  width: 42px;
-  height: 42px;
+.brand-glass-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
+  transform: scale(1.08);
+  filter: saturate(1.24) contrast(1.05);
+  transition: transform 420ms var(--ease-out);
 }
 
-.brand-glass-facets {
-  transform-origin: 20px 20px;
-  transition: transform 460ms var(--ease-spring);
-}
-
-.brand-star-group {
-  transform-origin: 20px 20px;
-  transition: transform 460ms var(--ease-spring);
+.brand-glass-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 58%),
+    radial-gradient(circle at 20% 20%, rgba(142, 197, 232, 0.28) 0%, transparent 54%),
+    radial-gradient(circle at 82% 76%, rgba(239, 206, 190, 0.28) 0%, transparent 54%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
 
 .brand-lockup:hover .brand-mark {
   transform: translateY(-1px) scale(1.06);
   box-shadow:
-    0 8px 20px rgba(56, 189, 248, 0.32),
-    0 4px 12px rgba(251, 113, 133, 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 8px 20px rgba(31, 36, 48, 0.18),
+    0 4px 14px rgba(156, 194, 222, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .brand-lockup:hover .brand-mark::after {
   transform: translateX(100%);
 }
 
-.brand-lockup:hover .brand-glass-facets {
-  transform: rotate(-12deg) scale(1.04);
-}
-
-.brand-lockup:hover .brand-star-group {
-  transform: rotate(45deg);
+.brand-lockup:hover .brand-glass-photo {
+  transform: scale(1.16);
 }
 
 .brand-logo-svg {
