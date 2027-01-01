@@ -45,71 +45,62 @@ function runPreloader() {
     return;
   }
 
-  const img = document.getElementById('preloader-img');
   const fill = document.getElementById('preloader-fill');
   const pct = document.getElementById('preloader-pct');
-  const frames = [
-    './assets/photos/harbour-chip.webp',
-    './assets/photos/sector-fashion.webp',
-    './assets/photos/sector-fb.webp',
-    './assets/photos/sector-travel.webp',
-    './assets/photos/sector-realestate.webp',
-  ];
+  const skipBtn = document.getElementById('preloader-skip-btn');
 
-  // Warm images quietly for crisp transitions
-  frames.forEach((src) => {
-    const p = new Image();
-    p.src = src;
-  });
-
-  const totalMs = 1350;
+  // 5-second modern kinetic choreography matching CSS keyframes
+  const totalMs = 4650;
   const startTime = performance.now();
-  let lastIdx = 0;
   let finished = false;
   let rafId = 0;
+
+  const onKeyDown = (ev) => {
+    if (ev.key === 'Escape') finish();
+  };
 
   const finish = () => {
     if (finished) return;
     finished = true;
     if (rafId) window.cancelAnimationFrame(rafId);
+    document.removeEventListener('keydown', onKeyDown);
     if (fill) fill.style.width = '100%';
     if (pct) pct.textContent = '100%';
-    try { window.sessionStorage.setItem('amto.preloaderSeen', '1'); } catch (_) {}
     preloader.classList.add('is-leaving');
     window.setTimeout(markCoverReady, 220);
     window.setTimeout(() => preloader.remove(), 760);
   };
 
+  document.addEventListener('keydown', onKeyDown);
+  if (skipBtn) {
+    skipBtn.addEventListener('click', finish, { once: true });
+    window.setTimeout(() => {
+      if (!finished) skipBtn.classList.add('is-visible');
+    }, 1150);
+  }
+
   const tick = (now) => {
     if (finished) return;
-    const progress = Math.min(1, (now - startTime) / totalMs);
-    const eased = 1 - Math.pow(1 - progress, 2.2);
+    const raw = Math.min(1, (now - startTime) / totalMs);
+    // Smooth editorial pacing: brisk start, poised mid-phase, crisp settle
+    const eased = raw < 0.5
+      ? 2 * raw * raw
+      : 1 - Math.pow(-2 * raw + 2, 2) / 2;
     const pctVal = Math.round(eased * 100);
     if (fill) fill.style.width = `${(eased * 100).toFixed(1)}%`;
     if (pct) pct.textContent = `${String(pctVal).padStart(2, '0')}%`;
 
-    const frameIdx = Math.min(frames.length - 1, Math.floor(progress * frames.length));
-    if (frameIdx !== lastIdx) {
-      lastIdx = frameIdx;
-      if (img) {
-        img.classList.remove('is-swap');
-        void img.offsetWidth;
-        img.src = frames[frameIdx];
-        img.classList.add('is-swap');
-      }
-    }
-
-    if (progress < 1) {
+    if (raw < 1) {
       rafId = window.requestAnimationFrame(tick);
     } else {
-      window.setTimeout(finish, 140);
+      window.setTimeout(finish, 260);
     }
   };
 
   rafId = window.requestAnimationFrame(tick);
 
-  // Hard failsafe so preloader can never stall
-  window.setTimeout(finish, 2600);
+  // Hard failsafe (~5.8s) so intro can never stall
+  window.setTimeout(finish, 5800);
 }
 
 function toggleThemeWithRipple(ev) {

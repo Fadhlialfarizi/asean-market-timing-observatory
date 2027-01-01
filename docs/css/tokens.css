@@ -5,11 +5,27 @@
    WCAG 2.2 AA Verified (Normal Text >= 4.5:1, Large Text & UI >= 3.0:1)
    ========================================================================== */
 
-/* --- 0. Local Self-Hosted Inter & Editorial Serif Fonts (Zero CDN) --- */
+/* --- 0. Local Self-Hosted Bespoke 3-Font System (Zero CDN) --- */
 @font-face {
   font-family: "Inter";
   src: url("../fonts/inter-var.woff2") format("woff2");
   font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 600;
   font-style: normal;
   font-display: swap;
 }
@@ -188,10 +204,10 @@
   --bklit-glass-ink: #262D38;
   --bklit-glass-muted: #585760;
 
-  /* --- 9. Typography System (Editorial Display Serif + Inter UI, 4-Size Discipline) --- */
-  --font-display: "Editorial Serif", "Iowan Old Style", "Georgia", "Times New Roman", serif;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* --- 9. Typography System (Newsreader Serif + Plus Jakarta Sans + JetBrains Mono) --- */
+  --font-display: "Editorial Serif", "Iowan Old Style", "Georgia", serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-ui: var(--font-sans);
 
   /* Disciplined 4-Step Editorial Type Scale */
