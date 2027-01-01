@@ -62,16 +62,6 @@ function syncChromeText() {
     setText(`tab-label-${id}`, t(`nav.${id}Short`, null, t(`nav.${id}`)));
   }
 
-  // Concise persistent disclaimer (always visible standalone & embedded)
-  const discEl = document.getElementById('disclaimer-text');
-  if (discEl) {
-    discEl.innerHTML = '';
-    const strong = document.createElement('strong');
-    strong.textContent = `${t('banners.disclaimerTitle')}: `;
-    discEl.appendChild(strong);
-    discEl.appendChild(document.createTextNode(t('banners.disclaimerShort', null, t('banners.disclaimerBody'))));
-  }
-
   // Ultra-slim translation transparency badge for ALL 10 non-ID/EN languages
   const transBanner = document.getElementById('translation-banner');
   if (transBanner) {
@@ -95,14 +85,6 @@ function syncChromeText() {
   const moon = document.getElementById('theme-icon-moon');
   if (sun) sun.hidden = !isDark;
   if (moon) moon.hidden = isDark;
-
-  // Footer
-  setText('footer-open-note', t('footer.dataOpenNote'));
-  const m = state.data.manifest;
-  setText(
-    'footer-meta',
-    m ? `${t('footer.updatedLabel')}: ${formatDateShort(m.generated_at_utc)} · ${m.counts?.countries || 11} × ${m.counts?.sectors || 16}` : '—'
-  );
 }
 
 function syncTabSelection() {
@@ -125,12 +107,105 @@ function syncTabSelection() {
   }
 }
 
+function bindPhotoWheel(panel) {
+  const wheel = panel.querySelector('#overview-photo-wheel');
+  if (!wheel || wheel.dataset.bound === '1') return;
+  wheel.dataset.bound = '1';
+
+  const cards = Array.from(wheel.querySelectorAll('.wheel-card'));
+  const prevBtn = panel.querySelector('[data-wheel-dir="-1"]');
+  const nextBtn = panel.querySelector('[data-wheel-dir="1"]');
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = 0;
+
+  const updateArc = () => {
+    rafId = 0;
+    const isHidden = document.documentElement.classList.contains('is-embed-hidden');
+    if (prefersReduced || isHidden || window.innerWidth < 640) {
+      for (const c of cards) {
+        c.style.removeProperty('--arc-rot');
+        c.style.removeProperty('--arc-y');
+      }
+      return;
+    }
+    const wRect = wheel.getBoundingClientRect();
+    const center = wRect.left + wRect.width / 2;
+    const half = Math.max(1, wRect.width / 2);
+    for (const c of cards) {
+      const r = c.getBoundingClientRect();
+      const norm = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - center) / half));
+      c.style.setProperty('--arc-rot', `${(norm * 5.2).toFixed(2)}deg`);
+      c.style.setProperty('--arc-y', `${(Math.pow(norm, 2) * 18).toFixed(1)}px`);
+    }
+  };
+
+  const scheduleArc = () => {
+    if (!rafId) rafId = window.requestAnimationFrame(updateArc);
+  };
+
+  const updateButtons = () => {
+    if (prevBtn) prevBtn.disabled = wheel.scrollLeft <= 6;
+    if (nextBtn) nextBtn.disabled = wheel.scrollLeft >= wheel.scrollWidth - wheel.clientWidth - 6;
+  };
+
+  wheel.addEventListener('scroll', () => {
+    scheduleArc();
+    updateButtons();
+  }, { passive: true });
+  window.addEventListener('resize', scheduleArc, { passive: true });
+
+  // Quiet pointer drag-to-scroll (distinguishing click vs drag)
+  let dragging = false;
+  let moved = false;
+  let startX = 0;
+  let startScroll = 0;
+  wheel.addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
+    dragging = true;
+    moved = false;
+    startX = ev.clientX;
+    startScroll = wheel.scrollLeft;
+    wheel.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', (ev) => {
+    if (!dragging) return;
+    const dx = ev.clientX - startX;
+    if (Math.abs(dx) > 5) moved = true;
+    wheel.scrollLeft = startScroll - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    wheel.classList.remove('is-dragging');
+  });
+  wheel.addEventListener('click', (ev) => {
+    if (moved) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      moved = false;
+    }
+  }, true);
+
+  // Prev / Next arrow navigation
+  const scrollStep = (dir) => {
+    const step = Math.max(240, Math.round(wheel.clientWidth * 0.68));
+    wheel.scrollBy({ left: dir * step, behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
+  prevBtn?.addEventListener('click', () => scrollStep(-1));
+  nextBtn?.addEventListener('click', () => scrollStep(1));
+
+  // Initial arc + button state
+  scheduleArc();
+  updateButtons();
+}
+
 function renderActivePanel() {
   const panel = document.getElementById(`panel-${state.activeTab}`);
   if (!panel) return;
   switch (state.activeTab) {
     case 'overview':
       renderOverviewTab(panel, state);
+      bindPhotoWheel(panel);
       break;
     case 'explorer':
       renderExplorerTab(panel, state);

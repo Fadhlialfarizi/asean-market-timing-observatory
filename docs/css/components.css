@@ -424,14 +424,14 @@
   transform: translateX(3px);
 }
 
-/* --- 4. Pure Unobstructed 4-Card Fanned Photo Arc (Zero Scrim / Clutter) --- */
-.deck-card {
+/* --- 4. Pure Unobstructed 16-Sector Scrollable Curved Photo Wheel --- */
+.wheel-card {
   position: relative;
+  flex: 0 0 212px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   aspect-ratio: 3 / 4;
-  width: 100%;
   padding: var(--space-3);
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: var(--radius-lg);
@@ -439,30 +439,31 @@
   background: var(--bg-subtle);
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 12px 30px rgba(31, 36, 48, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  scroll-snap-align: center;
+  box-shadow: 0 12px 28px rgba(31, 36, 48, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  transform: rotate(var(--arc-rot, 0deg)) translateY(var(--arc-y, 0px));
   transform-origin: center bottom;
-  transition: transform 380ms var(--ease-out),
-              box-shadow 380ms var(--ease-out);
+  will-change: transform;
+  transition: transform 280ms var(--ease-out),
+              box-shadow 280ms var(--ease-out);
 }
 
-[data-theme="dark"] .deck-card {
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
-}
-
-/* Graceful Tidewell Arc on Tablet & Desktop */
 @media (min-width: 768px) {
-  .deck-card:nth-child(1) { transform: rotate(-5.5deg) translateY(18px); }
-  .deck-card:nth-child(2) { transform: rotate(-1.8deg) translateY(2px); }
-  .deck-card:nth-child(3) { transform: rotate(1.8deg) translateY(2px); }
-  .deck-card:nth-child(4) { transform: rotate(5.5deg) translateY(18px); }
+  .wheel-card {
+    flex: 0 0 232px;
+  }
 }
 
-.deck-card:hover,
-.deck-card:focus-visible {
-  transform: rotate(0deg) translateY(-10px) scale(1.02);
+[data-theme="dark"] .wheel-card {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.46);
+}
+
+.wheel-card:hover,
+.wheel-card:focus-visible {
+  transform: rotate(0deg) translateY(-10px) scale(1.022);
   z-index: 4;
-  box-shadow: 0 24px 52px rgba(18, 20, 27, 0.2);
+  box-shadow: 0 24px 48px rgba(18, 20, 27, 0.2);
 }
 
 .deck-card-img {
@@ -472,11 +473,61 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  pointer-events: none;
+  user-select: none;
   transition: transform 480ms var(--ease-out);
 }
 
-.deck-card:hover .deck-card-img {
+.wheel-card:hover .deck-card-img {
   transform: scale(1.035);
+}
+
+/* Quiet Floating Prev/Next Arrows */
+.wheel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: var(--bg-topbar);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease-standard),
+              background-color var(--dur-fast) var(--ease-standard),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .wheel-nav {
+    display: inline-flex;
+  }
+}
+
+.wheel-nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+.wheel-nav--prev { left: 8px; }
+.wheel-nav--next { right: 8px; }
+
+.wheel-nav:hover:not(:disabled) {
+  background: var(--bg-surface);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.wheel-nav:disabled {
+  opacity: 0.25;
+  cursor: default;
 }
 
 /* Minimal Frosted-Linen Label Pill (Keeps 95% of photo pure & open!) */

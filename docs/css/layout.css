@@ -328,23 +328,56 @@ a:hover {
   }
 }
 
-/* 5b. Interactive Fanned 4-Card Photo Arc (Pure Tidewell Photography) */
-.photo-deck {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  padding-block: var(--space-1) var(--space-3);
-  max-width: 1020px;
+/* 5b. Full 16-Sector Scrollable Tidewell Curved Photo Wheel */
+.photo-wheel {
+  position: relative;
   width: 100%;
+  min-width: 0;
   margin-inline: auto;
 }
 
+.photo-wheel-track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-6) var(--space-6) var(--space-10);
+  margin-inline: calc(var(--space-4) * -1);
+  padding-inline: var(--space-6);
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.photo-wheel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-wheel-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
 @media (min-width: 768px) {
-  .photo-deck {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .photo-wheel-track {
+    gap: var(--space-5);
+    margin-inline: 0;
+    padding-inline: var(--space-8);
+  }
+}
+
+.dark-stage-grid--2 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 680px) {
+  .dark-stage-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4);
-    padding-block: var(--space-2) var(--space-6);
-    align-items: end;
   }
 }
 
@@ -478,52 +511,9 @@ a:hover {
   }
 }
 
-/* --- 6. Minimalist Persistent Disclaimer Bar & Quiet Footer --- */
-.disclaimer-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: var(--z-disclaimer);
-  background: var(--bg-topbar);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border-default);
-}
-
-.disclaimer-bar-inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding-block: 7px;
-  font-size: 0.72rem;
-  line-height: 1.4;
-  color: var(--ink-secondary);
-}
-
-.disclaimer-bar-inner p {
-  min-width: 0;
-}
-
-@media (min-width: 1024px) {
-  .disclaimer-bar-inner p {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
-
-.site-footer {
-  padding-block: var(--space-5);
-  color: var(--ink-muted);
-  font-size: var(--text-xs);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.site-footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+/* --- 6. Footerless Pure Linen Bottom Breathing Room --- */
+.main-content {
+  padding-bottom: var(--space-16);
 }
 
 /* ==========================================================================
@@ -548,12 +538,8 @@ html.is-embedded .topbar-inner {
   padding-block: var(--space-1);
 }
 
-html.is-embedded .site-footer {
-  display: none;
-}
-
 html.is-embedded .main-content {
-  padding-block: var(--space-4) var(--space-5);
+  padding-block: var(--space-4) var(--space-6);
 }
 
 html.is-embedded .tab-panel {
@@ -571,11 +557,6 @@ html.is-embedded .dark-stage-band {
 
 html.is-embedded .overview-flow {
   gap: var(--space-6);
-}
-
-html.is-embedded .disclaimer-bar-inner {
-  padding-block: 5px;
-  font-size: 0.69rem;
 }
 
 /* Hard Pause When Iframe Is Off-Screen / Hidden (Zero CPU/Battery Drain) */

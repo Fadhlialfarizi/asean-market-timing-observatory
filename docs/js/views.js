@@ -142,32 +142,41 @@ export function renderOverviewTab(container, state) {
   const counts = manifest.counts || {};
   const tierFilter = state.tierFilter;
 
-  // Act 1: Pure, unobstructed 4-card fanned photo arc (no muddy scrim, no corner badges)
+  // Act 1: Pure, unobstructed 16-sector scrollable Tidewell curved photo wheel
   const deckSpec = [
     { sec: 'fashion_apparel', img: './assets/photos/sector-fashion.webp', altKey: 'overview.photoAltFashion', altFallback: 'ASEAN linen and fashion textiles' },
     { sec: 'food_beverage', img: './assets/photos/sector-fb.webp', altKey: 'overview.photoAltFb', altFallback: 'Southeast Asian artisan iced coffee' },
     { sec: 'beauty_personal_care', img: './assets/photos/sector-beauty.webp', altKey: 'overview.photoAltBeauty', altFallback: 'Minimal amber skincare bottles' },
     { sec: 'tech_electronics', img: './assets/photos/sector-tech.webp', altKey: 'overview.photoAltTech', altFallback: 'Minimal studio laptop desk' },
+    { sec: 'home_living', img: './assets/photos/sector-home.webp', altKey: '', altFallback: 'Minimal oak stool and ceramic vase' },
+    { sec: 'travel_hospitality', img: './assets/photos/sector-travel.webp', altKey: '', altFallback: 'Minimal canvas travel bag by coastal window' },
+    { sec: 'health_wellness_pharma', img: './assets/photos/sector-health.webp', altKey: '', altFallback: 'Amber glass bottle and marble mortar' },
+    { sec: 'fitness_sports', img: './assets/photos/sector-fitness.webp', altKey: '', altFallback: 'Rolled linen yoga mat and ceramic flask' },
+    { sec: 'baby_kids_parenting', img: './assets/photos/sector-baby.webp', altKey: '', altFallback: 'Beechwood arch toy and cotton muslin' },
+    { sec: 'automotive_mobility', img: './assets/photos/sector-auto.webp', altKey: '', altFallback: 'Pearl-silver car curve in dawn light' },
+    { sec: 'gaming_toys_hobbies', img: './assets/photos/sector-gaming.webp', altKey: '', altFallback: 'Ceramic chess piece and game controller' },
+    { sec: 'education_edtech', img: './assets/photos/sector-education.webp', altKey: '', altFallback: 'Neutral linen-bound books and notebook' },
+    { sec: 'pet_care', img: './assets/photos/sector-pet.webp', altKey: '', altFallback: 'Stoneware pet bowl and woven leash' },
+    { sec: 'finance_fintech', img: './assets/photos/sector-finance.webp', altKey: '', altFallback: 'Minimalist metal sculpture on travertine' },
+    { sec: 'real_estate_property', img: './assets/photos/sector-realestate.webp', altKey: '', altFallback: 'Modern tropical limestone courtyard arch' },
+    { sec: 'b2b_office_packaging_logistics', img: './assets/photos/sector-b2b.webp', altKey: '', altFallback: 'Kraft and alabaster boxes tied with twine' },
   ];
 
-  const deckHtml = deckSpec.map((item) => `
-    <button type="button" class="deck-card" data-action="jump-pair" data-country="ID" data-sector="${esc(item.sec)}">
-      <img class="deck-card-img" src="${esc(item.img)}" alt="${esc(t(item.altKey, null, item.altFallback))}" loading="eager" decoding="async">
-      <span class="deck-card-pill">${esc(tSector(item.sec))}</span>
-    </button>
-  `).join('');
+  const deckHtml = deckSpec.map((item) => {
+    const alt = item.altKey ? t(item.altKey, null, item.altFallback) : tSector(item.sec);
+    return `
+      <button type="button" class="wheel-card" data-action="jump-pair" data-country="ID" data-sector="${esc(item.sec)}">
+        <img class="deck-card-img" src="${esc(item.img)}" alt="${esc(alt)}" loading="lazy" decoding="async" draggable="false">
+        <span class="deck-card-pill">${esc(tSector(item.sec))}</span>
+      </button>
+    `;
+  }).join('');
 
-  // Act 2: Dark Obsidian Contrast Band — calm editorial cards w/ Tidewell pastel stickers
+  // Act 2: Dark Obsidian Contrast Band — whisper-clean cards w/ Tidewell pastel stickers (max 4)
   const upcoming = Array.isArray(overview.top_upcoming_windows) ? overview.top_upcoming_windows : [];
-  const aggCluster = state.data.crossCountry?.clustering?.country_aggregate;
-  const clusterPillHtml = (aggCluster && aggCluster.cluster_status === 'ok')
-    ? `<span class="dark-stage-cluster-pill">${esc(t('crossCountry.clusteringTitle'))} · k=${formatNumber(aggCluster.k)}</span>`
-    : '';
-
-  const darkCardsHtml = upcoming.slice(0, 6).map((w) => {
+  const darkCardsHtml = upcoming.slice(0, 4).map((w) => {
     const mod = windowModClass(w.window_type);
     const stickerCls = mod === 'surge' ? 'sticker--surge' : mod === 'cooldown' ? 'sticker--cooldown' : 'sticker--prep';
-    const confPct = Math.round((w.window_confidence_score || 0) * 100);
     return `
       <button type="button" class="dark-window-card" data-action="jump-pair" data-country="${esc(w.iso2)}" data-sector="${esc(w.sector_id)}">
         <div class="dark-window-top">
@@ -176,10 +185,6 @@ export function renderOverviewTab(container, state) {
         </div>
         <div class="dark-window-sector">${esc(tSector(w.sector_id))}</div>
         <div class="dark-window-dates">${esc(formatDateShort(w.date_start))} – ${esc(formatDateShort(w.date_end))}</div>
-        <div class="dark-window-foot">
-          <span>${esc(tCountry(w.iso2))}</span>
-          <span class="tabular-nums">${confPct}%</span>
-        </div>
       </button>
     `;
   }).join('');
@@ -234,7 +239,6 @@ export function renderOverviewTab(container, state) {
           <span class="g">${esc(t('overview.heroLine2Muted', null, 'terbaca sebelum'))}</span>
           ${esc(t('overview.heroLine2Ink', null, 'musim dimulai'))}
         </h1>
-        <p class="editorial-hero-sub">${esc(t('overview.heroLead'))}</p>
         <button type="button" class="hero-cta" data-action="go-explorer">
           <span>${esc(t('nav.ctaExplore', null, 'Jelajahi'))}</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -243,39 +247,24 @@ export function renderOverviewTab(container, state) {
         </button>
       </section>
 
-      <section class="photo-deck" aria-label="${esc(t('overview.quickJumpTitle'))}">
-        ${deckHtml}
-      </section>
-
-      <section class="kpi-strip" aria-label="KPI">
-        <div class="kpi-item">
-          <span class="kpi-label">${esc(t('kpis.activeSurges'))}</span>
-          <span class="kpi-value">${formatNumber(kpis.active_surges_count)}</span>
+      <section class="photo-wheel" aria-label="${esc(t('overview.quickJumpTitle'))}">
+        <button type="button" class="wheel-nav wheel-nav--prev" data-wheel-dir="-1" aria-label="Scroll left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+        </button>
+        <div class="photo-wheel-track" id="overview-photo-wheel" role="region" aria-label="16 sectors">
+          ${deckHtml}
         </div>
-        <div class="kpi-item">
-          <span class="kpi-label">${esc(t('kpis.upcomingPrep'))}</span>
-          <span class="kpi-value">${formatNumber(kpis.upcoming_prep_windows_count)}</span>
-        </div>
-        <div class="kpi-item">
-          <span class="kpi-label">${esc(t('kpis.tier1Coverage'))}</span>
-          <span class="kpi-value">${formatPct(kpis.tier1_coverage_pct, 1)}</span>
-        </div>
-        <div class="kpi-item">
-          <span class="kpi-label">${esc(t('kpis.fullAnalytics'))}</span>
-          <span class="kpi-value">${formatNumber(stats.full_analytics_count)}</span>
-        </div>
+        <button type="button" class="wheel-nav wheel-nav--next" data-wheel-dir="1" aria-label="Scroll right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
       </section>
 
       <section class="dark-stage-band">
         <div class="dark-stage-header">
-          <div>
-            <h2 class="dark-stage-title">${esc(t('overview.darkBandTitle'))}</h2>
-            <p class="dark-stage-sub">${esc(t('overview.darkBandSub'))}</p>
-          </div>
-          ${clusterPillHtml}
+          <h2 class="dark-stage-title">${esc(t('overview.darkBandTitle'))}</h2>
         </div>
         ${darkCardsHtml
-          ? `<div class="dark-stage-grid">${darkCardsHtml}</div>`
+          ? `<div class="dark-stage-grid dark-stage-grid--2">${darkCardsHtml}</div>`
           : `<div class="dark-empty">${esc(t('overview.noUpcomingWindows'))}</div>`}
       </section>
 
@@ -1066,6 +1055,7 @@ export function renderMethodologyTab(container, state) {
             <div class="cluster-card"><strong>${esc(t('methodology.layers.l4Title'))}</strong><p class="chart-subtitle">${esc(t('methodology.layers.l4Body'))}</p></div>
           </div>
           <p class="chart-footnote">${esc(t('methodology.translationBody'))} · ${esc(t('methodology.hijriCaveat'))}</p>
+          <p class="chart-footnote"><strong>${esc(t('banners.disclaimerTitle'))}:</strong> ${esc(t('banners.disclaimerShort'))}</p>
         </div>
       </details>
     </div>

@@ -39,6 +39,18 @@ const EXPECTED_PHOTOS = [
   'sector-fb.webp',
   'sector-beauty.webp',
   'sector-tech.webp',
+  'sector-home.webp',
+  'sector-travel.webp',
+  'sector-health.webp',
+  'sector-fitness.webp',
+  'sector-baby.webp',
+  'sector-auto.webp',
+  'sector-gaming.webp',
+  'sector-education.webp',
+  'sector-pet.webp',
+  'sector-finance.webp',
+  'sector-realestate.webp',
+  'sector-b2b.webp',
 ];
 
 function flattenKeys(obj, prefix = '') {
@@ -131,7 +143,7 @@ await test('Non-Latin font lazy map covers my, km, lo, zh, ta, th with zero eage
   }
 });
 
-await test('Local Inter variable font (wOF2) and all 6 curated WebP photos exist', () => {
+await test('Local Inter variable font (wOF2) and all 18 curated WebP photos exist', () => {
   const fontPath = path.join(FONTS_DIR, 'inter-var.woff2');
   assert.ok(fs.existsSync(fontPath), 'docs/fonts/inter-var.woff2 must exist');
   const header = fs.readFileSync(fontPath).subarray(0, 4).toString('ascii');
@@ -148,16 +160,18 @@ await test('Local Inter variable font (wOF2) and all 6 curated WebP photos exist
   }
 });
 
-await test('Embed protocol (is-embedded + portfolio-embed-visibility) and persistent disclaimer exist', () => {
+await test('Embed protocol (is-embedded + portfolio-embed-visibility), clean footerless shell, and inline disclaimer in Methodology', () => {
   const html = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const embedJs = fs.readFileSync(path.join(DOCS_DIR, 'js', 'embed.js'), 'utf8');
+  const viewsJs = fs.readFileSync(path.join(DOCS_DIR, 'js', 'views.js'), 'utf8');
 
   assert.ok(html.includes('is-embedded'), 'index.html must set html.is-embedded synchronously in <head>');
   assert.ok(html.includes('window.self !== window.top'), 'index.html must detect iframe context');
   assert.ok(embedJs.includes('portfolio-embed-visibility'), 'embed.js must handle portfolio-embed-visibility postMessage');
   assert.ok(embedJs.includes('is-embed-hidden'), 'embed.js must toggle html.is-embed-hidden');
-  assert.ok(html.includes('disclaimer-bar'), 'index.html must include persistent disclaimer bar');
-  assert.ok(!/id="disclaimer-bar"[^>]*hidden/.test(html), 'Persistent disclaimer must not start hidden');
+  assert.ok(!html.includes('site-footer'), 'index.html must stay clean without a cluttered footer');
+  assert.ok(!html.includes('disclaimer-bar'), 'index.html must stay clean without a sticky bottom disclaimer bar');
+  assert.ok(viewsJs.includes('banners.disclaimerTitle') && viewsJs.includes('banners.disclaimerShort'), 'Methodology tab must still include the concise disclaimer note');
 });
 
 await test('index.html loads CSS in exact cascade order and has zero heavy CDN JS scripts', () => {
