@@ -111,10 +111,10 @@
       "i18n_key": "sectors.baby_kids_parenting",
       "default_name_en": "Baby, Kids & Parenting",
       "default_name_id": "Bayi, Anak & Parenting",
-      "trends_cat_id": 58,
-      "trends_cat_name": "Parenting",
+      "trends_cat_id": 1132,
+      "trends_cat_name": "Family",
       "trends_parent_cat_id": 0,
-      "trends_caveat": "Parenting offers stabler volume than narrower leaves 1374 (Babies & Toddlers) or 115 (Baby Care & Hygiene).",
+      "trends_caveat": "Category 1132 (Family) used after categories 58 (Parenting), 1374 (Babies & Toddlers), and 115 (Baby Care & Hygiene) returned empty timelineData from Google Trends API; reflects broader family/parenting searches.",
       "hs_codes": ["9619", "8715"],
       "trade_mode": "proxy_only",
       "trade_scope_note": "Proxy only: sanitary pads/diapers (HS 9619, includes adult hygiene) and baby carriages (HS 8715); excludes formula/apparel to avoid overlap."

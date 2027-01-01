@@ -13,6 +13,7 @@ Guarantees:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
 import os
 import time
@@ -69,11 +70,26 @@ def _normalize_fetch_reason(cursor_status: str | None) -> str:
     return "not_yet_fetched"
 
 
+def _run_forecast_worker(
+    task: tuple[str, str, np.ndarray, list[date], list[date], dict[str, Any]],
+) -> tuple[str, str, dict[str, Any]]:
+    iso2, sec_id, raw_values, week_starts, thursdays, holidays_cfg = task
+    out = run_forecast_pipeline(
+        raw_values=raw_values,
+        week_starts=week_starts,
+        thursdays=thursdays,
+        country_code=iso2,
+        holidays_config=holidays_cfg,
+    )
+    return iso2, sec_id, out
+
+
 def run_stats_pipeline(
     *,
     root: Path = ROOT,
     pipeline_run_id: str | None = None,
     now_utc: datetime | None = None,
+    workers: int | None = None,
 ) -> dict[str, Any]:
     """Execute the full statistical engine and export all docs/data/* artifacts."""
     t0 = time.perf_counter()
@@ -110,6 +126,7 @@ def run_stats_pipeline(
     full_analytics_residuals: dict[tuple[str, str], tuple[list[str], np.ndarray]] = {}
     trends_weekly_by_pair: dict[tuple[str, str], tuple[list[date], np.ndarray]] = {}
     excluded_from_cross: list[dict[str, Any]] = []
+    forecast_jobs: list[tuple[str, str, np.ndarray, list[date], list[date], dict[str, Any]]] = []
 
     wb_panel = (raw_wb or {}).get("panel", {})
     latest_data_dates: list[date] = []
@@ -298,13 +315,9 @@ def run_stats_pipeline(
             full_analytics_profiles[(iso2, sec_id)] = I_fwd
             full_analytics_residuals[(iso2, sec_id)] = (canon.iso_weeks, decomp.residual)
 
-            # 26-week rolling-origin CV + honesty gate + Conformal intervals
-            forecast_out = run_forecast_pipeline(
-                raw_values=canon.raw_values,
-                week_starts=canon.week_start_dates,
-                thursdays=canon.thursday_dates,
-                country_code=iso2,
-                holidays_config=holidays_cfg,
+            # Queue 26-week rolling-origin CV + honesty gate + Conformal intervals
+            forecast_jobs.append(
+                (iso2, sec_id, canon.raw_values, canon.week_start_dates, canon.thursday_dates, holidays_cfg)
             )
 
             sectors_out[sec_id] = {
@@ -315,7 +328,7 @@ def run_stats_pipeline(
                 "decomposition": decomp_json,
                 "pattern_classification": regime.to_dict(),
                 "action_windows": aw,
-                "forecast": forecast_out,
+                "forecast": None,
             }
 
         country_payloads[iso2] = {
@@ -326,6 +339,28 @@ def run_stats_pipeline(
             "macro_latest": extract_macro_latest(wb_panel, iso2),
             "sectors": sectors_out,
         }
+
+    # 3b. Run queued forecast jobs (deterministic multi-core when beneficial)
+    if forecast_jobs:
+        eff_workers = workers if workers is not None else max(1, min(os.cpu_count() or 1, 8))
+        total_jobs = len(forecast_jobs)
+        if eff_workers <= 1 or total_jobs <= 2:
+            for idx, job in enumerate(forecast_jobs, start=1):
+                iso2_j, sec_j, fc_out = _run_forecast_worker(job)
+                country_payloads[iso2_j]["sectors"][sec_j]["forecast"] = fc_out
+                if idx % 10 == 0 or idx == total_jobs:
+                    print(f"[stats] forecasts {idx}/{total_jobs} done")
+        else:
+            print(f"[stats] running {total_jobs} forecasts with {eff_workers} workers...")
+            completed = 0
+            with ProcessPoolExecutor(max_workers=eff_workers) as executor:
+                futures = [executor.submit(_run_forecast_worker, job) for job in forecast_jobs]
+                for fut in as_completed(futures):
+                    iso2_j, sec_j, fc_out = fut.result()
+                    country_payloads[iso2_j]["sectors"][sec_j]["forecast"] = fc_out
+                    completed += 1
+                    if completed % 10 == 0 or completed == total_jobs:
+                        print(f"[stats] forecasts {completed}/{total_jobs} done")
 
     # 4. Cross-country clustering & pre-whitened BH-FDR lead-lag
     sector_ids = [s["sector_id"] for s in sectors_cfg]
@@ -472,9 +507,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run ASEAN Market Timing Observatory statistical engine.")
     parser.add_argument("--root", type=Path, default=ROOT, help="Repository root directory.")
     parser.add_argument("--pipeline-run-id", type=str, default=None, help="Optional pipeline run ID.")
+    parser.add_argument("--workers", type=int, default=None, help="Parallel worker count for forecasts (default: auto up to 8).")
     args = parser.parse_args()
 
-    summary = run_stats_pipeline(root=args.root, pipeline_run_id=args.pipeline_run_id)
+    summary = run_stats_pipeline(root=args.root, pipeline_run_id=args.pipeline_run_id, workers=args.workers)
     print(json.dumps(summary, indent=2))
     return 0
 

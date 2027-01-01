@@ -192,9 +192,9 @@ export function renderDecompForecastChart(container, sectorObj, layers, opts = {
   }
   const yMax = niceMax(yMaxRaw);
 
-  const W = 820;
-  const H = 330;
-  const pad = { top: 20, right: 20, bottom: 38, left: 44 };
+  const W = 860;
+  const H = 290;
+  const pad = { top: 18, right: 18, bottom: 34, left: 42 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
   const baseY = pad.top + plotH;

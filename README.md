@@ -32,11 +32,11 @@ This observatory puts those four open layers into one auditable pipeline and sta
 
 ## Verified Snapshot Coverage
 
-All figures below are read directly from `docs/data/manifest.json`, `docs/data/overview.json`, `docs/data/cross_country.json`, and `docs/data/validation_retail.json` (generated `2026-12-31T19:28:45Z`, `pipeline_run_id: local-20261231T192845Z`, `target_action_year: 2027`, `partial_refresh: true`):
+All figures below are read directly from `docs/data/manifest.json`, `docs/data/overview.json`, `docs/data/cross_country.json`, and `docs/data/validation_retail.json` (generated `2027-01-01T01:19:32Z`, `pipeline_run_id: local-20270101T011932Z`, `target_action_year: 2027`, `partial_refresh: true`):
 
 - **Scope:** `11` ASEAN countries (`6` Tier 1: `ID, MY, SG, TH, VN, PH`; `5` Tier 2: `BN, KH, LA, MM, TL`) × `16` sectors = **`176` series**.
-- **Google Trends (`status: partial`):** **`71 / 176`** real weekly series persisted (max `72.8 KB` gzipped per country file, well under the `250 KB` budget). `baby_kids_parenting` (`cat=58`) returned empty `timelineData` on all 5 tested countries, and the circuit breaker paused cleanly on HTTP `429` at `VN/pet_care`.
-- **Quality-Gate Eligibility:** **`49`** `full_analytics`, **`21`** `seasonal_only`, **`106`** `macro_only_sparse` (`51.04%` Tier 1 full-analytics coverage; `0` Tier 2 series unlocked so far).
+- **Google Trends (`status: partial`):** **`128 / 176`** real weekly series persisted (`8 / 11` countries complete at `16 / 16` each; max `77.0 KB` gzipped per country file, well under the `250 KB` budget). `baby_kids_parenting` was switched to official category `1132` (`Family`) after `cat=58`, `1374`, and `115` returned empty `timelineData`. The remaining `3` Tier 2 countries (`LA, MM, TL`, `48` series) are queued for the next cursor sweep.
+- **Quality-Gate Eligibility:** **`90`** `full_analytics`, **`37`** `seasonal_only`, **`49`** `macro_only_sparse` (`66.67%` Tier 1 full-analytics coverage; `32` Tier 2 series fetched and unlocked across `BN` and `KH`).
 - **World Bank WDI (`status: ok`):** **`281`** non-null observations (`2019–2026`, 11 countries × 4 indicators).
 - **UN Comtrade v1 (`status: ok`):** **`12 / 12`** trade-mapped sectors populated (`9` `merchandise_direct`, `3` `proxy_only`; `4` service sectors marked `not_applicable`), fetched in `8` API calls with `0` errors.
 - **Upcoming Action Windows (`overview.json`):** `5` `launch_prep` windows starting within the next 90 days; `0` series currently flagging an active 4-week EWMA surge.
@@ -45,39 +45,40 @@ All figures below are read directly from `docs/data/manifest.json`, `docs/data/o
 
 | ISO-2 | Tier | Trends Fetched | Full Analytics | Seasonal Only | Macro / Sparse | Country JSON (gz) | Official Retail Validation |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `ID` | 1 | 15 / 16 | 14 | 1 | 1 | 72.8 KB | `unavailable_bot_blocked` (BI IPR) |
-| `MY` | 1 | 15 / 16 | 12 | 3 | 1 | 72.6 KB | `validated` (`24` rows, thru `2026-10`, OpenDOSM) |
-| `SG` | 1 | 15 / 16 | 3 | 11 | 2 | 60.9 KB | `validated` (`28` rows, thru `2026-10`, SingStat) |
-| `TH` | 1 | 15 / 16 | 13 | 2 | 1 | 71.8 KB | `unavailable_requires_token` (BOT RSI) |
-| `VN` | 1 | 11 / 16 | 7 | 4 | 5 | 52.2 KB | `unavailable_no_open_api` (GSO) |
-| `PH` | 1 | 0 / 16 | 0 | 0 | 16 | 1.1 KB | `unavailable_price_only` (PSA GRPI excluded) |
-| `BN` | 2 | 0 / 16 | 0 | 0 | 16 | 1.1 KB | `unavailable` |
-| `KH` | 2 | 0 / 16 | 0 | 0 | 16 | 1.1 KB | `unavailable` |
+| `ID` | 1 | 16 / 16 | 15 | 1 | 0 | 76.8 KB | `unavailable_bot_blocked` (BI IPR) |
+| `MY` | 1 | 16 / 16 | 13 | 3 | 0 | 77.0 KB | `validated` (`24` rows, thru `2026-10`, OpenDOSM) |
+| `SG` | 1 | 16 / 16 | 3 | 12 | 1 | 64.6 KB | `validated` (`28` rows, thru `2026-10`, SingStat) |
+| `TH` | 1 | 16 / 16 | 14 | 2 | 0 | 76.1 KB | `unavailable_requires_token` (BOT RSI) |
+| `VN` | 1 | 16 / 16 | 10 | 6 | 0 | 73.5 KB | `unavailable_no_open_api` (GSO) |
+| `PH` | 1 | 16 / 16 | 9 | 7 | 0 | 72.3 KB | `unavailable_price_only` (PSA GRPI excluded) |
+| `BN` | 2 | 16 / 16 | 13 | 3 | 0 | 75.0 KB | `unavailable` |
+| `KH` | 2 | 16 / 16 | 13 | 3 | 0 | 75.2 KB | `unavailable` |
 | `LA` | 2 | 0 / 16 | 0 | 0 | 16 | 1.1 KB | `unavailable` |
 | `MM` | 2 | 0 / 16 | 0 | 0 | 16 | 1.1 KB | `unavailable` |
 | `TL` | 2 | 0 / 16 | 0 | 0 | 16 | 1.1 KB | `unavailable` |
 
-> Notice `SG`: all `15` fetched series were evaluated honestly, and `1` failed the quantitative quality gate into `macro_only_sparse` (alongside unfetched `baby_kids_parenting`), while `11` landed in `seasonal_only`.
+> Notice `SG`: all `16` fetched series were evaluated honestly; `SG/health_wellness_pharma` failed the quantitative quality gate (`low_iqr`) into `macro_only_sparse`, while `12` landed in `seasonal_only`.
 
-### Tier 1 Regime Breakdown (`overview.json`)
+### Regime Breakdown (`overview.json`)
 
-- `stable`: `26` · `strong_seasonal`: `12` · `hype_volatile`: `10` · `structural_growth`: `1` · `seasonal_only_unclassified`: `21` · `insufficient_data`: `26` (plus `80` Tier 2 `insufficient_data`).
+- **Tier 1 (`96` series):** `stable`: `30` · `seasonal_only_unclassified`: `31` · `hype_volatile`: `17` · `strong_seasonal`: `15` · `structural_growth`: `2` · `insufficient_data`: `1`.
+- **Tier 2 (`80` series):** `stable`: `19` · `seasonal_only_unclassified`: `6` · `hype_volatile`: `4` · `strong_seasonal`: `2` · `structural_growth`: `1` · `insufficient_data`: `48`.
 
 ---
 
 ## Statistical Methodology & Verified Results
 
-The stats engine (`stats/`, version `1.0.0`) runs in Python 3.12 with `numpy`, `pandas`, `scipy`, `statsmodels`, and `scikit-learn`:
+The stats engine (`stats/`, version `1.0.0`) runs in Python 3.12 with `numpy`, `pandas`, `scipy`, `statsmodels`, and `scikit-learn` (with multi-core `ProcessPoolExecutor` forecasting support):
 
 1. **Preprocessing & Quality Gate:** Maps `"<1"` to `0.5` and `"0"` to `0.0`, keeps ISO week `W53`, avoids blind winsorization, and models on `log1p(Y)` so additive holiday coefficients map cleanly to percentage lifts. Identical gate thresholds apply to Tier 1 and Tier 2.
 2. **Decomposition:** Iterative robust backfitting (`STL(period=52, seasonal=13, trend=89, low_pass=53, robust=True)` + `HuberRegressor` on `K=4` Fourier harmonics and country-scoped moving-holiday regressors). Identity `observed ≈ trend + seasonal + holiday + residual` holds within `1e-8` and is checked by CI.
 3. **Regime Classification:** Deterministic priority rules using Modified Mann-Kendall (Hamed-Rao), Theil-Sen annualized slope, variance-strength ratios (`F_T`, `F_{S+H}`), MAD Modified Z-score, and Robust EWMA (`λ = 0.25`).
 4. **3 Dynamic Action Windows:** Forward 52-week projection using actual shifted holiday dates (`peak_surge`, `launch_prep` 4–8 weeks prior, `cooldown_validation`), with circular peak detection (up to 2 peaks) or `evergreen_no_distinct_peak` when demand is flat.
 5. **Cross-Country Clustering & Lead-Lag:**
-   - **Ward hierarchical clustering** on z-scored seasonal + holiday profiles (`cluster_status: "ok"`, `k = 3`, `silhouette_score = 0.2891` `moderate`, `bootstrap_ari_mean = 0.5972` `moderate`). Empirical clusters naturally recover ASEAN's holiday blocs: **`[ID, MY]`** (Ramadan/Eid, Pearson `r = 0.8908`), **`[SG, VN]`** (CNY/Tết), and **`[TH]`** (Songkran).
-   - **Pre-whitened AR(p) lead-lag CCF vs `ID`:** `34` eligible pairs, `578` hypotheses tested under global Benjamini-Hochberg FDR (`q = 0.05`, `|CCF| >= 0.15`), yielding `17` FDR-significant lag entries. Always tagged with `interpretation_guardrail: "statistical_lead_lag_not_causality"`.
+   - **Ward hierarchical clustering** on z-scored seasonal + holiday profiles (`cluster_status: "ok"`, `k = 3`, `silhouette_score = 0.4246` `moderate`, `bootstrap_ari_mean = 0.6385` `moderate`). Empirical clusters naturally recover ASEAN's holiday blocs: **`[BN, ID, MY]`** (Ramadan/Eid, `ID–MY r = 0.9002`, `ID–BN r = 0.8123`), **`[KH, TH]`** (Songkran/Khmer New Year, `KH–TH r = 0.9037`), and **`[PH, SG, VN]`** (CNY/Tết & Ber Months, `PH–SG r = 0.6215`, `SG–VN r = 0.4426`).
+   - **Pre-whitened AR(p) lead-lag CCF vs `ID`:** `71` eligible pairs, `1,207` hypotheses tested under global Benjamini-Hochberg FDR (`q = 0.05`, `|CCF| >= 0.15`), yielding `33` FDR-significant lag entries. Always tagged with `interpretation_guardrail: "statistical_lead_lag_not_causality"`.
 6. **26-Week Forecasting & Conformal Calibration:** Leak-free rolling-origin CV comparing `dhr_ridge_holiday`, `holiday_theta`, and `arimax_fourier_holiday` against `seasonal_naive` (`beat_baseline` requires `MASE_26w < 1.0` and `RelMAE_26w < 0.98`), paired with horizon-bucketed (`h1_4`, `h5_13`, `h14_26`) Conformal Prediction bands.
-   - Verified across the `49` `full_analytics` series: **`forecast_beat_baseline_rate: 0.7755`** (77.55%), **`global_conformal_coverage_80: 0.8089`** (80.89%), **`global_conformal_coverage_95: 0.9608`** (96.08%).
+   - Verified across the `90` `full_analytics` series: **`forecast_beat_baseline_rate: 0.7778`** (77.78%), **`global_conformal_coverage_80: 0.8089`** (80.89%), **`global_conformal_coverage_95: 0.9604`** (96.04%).
 
 ---
 

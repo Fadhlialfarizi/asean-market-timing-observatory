@@ -246,8 +246,8 @@
   --dur-slow: 420ms;
 
   /* --- 14. Layout & Z-Index --- */
-  --container-max: 1240px;
-  --topbar-height: 64px;
+  --container-max: 100%;
+  --topbar-height: 58px;
   --z-base: 1;
   --z-sticky: 20;
   --z-disclaimer: 30;

@@ -32,11 +32,11 @@ Observatorium ini menyatukan keempat lapis data terbuka tersebut dalam satu pipe
 
 ## Cakupan Snapshot Terverifikasi
 
-Seluruh angka di bawah diambil langsung dari `docs/data/manifest.json`, `docs/data/overview.json`, `docs/data/cross_country.json`, dan `docs/data/validation_retail.json` (dibangun `2026-12-31T19:28:45Z`, `pipeline_run_id: local-20261231T192845Z`, `target_action_year: 2027`, `partial_refresh: true`):
+Seluruh angka di bawah diambil langsung dari `docs/data/manifest.json`, `docs/data/overview.json`, `docs/data/cross_country.json`, dan `docs/data/validation_retail.json` (dibangun `2027-01-01T01:19:32Z`, `pipeline_run_id: local-20270101T011932Z`, `target_action_year: 2027`, `partial_refresh: true`):
 
 - **Ruang lingkup:** `11` negara ASEAN (`6` Tier 1: `ID, MY, SG, TH, VN, PH`; `5` Tier 2: `BN, KH, LA, MM, TL`) × `16` sektor = **`176` seri**.
-- **Google Trends (`status: partial`):** **`71 / 176`** seri mingguan nyata tersimpan (ukuran maksimum `72,8 KB` gzipped per file negara, jauh di bawah batas `250 KB`). Kategori `baby_kids_parenting` (`cat=58`) mengembalikan `timelineData` kosong di kelima negara yang diuji, dan *circuit breaker* berhenti rapi saat HTTP `429` muncul di `VN/pet_care`.
-- **Kelayakan *Quality Gate*:** **`49`** `full_analytics`, **`21`** `seasonal_only`, **`106`** `macro_only_sparse` (`51,04%` cakupan analitik penuh Tier 1; `0` seri Tier 2 terbuka sejauh ini).
+- **Google Trends (`status: partial`):** **`128 / 176`** seri mingguan nyata tersimpan (`8 / 11` negara lengkap `16 / 16` sektor; ukuran maksimum `77,0 KB` gzipped per file negara, jauh di bawah batas `250 KB`). Kategori `baby_kids_parenting` dipindahkan ke kategori resmi `1132` (`Family`) setelah `cat=58`, `1374`, dan `115` mengembalikan `timelineData` kosong. Sisa `3` negara Tier 2 (`LA, MM, TL`, `48` seri) siap ditarik pada *cursor sweep* berikutnya.
+- **Kelayakan *Quality Gate*:** **`90`** `full_analytics`, **`37`** `seasonal_only`, **`49`** `macro_only_sparse` (`66,67%` cakupan analitik penuh Tier 1; `32` seri Tier 2 terbuka pada `BN` dan `KH`).
 - **World Bank WDI (`status: ok`):** **`281`** observasi non-kosong (`2019–2026`, 11 negara × 4 indikator).
 - **UN Comtrade v1 (`status: ok`):** **`12 / 12`** sektor barang/proksi terisi (`9` `merchandise_direct`, `3` `proxy_only`; `4` sektor jasa ditandai `not_applicable`), selesai dalam `8` panggilan API dengan `0` error.
 - **Jendela Aksi Terdekat (`overview.json`):** `5` jendela `launch_prep` dimulai dalam 90 hari ke depan; `0` seri sedang menyalakan sinyal lonjakan EWMA 4 minggu terakhir.
@@ -45,39 +45,40 @@ Seluruh angka di bawah diambil langsung dari `docs/data/manifest.json`, `docs/da
 
 | ISO-2 | Tier | Trends Ditarik | Analitik Penuh | Musiman Saja | Makro / Tipis | JSON Negara (gz) | Validasi Ritel Resmi |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `ID` | 1 | 15 / 16 | 14 | 1 | 1 | 72,8 KB | `unavailable_bot_blocked` (BI IPR) |
-| `MY` | 1 | 15 / 16 | 12 | 3 | 1 | 72,6 KB | `validated` (`24` baris, s.d. `2026-10`, OpenDOSM) |
-| `SG` | 1 | 15 / 16 | 3 | 11 | 2 | 60,9 KB | `validated` (`28` baris, s.d. `2026-10`, SingStat) |
-| `TH` | 1 | 15 / 16 | 13 | 2 | 1 | 71,8 KB | `unavailable_requires_token` (BOT RSI) |
-| `VN` | 1 | 11 / 16 | 7 | 4 | 5 | 52,2 KB | `unavailable_no_open_api` (GSO) |
-| `PH` | 1 | 0 / 16 | 0 | 0 | 16 | 1,1 KB | `unavailable_price_only` (PSA GRPI dikecualikan) |
-| `BN` | 2 | 0 / 16 | 0 | 0 | 16 | 1,1 KB | `unavailable` |
-| `KH` | 2 | 0 / 16 | 0 | 0 | 16 | 1,1 KB | `unavailable` |
+| `ID` | 1 | 16 / 16 | 15 | 1 | 0 | 76,8 KB | `unavailable_bot_blocked` (BI IPR) |
+| `MY` | 1 | 16 / 16 | 13 | 3 | 0 | 77,0 KB | `validated` (`24` baris, s.d. `2026-10`, OpenDOSM) |
+| `SG` | 1 | 16 / 16 | 3 | 12 | 1 | 64,6 KB | `validated` (`28` baris, s.d. `2026-10`, SingStat) |
+| `TH` | 1 | 16 / 16 | 14 | 2 | 0 | 76,1 KB | `unavailable_requires_token` (BOT RSI) |
+| `VN` | 1 | 16 / 16 | 10 | 6 | 0 | 73,5 KB | `unavailable_no_open_api` (GSO) |
+| `PH` | 1 | 16 / 16 | 9 | 7 | 0 | 72,3 KB | `unavailable_price_only` (PSA GRPI dikecualikan) |
+| `BN` | 2 | 16 / 16 | 13 | 3 | 0 | 75,0 KB | `unavailable` |
+| `KH` | 2 | 16 / 16 | 13 | 3 | 0 | 75,2 KB | `unavailable` |
 | `LA` | 2 | 0 / 16 | 0 | 0 | 16 | 1,1 KB | `unavailable` |
 | `MM` | 2 | 0 / 16 | 0 | 0 | 16 | 1,1 KB | `unavailable` |
 | `TL` | 2 | 0 / 16 | 0 | 0 | 16 | 1,1 KB | `unavailable` |
 
-> Pada `SG`, seluruh `15` seri yang berhasil ditarik tetap diuji secara adil: `1` seri gagal gate kuantitatif sehingga turun ke `macro_only_sparse` (bersama `baby_kids_parenting` yang belum terisi), dan `11` seri masuk `seasonal_only`.
+> Pada `SG`, seluruh `16` seri yang berhasil ditarik tetap diuji secara adil: `SG/health_wellness_pharma` gagal gate kuantitatif (`low_iqr`) sehingga turun ke `macro_only_sparse`, dan `12` seri masuk `seasonal_only`.
 
-### Distribusi Rezim Tier 1 (`overview.json`)
+### Distribusi Rezim (`overview.json`)
 
-- `stable`: `26` · `strong_seasonal`: `12` · `hype_volatile`: `10` · `structural_growth`: `1` · `seasonal_only_unclassified`: `21` · `insufficient_data`: `26` (ditambah `80` `insufficient_data` pada Tier 2).
+- **Tier 1 (`96` seri):** `stable`: `30` · `seasonal_only_unclassified`: `31` · `hype_volatile`: `17` · `strong_seasonal`: `15` · `structural_growth`: `2` · `insufficient_data`: `1`.
+- **Tier 2 (`80` seri):** `stable`: `19` · `seasonal_only_unclassified`: `6` · `hype_volatile`: `4` · `strong_seasonal`: `2` · `structural_growth`: `1` · `insufficient_data`: `48`.
 
 ---
 
 ## Metodologi Statistika & Hasil Terverifikasi
 
-Mesin statistika (`stats/`, versi `1.0.0`) berjalan di Python 3.12 memakai `numpy`, `pandas`, `scipy`, `statsmodels`, dan `scikit-learn`:
+Mesin statistika (`stats/`, versi `1.0.0`) berjalan di Python 3.12 memakai `numpy`, `pandas`, `scipy`, `statsmodels`, dan `scikit-learn` (mendukung eksekusi proyeksi *multi-core* via `ProcessPoolExecutor`):
 
 1. **Prapemrosesan & Quality Gate:** Memetakan `"<1"` ke `0,5` dan `"0"` ke `0,0`, mempertahankan minggu kabisat `W53`, menghindari *winsorization* buta, serta memodelkan seri pada skala `log1p(Y)` agar koefisien hari raya mudah diterjemahkan ke persentase angkatan. Ambang gate identik untuk Tier 1 maupun Tier 2.
 2. **Dekomposisi:** *Iterative robust backfitting* (`STL(period=52, seasonal=13, trend=89, low_pass=53, robust=True)` + `HuberRegressor` pada harmonik Fourier `K=4` dan regresor hari raya spesifik negara). Identitas `observed ≈ trend + seasonal + holiday + residual` dijaga di bawah `1e-8` dan diverifikasi oleh CI.
 3. **Klasifikasi Rezim:** Aturan prioritas deterministik berbasis Modified Mann-Kendall (Hamed-Rao), kemiringan tahunan Theil-Sen, rasio kekuatan varians (`F_T`, `F_{S+H}`), Modified Z-score berbasis MAD, dan Robust EWMA (`λ = 0,25`).
 4. **3 Jendela Aksi Dinamis:** Proyeksi 52 minggu ke depan mengikuti pergeseran aktual tanggal hari raya (`peak_surge`, `launch_prep` 4–8 minggu sebelumnya, `cooldown_validation`), dengan deteksi puncak ganda hingga 2 puncak atau `evergreen_no_distinct_peak` jika permintaan datar.
 5. **Clustering & Lead-Lag Lintas Negara:**
-   - **Ward hierarchical clustering** pada profil musiman + hari raya terstandar (`cluster_status: "ok"`, `k = 3`, `silhouette_score = 0,2891` `moderate`, `bootstrap_ari_mean = 0,5972` `moderate`). Hasil empiris mengelompokkan blok hari raya ASEAN secara alami: **`[ID, MY]`** (Ramadan/Idul Fitri, Pearson `r = 0,8908`), **`[SG, VN]`** (Imlek/Tết), dan **`[TH]`** (Songkran).
-   - **Lead-lag CCF pre-whitened AR(p) vs `ID`:** `34` pasangan memenuhi syarat, `578` hipotesis diuji dengan koreksi global Benjamini-Hochberg FDR (`q = 0,05`, `|CCF| >= 0,15`), menghasilkan `17` entri signifikan FDR. Seluruh output menyertakan `interpretation_guardrail: "statistical_lead_lag_not_causality"`.
+   - **Ward hierarchical clustering** pada profil musiman + hari raya terstandar (`cluster_status: "ok"`, `k = 3`, `silhouette_score = 0,4246` `moderate`, `bootstrap_ari_mean = 0,6385` `moderate`). Hasil empiris mengelompokkan blok hari raya ASEAN secara alami: **`[BN, ID, MY]`** (Ramadan/Idul Fitri, `ID–MY r = 0,9002`, `ID–BN r = 0,8123`), **`[KH, TH]`** (Songkran/Tahun Baru Khmer, `KH–TH r = 0,9037`), dan **`[PH, SG, VN]`** (Imlek/Tết & Ber Months, `PH–SG r = 0,6215`, `SG–VN r = 0,4426`).
+   - **Lead-lag CCF pre-whitened AR(p) vs `ID`:** `71` pasangan memenuhi syarat, `1.207` hipotesis diuji dengan koreksi global Benjamini-Hochberg FDR (`q = 0,05`, `|CCF| >= 0,15`), menghasilkan `33` entri signifikan FDR. Seluruh output menyertakan `interpretation_guardrail: "statistical_lead_lag_not_causality"`.
 6. **Proyeksi 26 Minggu & Kalibrasi Conformal:** *Rolling-origin CV* bebas bocor membandingkan `dhr_ridge_holiday`, `holiday_theta`, dan `arimax_fourier_holiday` terhadap `seasonal_naive` (`beat_baseline` hanya `true` jika `MASE_26w < 1,0` dan `RelMAE_26w < 0,98`), dilengkapi pita Conformal Prediction per *bucket* horizon (`h1_4`, `h5_13`, `h14_26`).
-   - Hasil pada `49` seri `full_analytics`: **`forecast_beat_baseline_rate: 0,7755`** (77,55%), **`global_conformal_coverage_80: 0,8089`** (80,89%), **`global_conformal_coverage_95: 0,9608`** (96,08%).
+   - Hasil pada `90` seri `full_analytics`: **`forecast_beat_baseline_rate: 0,7778`** (77,78%), **`global_conformal_coverage_80: 0,8089`** (80,89%), **`global_conformal_coverage_95: 0,9604`** (96,04%).
 
 ---
 

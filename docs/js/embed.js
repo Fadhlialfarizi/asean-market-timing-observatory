@@ -9,6 +9,7 @@
 const pauseCallbacks = new Set();
 const resumeCallbacks = new Set();
 let initialized = false;
+let hostVisible = true;
 let isVisible = true;
 
 export function isEmbedded() {
@@ -29,11 +30,13 @@ export function onEmbedResume(fn) {
   return () => resumeCallbacks.delete(fn);
 }
 
-function setVisibility(visible) {
-  const next = Boolean(visible);
-  if (next === isVisible && document.documentElement.classList.contains('is-embed-hidden') === !next) {
-    return;
-  }
+function syncVisibility() {
+  const next = Boolean(hostVisible && !document.hidden);
+  const alreadySynced =
+    next === isVisible &&
+    document.documentElement.classList.contains('is-embed-hidden') === !next;
+  if (alreadySynced) return;
+
   isVisible = next;
   document.documentElement.classList.toggle('is-embed-hidden', !next);
 
@@ -64,16 +67,13 @@ export function initEmbedBridge() {
     const d = ev.data;
     if (!d || typeof d !== 'object') return;
     if (d.type !== 'portfolio-embed-visibility') return;
-    setVisibility(Boolean(d.visible));
+    hostVisible = Boolean(d.visible);
+    syncVisibility();
   });
 
-  // Also respect browser tab visibility
+  // Also respect browser tab visibility — always recovers cleanly when returning
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      setVisibility(false);
-    } else if (!document.documentElement.classList.contains('is-embed-hidden')) {
-      setVisibility(true);
-    }
+    syncVisibility();
   });
 }
 

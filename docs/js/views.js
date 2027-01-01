@@ -12,7 +12,10 @@ import {
   t, tCountry, tSector, tRegime, tRegimeExplain, tWindowType, tHolidayTag,
   formatNumber, formatPct, formatCompactUsd, formatDateShort,
 } from './i18n.js';
-import { getSectorIds, getOrderedCountries, selectCountryAndSector, emit } from './state.js';
+import {
+  getSectorIds, getOrderedCountries, selectCountryAndSector, emit,
+  ensureCrossCountryLoaded, ensureTradeMacroLoaded, ensureValidationRetailLoaded,
+} from './state.js';
 import {
   renderDecompForecastChart,
   bindLegendHoverDimming,
@@ -162,38 +165,27 @@ export function renderOverviewTab(container, state) {
     { sec: 'b2b_office_packaging_logistics', img: './assets/photos/sector-b2b.webp', altKey: '', altFallback: 'Kraft and alabaster boxes tied with twine' },
   ];
 
-  const deckHtml = deckSpec.map((item) => {
+  const deckCopyHtml = (setIdx) => deckSpec.map((item) => {
     const alt = item.altKey ? t(item.altKey, null, item.altFallback) : tSector(item.sec);
+    const isClone = setIdx !== 1;
+    const targetCc = state.selectedCountry || 'ID';
     return `
-      <button type="button" class="wheel-card" data-action="jump-pair" data-country="ID" data-sector="${esc(item.sec)}">
-        <img class="deck-card-img" src="${esc(item.img)}" alt="${esc(alt)}" loading="lazy" decoding="async" draggable="false">
+      <button type="button" class="wheel-card" data-action="jump-pair" data-country="${esc(targetCc)}" data-sector="${esc(item.sec)}" data-loop-set="${setIdx}"${isClone ? ' aria-hidden="true" tabindex="-1"' : ''}>
+        <img class="deck-card-img" src="${esc(item.img)}" alt="${esc(isClone ? '' : alt)}" loading="${setIdx === 1 ? 'eager' : 'lazy'}" decoding="async" draggable="false">
         <span class="deck-card-pill">${esc(tSector(item.sec))}</span>
       </button>
     `;
   }).join('');
 
-  const allCountries = getOrderedCountries();
-  const countryRailHtml = allCountries.map((cc) => {
-    const isT2 = manifest.countries?.[cc]?.tier === 2;
-    const isSelected = state.selectedCountry === cc;
-    return `
-      <button type="button" class="country-pill${isT2 ? ' country-pill--t2' : ''}${isSelected ? ' is-selected' : ''}" data-action="select-country-card" data-country="${esc(cc)}" title="${esc(tCountry(cc))}">
-        <span class="country-pill-code">${esc(cc)}</span>
-        <span class="country-pill-name">${esc(tCountry(cc))}</span>
-      </button>
-    `;
-  }).join('');
+  const deckHtml = `${deckCopyHtml(0)}${deckCopyHtml(1)}${deckCopyHtml(2)}`;
 
   container.innerHTML = `
     <div class="overview-stage">
       <section class="editorial-hero">
         <h1 class="editorial-hero-title">
           <span class="g">${esc(t('overview.heroLine1Muted', null, 'Ritme pasar'))}</span>
-          ${esc(t('overview.heroLine1Ink', null, 'ASEAN'))}
           <span class="hero-chip"><img src="./assets/photos/harbour-chip.webp" alt="${esc(t('overview.photoAltHarbour', null, 'Southeast Asian harbour at dawn'))}" loading="eager" decoding="async"></span>
-          <br>
-          <span class="g">${esc(t('overview.heroLine2Muted', null, 'sebelum'))}</span>
-          ${esc(t('overview.heroLine2Ink', null, 'musim dimulai'))}
+          ${esc(t('overview.heroLine1Ink', null, 'ASEAN'))}
         </h1>
       </section>
 
@@ -208,10 +200,6 @@ export function renderOverviewTab(container, state) {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
         </button>
       </section>
-
-      <nav class="country-rail" aria-label="11 ASEAN countries">
-        ${countryRailHtml}
-      </nav>
     </div>
   `;
 }
@@ -291,16 +279,24 @@ export function renderExplorerTab(container, state) {
   const isT2 = countryData.tier === 2;
 
   const statusHeaderHtml = `
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);">
-        <span class="tier-pill ${isT2 ? 'tier-pill--t2' : 'tier-pill--t1'}">${esc(isT2 ? t('tiers.tier2SparseBadge') : t('tiers.tier1Badge'))}</span>
-        <span class="regime-badge ${regimeCssClass(regime)}">${esc(tRegime(regime))}</span>
-      </div>
+    <div class="explorer-status-pills">
+      <span class="tier-pill ${isT2 ? 'tier-pill--t2' : 'tier-pill--t1'}">${esc(isT2 ? t('tiers.tier2SparseBadge') : t('tiers.tier1Badge'))}</span>
+      <span class="regime-badge ${regimeCssClass(regime)}">${esc(tRegime(regime))}</span>
       <span class="freshness-pill ${freshnessCssClass(fresh.fetch_status, fresh.stale_flag)}">
         ${esc(t(`freshness.labels.${fresh.fetch_status}`, null, fresh.fetch_status || 'unknown'))}
         ${fresh.data_through_date ? `· ${esc(formatDateShort(fresh.data_through_date))}` : ''}
       </span>
     </div>
+  `;
+
+  const explorerTopbarHtml = `
+    <section class="explorer-topbar">
+      <div class="explorer-topbar-selects">
+        <div class="filter-field" id="explorer-country-cb"></div>
+        <div class="filter-field" id="explorer-sector-cb"></div>
+      </div>
+      ${statusHeaderHtml}
+    </section>
   `;
 
   const macroTilesHtml = `
@@ -317,10 +313,14 @@ export function renderExplorerTab(container, state) {
     const reasons = Array.isArray(gate.gate_failed_reasons) && gate.gate_failed_reasons.length
       ? gate.gate_failed_reasons
       : ['unknown_gate_reason'];
+    const activeTier1 = ['ID', 'MY', 'SG', 'TH', 'VN', 'PH']
+      .filter((code) => code !== cc && (manifest.countries?.[code]?.fresh_series_count || 0) > 0);
+    const quickJumpHtml = activeTier1.length
+      ? activeTier1.map((code) => `<button type="button" class="btn btn-secondary btn-compact" data-action="jump-pair" data-country="${esc(code)}" data-sector="${esc(secId)}">${esc(code)} · ${esc(tCountry(code))}</button>`).join('')
+      : '';
     container.innerHTML = `
-      <div class="section-block">
-        ${filterBarHtml}
-        ${statusHeaderHtml}
+      <div class="section-block section-block--compact">
+        ${explorerTopbarHtml}
         <article class="honesty-card">
           <div class="honesty-header">
             <span class="honesty-icon" aria-hidden="true">
@@ -337,7 +337,8 @@ export function renderExplorerTab(container, state) {
           <div class="honesty-reasons">${reasons.map((r) => `<span class="honesty-reason-pill">${esc(t(`honestyGate.reasons.${r}`, null, r))}</span>`).join('')}</div>
           ${macroTilesHtml}
           <div class="honesty-actions">
-            <button type="button" class="btn btn-primary" data-action="go-trade-sector" data-sector="${esc(secId)}">${esc(t('nav.tradeMacroShort', null, t('nav.tradeMacro')))} →</button>
+            ${quickJumpHtml}
+            <button type="button" class="btn btn-primary btn-compact" data-action="go-trade-sector" data-sector="${esc(secId)}">${esc(t('nav.tradeMacroShort', null, t('nav.tradeMacro')))} →</button>
           </div>
           <details class="tech-drawer">
             <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
@@ -451,12 +452,11 @@ export function renderExplorerTab(container, state) {
   `;
 
   container.innerHTML = `
-    <div class="section-block">
-      ${filterBarHtml}
-      ${statusHeaderHtml}
+    <div class="section-block section-block--compact">
+      ${explorerTopbarHtml}
 
       <div class="explorer-split">
-        <article class="chart-card">
+        <article class="chart-card chart-card--compact">
           <div class="bklit-chart-header">
             <div>
               <h2 class="chart-title">${esc(t('charts.titles.decompForecast'))}</h2>
@@ -468,7 +468,7 @@ export function renderExplorerTab(container, state) {
           <div class="chart-stage" id="explorer-decomp-chart"></div>
         </article>
 
-        <article class="chart-card">
+        <article class="chart-card chart-card--compact">
           <div class="chart-header">
             <h2 class="chart-title">${esc(t('windows.sectionTitle'))}</h2>
             ${zoomSegmentedHtml}
@@ -537,6 +537,7 @@ export function renderCrossCountryTab(container, state) {
   }
   const ccData = state.data.crossCountry;
   if (!ccData) {
+    ensureCrossCountryLoaded();
     container.innerHTML = renderLoadingCard();
     return;
   }
@@ -637,28 +638,34 @@ export function renderCrossCountryTab(container, state) {
   }
 
   container.innerHTML = `
-    <div class="section-block">
-      <div class="non-causal-banner" role="note">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
-        <div><strong>${esc(t('crossCountry.leadLagGuardrailTitle'))}:</strong> ${esc(t('crossCountry.leadLagGuardrailBody'))}</div>
+    <div class="section-block section-block--compact">
+      <div class="compact-topbar">
+        <div class="non-causal-banner non-causal-banner--inline" role="note">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+          <div><strong>${esc(t('crossCountry.leadLagGuardrailTitle'))}:</strong> ${esc(t('crossCountry.leadLagGuardrailBody'))}</div>
+        </div>
+        <div class="compact-topbar-actions">
+          <div class="compact-cb" id="cluster-mode-cb"></div>
+          <button type="button" class="filter-pill" data-action="toggle-fdr-only" aria-pressed="${state.leadLagSigOnly}">${esc(t('crossCountry.significantOnly'))}</button>
+        </div>
       </div>
 
-      <section class="surface-card">
-        <div class="chart-header">
-          <h2 class="chart-title">${esc(t('crossCountry.clusteringTitle'))}</h2>
-          <div style="min-width:220px;" id="cluster-mode-cb"></div>
-        </div>
-        ${clusterBodyHtml}
-      </section>
+      <section class="cross-split">
+        <div class="cross-left-col">
+          <article class="surface-card card--compact">
+            <div class="chart-header">
+              <h2 class="chart-title">${esc(t('crossCountry.clusteringTitle'))}</h2>
+            </div>
+            ${clusterBodyHtml}
+          </article>
 
-      <section class="split-7-5">
-        <article class="chart-card">
-          <div class="chart-header">
-            <h2 class="chart-title">${esc(t('crossCountry.leadLagTitle'))}</h2>
-            <button type="button" class="filter-pill" data-action="toggle-fdr-only" aria-pressed="${state.leadLagSigOnly}">${esc(t('crossCountry.significantOnly'))}</button>
-          </div>
-          ${heatmapHtml}
-        </article>
+          <article class="chart-card chart-card--compact">
+            <div class="chart-header">
+              <h2 class="chart-title">${esc(t('crossCountry.leadLagTitle'))}</h2>
+            </div>
+            ${heatmapHtml}
+          </article>
+        </div>
 
         <aside class="ccf-drawer">
           <h3 class="chart-title" style="font-size:var(--text-base);margin-bottom:var(--space-2);">${esc(t('crossCountry.drawerTitle'))}</h3>
@@ -721,6 +728,7 @@ export function renderTradeMacroTab(container, state) {
   }
   const tm = state.data.tradeMacro;
   if (!tm) {
+    ensureTradeMacroLoaded();
     container.innerHTML = renderLoadingCard();
     return;
   }
@@ -789,41 +797,45 @@ export function renderTradeMacroTab(container, state) {
       </div>`;
 
   container.innerHTML = `
-    <div class="section-block">
-      <section class="filter-bar">
-        <div class="filter-field" id="trade-sector-cb"></div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+    <div class="section-block section-block--compact">
+      <section class="explorer-topbar">
+        <div class="explorer-topbar-selects">
+          <div class="filter-field" id="trade-sector-cb"></div>
+        </div>
+        <div class="explorer-status-pills">
           <span class="trade-mode-badge trade-mode--${modeClass}">${esc(t(`tradeMacro.tradeModes.${tradeMode}`))}</span>
           ${(comSec.hs_codes || []).length ? `<span class="trait-chip">HS ${(comSec.hs_codes || []).map(esc).join(', ')}</span>` : ''}
         </div>
       </section>
 
-      <section class="surface-card">
-        <h2 class="chart-title">${esc(t('tradeMacro.comtradeTitle'))}</h2>
-        ${comtradeBodyHtml}
-      </section>
+      <div class="trade-macro-split">
+        <section class="surface-card card--compact">
+          <h2 class="chart-title">${esc(t('tradeMacro.comtradeTitle'))}</h2>
+          ${comtradeBodyHtml}
+        </section>
 
-      <section class="surface-card">
-        <h2 class="chart-title">${esc(t('tradeMacro.wdiTitle'))}</h2>
-        <div class="split-6-6">
-          <div class="surface-card">
-            <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.indicators.gdpPerCapita'))}</h3>
-            ${buildCompareBarsHtml(buildWdiSeriesItems('NY.GDP.PCAP.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--export' })}
+        <section class="surface-card card--compact bar-compare-list--compact">
+          <h2 class="chart-title">${esc(t('tradeMacro.wdiTitle'))}</h2>
+          <div class="split-6-6 wdi-grid-compact">
+            <div class="wdi-subcard">
+              <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.gdpPerCapita'))}</h3>
+              ${buildCompareBarsHtml(buildWdiSeriesItems('NY.GDP.PCAP.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--export' })}
+            </div>
+            <div class="wdi-subcard">
+              <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.internetUsers'))}</h3>
+              ${buildCompareBarsHtml(buildWdiSeriesItems('IT.NET.USER.ZS'), { valueFormatter: (v) => formatPct(v, 1), fillClass: 'bar-fill--import', maxVal: 100 })}
+            </div>
+            <div class="wdi-subcard">
+              <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.population'))}</h3>
+              ${buildCompareBarsHtml(buildWdiSeriesItems('SP.POP.TOTL'), { valueFormatter: (v) => formatMacroValue('population', v), fillClass: 'bar-fill--export' })}
+            </div>
+            <div class="wdi-subcard">
+              <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.householdConsumption'))}</h3>
+              ${buildCompareBarsHtml(buildWdiSeriesItems('NE.CON.PRVT.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' })}
+            </div>
           </div>
-          <div class="surface-card">
-            <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.indicators.internetUsers'))}</h3>
-            ${buildCompareBarsHtml(buildWdiSeriesItems('IT.NET.USER.ZS'), { valueFormatter: (v) => formatPct(v, 1), fillClass: 'bar-fill--import', maxVal: 100 })}
-          </div>
-          <div class="surface-card">
-            <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.indicators.population'))}</h3>
-            ${buildCompareBarsHtml(buildWdiSeriesItems('SP.POP.TOTL'), { valueFormatter: (v) => formatMacroValue('population', v), fillClass: 'bar-fill--export' })}
-          </div>
-          <div class="surface-card">
-            <h3 class="chart-title" style="font-size:var(--text-base);">${esc(t('tradeMacro.indicators.householdConsumption'))}</h3>
-            ${buildCompareBarsHtml(buildWdiSeriesItems('NE.CON.PRVT.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' })}
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   `;
 
@@ -853,6 +865,9 @@ export function renderMethodologyTab(container, state) {
   if (state.loading.validationRetail && !state.data.validationRetail) {
     container.innerHTML = renderLoadingCard();
     return;
+  }
+  if (!state.data.validationRetail && !state.errors.validationRetail) {
+    ensureValidationRetailLoaded();
   }
   const retail = state.data.validationRetail?.countries || {};
   const countries = getOrderedCountries();

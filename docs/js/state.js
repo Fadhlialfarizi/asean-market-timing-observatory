@@ -73,6 +73,7 @@ export const state = {
 };
 
 const listeners = new Set();
+const inflightCountries = new Map();
 
 export function subscribe(fn) {
   listeners.add(fn);
@@ -188,6 +189,7 @@ export async function bootstrapData() {
 export async function ensureCountryLoaded(iso2) {
   const cc = String(iso2 || 'ID').toUpperCase();
   if (state.data.countries[cc]) return state.data.countries[cc];
+  if (inflightCountries.has(cc)) return inflightCountries.get(cc);
 
   const meta = state.data.manifest?.countries?.[cc];
   const filePath = meta?.file
@@ -198,19 +200,34 @@ export async function ensureCountryLoaded(iso2) {
   state.errors.country = null;
   emit('loadingCountry');
 
-  try {
-    const json = await fetchJson(filePath);
-    state.data.countries[cc] = json;
-    state.loading.country = null;
-    emit('countryLoaded');
-    return json;
-  } catch (err) {
-    console.error(`[state] failed loading country ${cc}:`, err);
-    state.loading.country = null;
-    state.errors.country = { iso2: cc, message: err.message || String(err) };
-    emit('countryError');
-    return null;
-  }
+  const p = fetchJson(filePath)
+    .then((json) => {
+      state.data.countries[cc] = json;
+      if (state.loading.country === cc) state.loading.country = null;
+      emit('countryLoaded');
+      return json;
+    })
+    .catch((err) => {
+      console.error(`[state] failed loading country ${cc}:`, err);
+      if (state.loading.country === cc) state.loading.country = null;
+      state.errors.country = { iso2: cc, message: err.message || String(err) };
+      emit('countryError');
+      return null;
+    })
+    .finally(() => {
+      inflightCountries.delete(cc);
+    });
+
+  inflightCountries.set(cc, p);
+  return p;
+}
+
+export function prefetchSecondaryTabs() {
+  return Promise.allSettled([
+    ensureCrossCountryLoaded(),
+    ensureTradeMacroLoaded(),
+    ensureValidationRetailLoaded(),
+  ]);
 }
 
 export async function ensureCrossCountryLoaded() {
@@ -290,16 +307,17 @@ export function getOrderedCountries() {
 
 export function setActiveTab(tabId) {
   if (!TAB_IDS.includes(tabId)) return;
+  const changed = state.activeTab !== tabId;
   state.activeTab = tabId;
-  emit('tab');
+  if (changed) emit('tab');
 
-  if (tabId === 'explorer') {
+  if (tabId === 'explorer' && !state.data.countries[state.selectedCountry]) {
     ensureCountryLoaded(state.selectedCountry);
-  } else if (tabId === 'crossCountry') {
+  } else if (tabId === 'crossCountry' && !state.data.crossCountry && !state.loading.crossCountry) {
     ensureCrossCountryLoaded();
-  } else if (tabId === 'tradeMacro') {
+  } else if (tabId === 'tradeMacro' && !state.data.tradeMacro && !state.loading.tradeMacro) {
     ensureTradeMacroLoaded();
-  } else if (tabId === 'methodology') {
+  } else if (tabId === 'methodology' && !state.data.validationRetail && !state.loading.validationRetail) {
     ensureValidationRetailLoaded();
   }
 }
