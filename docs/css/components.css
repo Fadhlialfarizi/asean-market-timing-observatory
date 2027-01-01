@@ -196,7 +196,7 @@ html.preloader-skip .preloader {
   font-optical-sizing: auto;
   font-size: clamp(2.1rem, 4.2vw, 3rem);
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.05em;
   line-height: 1.05;
   color: #FFFFFF;
   transform: translate3d(0, 110%, 0);
@@ -598,9 +598,9 @@ html.preloader-skip .preloader {
 .brand-title {
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-size: clamp(1.25rem, 1.55vw, 1.5rem);
+  font-size: clamp(1.18rem, 1.45vw, 1.42rem);
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.06em;
   line-height: 1.1;
   color: var(--ink-primary);
   white-space: nowrap;
