@@ -116,36 +116,66 @@ function bindPhotoWheel(panel) {
   const prevBtn = panel.querySelector('[data-wheel-dir="-1"]');
   const nextBtn = panel.querySelector('[data-wheel-dir="1"]');
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let rafId = 0;
+  let arcRafId = 0;
+  let inertiaRafId = 0;
+  let targetLeft = wheel.scrollLeft;
 
   const updateArc = () => {
-    rafId = 0;
+    arcRafId = 0;
     const isHidden = document.documentElement.classList.contains('is-embed-hidden');
-    if (prefersReduced || isHidden || window.innerWidth < 640) {
+    if (prefersReduced || isHidden) {
       for (const c of cards) {
         c.style.removeProperty('--arc-rot');
         c.style.removeProperty('--arc-y');
+        c.style.removeProperty('--arc-scale');
       }
       return;
     }
     const wRect = wheel.getBoundingClientRect();
     const center = wRect.left + wRect.width / 2;
     const half = Math.max(1, wRect.width / 2);
+    const isMobile = window.innerWidth < 640;
     for (const c of cards) {
       const r = c.getBoundingClientRect();
-      const norm = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - center) / half));
-      c.style.setProperty('--arc-rot', `${(norm * 5.2).toFixed(2)}deg`);
-      c.style.setProperty('--arc-y', `${(Math.pow(norm, 2) * 18).toFixed(1)}px`);
+      const norm = Math.max(-1.45, Math.min(1.45, (r.left + r.width / 2 - center) / half));
+      const rot = norm * (isMobile ? 7.5 : 13.5);
+      const y = Math.pow(norm, 2) * (isMobile ? 22 : 44);
+      const sc = 1 - Math.abs(norm) * (isMobile ? 0.03 : 0.045);
+      c.style.setProperty('--arc-rot', `${rot.toFixed(2)}deg`);
+      c.style.setProperty('--arc-y', `${y.toFixed(1)}px`);
+      c.style.setProperty('--arc-scale', sc.toFixed(3));
     }
   };
 
   const scheduleArc = () => {
-    if (!rafId) rafId = window.requestAnimationFrame(updateArc);
+    if (!arcRafId) arcRafId = window.requestAnimationFrame(updateArc);
   };
 
   const updateButtons = () => {
     if (prevBtn) prevBtn.disabled = wheel.scrollLeft <= 6;
     if (nextBtn) nextBtn.disabled = wheel.scrollLeft >= wheel.scrollWidth - wheel.clientWidth - 6;
+  };
+
+  const stepInertia = () => {
+    inertiaRafId = 0;
+    if (document.documentElement.classList.contains('is-embed-hidden')) return;
+    const diff = targetLeft - wheel.scrollLeft;
+    if (Math.abs(diff) < 0.8) {
+      wheel.scrollLeft = targetLeft;
+      scheduleArc();
+      updateButtons();
+      return;
+    }
+    wheel.scrollLeft += diff * 0.12;
+    scheduleArc();
+    updateButtons();
+    inertiaRafId = window.requestAnimationFrame(stepInertia);
+  };
+
+  const kickInertia = () => {
+    if (!inertiaRafId && !prefersReduced) {
+      inertiaRafId = window.requestAnimationFrame(stepInertia);
+    }
   };
 
   wheel.addEventListener('scroll', () => {
@@ -154,7 +184,24 @@ function bindPhotoWheel(panel) {
   }, { passive: true });
   window.addEventListener('resize', scheduleArc, { passive: true });
 
-  // Quiet pointer drag-to-scroll (distinguishing click vs drag)
+  // Vertical mouse wheel -> smooth inertial Tidewell arc scroll (zero page scroll!)
+  panel.addEventListener('wheel', (ev) => {
+    if (state.activeTab !== 'overview' || ev.ctrlKey) return;
+    const maxScroll = Math.max(0, wheel.scrollWidth - wheel.clientWidth);
+    if (maxScroll <= 0) return;
+    ev.preventDefault();
+    const delta = (Math.abs(ev.deltaY) >= Math.abs(ev.deltaX) ? ev.deltaY : ev.deltaX)
+      * (ev.deltaMode === 1 ? 32 : 1) * 1.15;
+    if (inertiaRafId === 0) targetLeft = wheel.scrollLeft;
+    targetLeft = Math.max(0, Math.min(maxScroll, targetLeft + delta));
+    if (prefersReduced) {
+      wheel.scrollLeft = targetLeft;
+    } else {
+      kickInertia();
+    }
+  }, { passive: false });
+
+  // Pointer drag-to-scroll (distinguishing click vs drag)
   let dragging = false;
   let moved = false;
   let startX = 0;
@@ -165,6 +212,11 @@ function bindPhotoWheel(panel) {
     moved = false;
     startX = ev.clientX;
     startScroll = wheel.scrollLeft;
+    targetLeft = startScroll;
+    if (inertiaRafId) {
+      window.cancelAnimationFrame(inertiaRafId);
+      inertiaRafId = 0;
+    }
     wheel.classList.add('is-dragging');
   });
   window.addEventListener('pointermove', (ev) => {
@@ -172,6 +224,7 @@ function bindPhotoWheel(panel) {
     const dx = ev.clientX - startX;
     if (Math.abs(dx) > 5) moved = true;
     wheel.scrollLeft = startScroll - dx;
+    targetLeft = wheel.scrollLeft;
   });
   window.addEventListener('pointerup', () => {
     if (!dragging) return;
@@ -186,15 +239,18 @@ function bindPhotoWheel(panel) {
     }
   }, true);
 
-  // Prev / Next arrow navigation
+  // Prev / Next arrow navigation with smooth inertia
   const scrollStep = (dir) => {
-    const step = Math.max(240, Math.round(wheel.clientWidth * 0.68));
-    wheel.scrollBy({ left: dir * step, behavior: prefersReduced ? 'auto' : 'smooth' });
+    const maxScroll = Math.max(0, wheel.scrollWidth - wheel.clientWidth);
+    const step = Math.max(260, Math.round(wheel.clientWidth * 0.55));
+    targetLeft = Math.max(0, Math.min(maxScroll, wheel.scrollLeft + dir * step));
+    if (prefersReduced) wheel.scrollLeft = targetLeft;
+    else kickInertia();
   };
   prevBtn?.addEventListener('click', () => scrollStep(-1));
   nextBtn?.addEventListener('click', () => scrollStep(1));
 
-  // Initial arc + button state
+  // Initial pose so tilted arc reads immediately on load
   scheduleArc();
   updateButtons();
 }
@@ -307,7 +363,14 @@ function bindEvents() {
       } else if (action === 'jump-pair') {
         const cc = el.getAttribute('data-country');
         const sec = el.getAttribute('data-sector');
-        if (cc) selectCountryAndSector(cc, sec, true);
+        if (cc) {
+          if (el.classList.contains('wheel-card')) {
+            el.classList.add('is-clicking');
+            setTimeout(() => selectCountryAndSector(cc, sec, true), 120);
+          } else {
+            selectCountryAndSector(cc, sec, true);
+          }
+        }
       } else if (action === 'go-explorer') {
         setActiveTab('explorer');
       } else if (action === 'go-trade-sector') {

@@ -330,29 +330,23 @@
   animation: pulseRing 2.6s var(--ease-out) infinite;
 }
 
-/* --- 3. Monumental Two-Tone Editorial Hero & Inline Harbour Photo Chip --- */
+/* --- 3. Monumental Compact Two-Tone Editorial Hero --- */
 .editorial-hero {
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--space-5);
-  padding-block: var(--space-6) var(--space-2);
-  max-width: 920px;
+  padding-block: clamp(8px, 2vh, 22px) 0;
+  max-width: 860px;
   margin-inline: auto;
-}
-
-@media (min-width: 768px) {
-  .editorial-hero {
-    padding-block: var(--space-8) var(--space-3);
-  }
 }
 
 .editorial-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 5.2vw, 4.25rem);
+  font-size: clamp(1.75rem, 4.2vw, 3.35rem);
   font-weight: var(--weight-display);
-  line-height: 1.06;
+  line-height: 1.07;
   letter-spacing: -0.036em;
   color: var(--ink-primary);
   text-wrap: balance;
@@ -424,46 +418,64 @@
   transform: translateX(3px);
 }
 
-/* --- 4. Pure Unobstructed 16-Sector Scrollable Curved Photo Wheel --- */
+/* --- 4. Pure 16-Sector Tilted Scroll-Motion Photo Wheel + Hover/Click Physics --- */
 .wheel-card {
   position: relative;
-  flex: 0 0 212px;
+  flex: 0 0 clamp(178px, 22vw, 240px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   aspect-ratio: 3 / 4;
+  max-height: clamp(238px, 46vh, 336px);
   padding: var(--space-3);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 22px;
   overflow: hidden;
   background: var(--bg-subtle);
   text-align: left;
   cursor: pointer;
-  scroll-snap-align: center;
-  box-shadow: 0 12px 28px rgba(31, 36, 48, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-  transform: rotate(var(--arc-rot, 0deg)) translateY(var(--arc-y, 0px));
-  transform-origin: center bottom;
+  box-shadow: 0 12px 26px rgba(38, 45, 56, 0.11), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  transform: translate3d(0, var(--arc-y, 0px), 0)
+             rotate(var(--arc-rot, 0deg))
+             scale(var(--arc-scale, 1));
+  transform-origin: center 80%;
   will-change: transform;
-  transition: transform 280ms var(--ease-out),
-              box-shadow 280ms var(--ease-out);
-}
-
-@media (min-width: 768px) {
-  .wheel-card {
-    flex: 0 0 232px;
-  }
+  transition: transform 320ms var(--ease-spring),
+              box-shadow 300ms var(--ease-out),
+              border-color 200ms var(--ease-standard);
 }
 
 [data-theme="dark"] .wheel-card {
   border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.46);
+  box-shadow: 0 16px 36px rgba(10, 13, 20, 0.42);
 }
 
+/* Tactile hover straighten + lift + subtle parting of siblings */
 .wheel-card:hover,
 .wheel-card:focus-visible {
-  transform: rotate(0deg) translateY(-10px) scale(1.022);
-  z-index: 4;
-  box-shadow: 0 24px 48px rgba(18, 20, 27, 0.2);
+  transform: translate3d(0, -24px, 0) rotate(0deg) scale(1.065);
+  z-index: 6;
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 28px 56px rgba(38, 45, 56, 0.22);
+}
+
+.wheel-card:hover + .wheel-card {
+  transform: translate3d(10px, var(--arc-y, 0px), 0)
+             rotate(calc(var(--arc-rot, 0deg) + 2deg))
+             scale(var(--arc-scale, 1));
+}
+
+.wheel-card:has(+ .wheel-card:hover) {
+  transform: translate3d(-10px, var(--arc-y, 0px), 0)
+             rotate(calc(var(--arc-rot, 0deg) - 2deg))
+             scale(var(--arc-scale, 1));
+}
+
+/* Tactile click spring press */
+.wheel-card:active,
+.wheel-card.is-clicking {
+  transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.945);
+  transition-duration: 110ms;
 }
 
 .deck-card-img {
@@ -475,11 +487,74 @@
   object-position: center;
   pointer-events: none;
   user-select: none;
-  transition: transform 480ms var(--ease-out);
+  transition: transform 420ms var(--ease-out);
 }
 
 .wheel-card:hover .deck-card-img {
-  transform: scale(1.035);
+  transform: scale(1.06);
+}
+
+/* Quiet Bottom 11-Country Pill Rail */
+.country-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--ink-primary);
+  font-size: 0.78rem;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--hairline-inner);
+  transition: transform 200ms var(--ease-spring),
+              background-color 160ms var(--ease-standard),
+              border-color 160ms var(--ease-standard);
+}
+
+.country-pill--t2 {
+  background: var(--sparse-soft);
+  border-style: dashed;
+  border-color: var(--border-dashed);
+  color: var(--sparse-text);
+}
+
+.country-pill:hover,
+.country-pill:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+.country-pill:active {
+  transform: scale(0.95);
+}
+
+.country-pill.is-selected {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  border-style: solid;
+  color: var(--ink-inverse);
+}
+
+.country-pill-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  opacity: 0.78;
+}
+
+.country-pill-name {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .country-pill-name {
+    display: inline;
+  }
 }
 
 /* Quiet Floating Prev/Next Arrows */

@@ -43,12 +43,12 @@
   --border-dashed: #8E8782;               /* Subtle honest Tier 2 dashed boundary */
   --hairline-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
 
-  /* --- 3. Ink Hierarchy --- */
-  --ink-primary: #1F2430;                 /* Deep ink (13.5:1 on canvas) */
-  --ink-secondary: #5B5A62;               /* Editorial slate-taupe (5.8:1 on canvas) */
+  /* --- 3. Ink Hierarchy (Warm Maritime Slate — Zero Harsh Black!) --- */
+  --ink-primary: #262D38;                 /* Warm indigo-slate (12.1:1 AAA on canvas) */
+  --ink-secondary: #585760;               /* Editorial slate-taupe (6.1:1 on canvas) */
   --ink-muted: #5F5B61;                   /* Quiet metadata (5.6:1 on canvas) */
-  --ink-display-muted: #7C747A;           /* Two-tone editorial hero <span class="g"> (3.9:1 large AA) */
-  --ink-inverse: #FFFFFF;
+  --ink-display-muted: #847B81;           /* Two-tone editorial hero <span class="g"> */
+  --ink-inverse: #F7F5F4;
 
   /* --- 4. Tidewell Raw Editorial Pastel Palette --- */
   --sky1: #C0C9D9;
@@ -61,15 +61,15 @@
   --slate: #4C6165;
   --ice: #BAD9E6;
 
-  /* Interactive Brand Accent (Deep Maritime Slate + Obsidian Squircle CTA) */
-  --brand-primary: #1F2430;               /* Obsidian squircle CTA & active ink */
-  --brand-primary-hover: #31384A;
+  /* Interactive Brand Accent (Deep Maritime Sea-Slate — Warm, NOT Black!) */
+  --brand-primary: #384C52;               /* Tidewell slate squircle CTA (9.1:1 w/ #F7F5F4) */
+  --brand-primary-hover: #2B3C42;
   --brand-primary-soft: #E5ECEC;          /* Quiet harbour-slate wash */
   --brand-primary-border: #B3C6C9;
-  --brand-accent: #355358;                /* AA-verified deep Tidewell slate (7.5:1 on surface) */
-  --brand-accent-hover: #263E42;
-  --brand-accent-active: #1C2F32;
-  --focus-ring: #355358;
+  --brand-accent: #384C52;                /* AA-verified deep Tidewell slate */
+  --brand-accent-hover: #2B3C42;
+  --brand-accent-active: #202E33;
+  --focus-ring: #384C52;
   --focus-ring-offset: #F1ECEA;
 
   /* Tidewell Rotated Pastel Sticker Tokens (Always >= 9.5:1 ink contrast) */
@@ -152,7 +152,7 @@
   --notice-text: #6B3C22;                 /* 7.8:1 on #F6ECE4 */
 
   /* --- 8. Interactive Chart Series Tokens (Harmonious Tidewell Editorial) --- */
-  --chart-observed: #1F2430;              /* Crisp primary obsidian ink */
+  --chart-observed: #2B3543;              /* Refined maritime slate ink */
   --chart-trend: #3F6A6E;                 /* Calm Tidewell slate-jade */
   --chart-seasonal: #6E689B;              /* Muted editorial lavender-indigo */
   --chart-holiday: #C2744B;               /* Warm peach-ochre holiday impulse */
@@ -160,25 +160,25 @@
   --chart-band-80: rgba(201, 75, 94, 0.20);
   --chart-band-95: rgba(201, 75, 94, 0.09);
   --chart-peak-100: #9C5A34;              /* Historical 100 reference line */
-  --chart-grid: rgba(31, 36, 48, 0.08);
+  --chart-grid: rgba(38, 45, 56, 0.08);
   --chart-axis: #5F5B61;
   --chart-crosshair: #3F6A6E;
   --chart-export: #3F6A6E;                /* ID -> ASEAN bilateral export bar */
   --chart-import: #5588A8;                /* Partner world import bar */
   --chart-lead-pos: #3F6A6E;              /* Partner leads ID (+lag) */
   --chart-lead-neg: #C2744B;              /* Partner lags ID (-lag) */
-  --chart-fdr-ring: #1F2430;              /* Crisp BH-FDR significance ring */
+  --chart-fdr-ring: #384C52;              /* Crisp BH-FDR significance ring */
 
-  /* --- 8b. Kibo Gantt & Bklit Popover Tokens (Light) --- */
+  /* --- 8b. Kibo Gantt & Bklit Frosted-Ivory Popover Tokens (Light, No Black!) --- */
   --kibo-today-line: #C94B5E;
   --kibo-today-bg: #B63B4F;               /* 5.35:1 with #FFFFFF pill ink */
   --kibo-today-ink: #FFFFFF;
   --kibo-holiday-fill: #D98C64;
   --kibo-holiday-stroke: #7A4121;
-  --bklit-glass-bg: rgba(18, 20, 27, 0.94);
-  --bklit-glass-border: rgba(255, 255, 255, 0.14);
-  --bklit-glass-ink: #FFFFFF;
-  --bklit-glass-muted: #C1C4D0;
+  --bklit-glass-bg: rgba(251, 249, 248, 0.96);
+  --bklit-glass-border: rgba(38, 45, 56, 0.14);
+  --bklit-glass-ink: #262D38;
+  --bklit-glass-muted: #585760;
 
   /* --- 9. Typography System (Single-Family Inter Variable + Tabular Nums) --- */
   --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -263,13 +263,13 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #12141B;
-  --bg-surface: #1A1D27;
-  --bg-surface-pure: #202430;
-  --bg-elevated: #222633;
-  --bg-subtle: #1F232F;
-  --bg-inset: #161922;
-  --bg-topbar: rgba(18, 20, 27, 0.86);
+  --bg-canvas: #171B24;
+  --bg-surface: #202532;
+  --bg-surface-pure: #262C3B;
+  --bg-elevated: #282F3F;
+  --bg-subtle: #232937;
+  --bg-inset: #1B202B;
+  --bg-topbar: rgba(23, 27, 36, 0.88);
 
   --bg-dark-stage: #171A24;
   --bg-dark-card: #202432;

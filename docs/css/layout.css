@@ -13,14 +13,14 @@
 
 html {
   font-size: 16px;
+  height: 100dvh;
+  overflow: hidden;
   -webkit-text-size-adjust: 100%;
-  overflow-x: clip;
-  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  min-height: 100dvh;
+  height: 100dvh;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: var(--font-ui);
@@ -30,7 +30,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: clip;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -116,13 +116,14 @@ a:hover {
   top: var(--space-3);
 }
 
-/* --- 2. App Shell & Airy Container --- */
+/* --- 2. App Shell Locked to Exact Single Viewport (100dvh) --- */
 .app-shell {
   display: flex;
   flex-direction: column;
-  flex: 1 0 auto;
+  height: 100dvh;
   width: 100%;
   min-width: 0;
+  overflow: hidden;
 }
 
 .container {
@@ -219,54 +220,77 @@ a:hover {
   }
 }
 
-/* --- 4. Main Content Canvas & Airy Section Rhythm --- */
+/* --- 4. Main Content Canvas — Locked 1-Viewport Shell --- */
 .main-content {
-  flex: 1 0 auto;
-  padding-block: var(--space-6) var(--space-10);
+  flex: 1 1 auto;
+  min-height: 0;
   min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
 }
 
-@media (min-width: 768px) {
-  .main-content {
-    padding-block: var(--space-8) var(--space-12);
-  }
+.main-content > .container {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .tab-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  min-width: 0;
+  gap: var(--space-5);
+  overflow-y: auto;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  padding-block: var(--space-3) var(--space-5);
+}
+
+#panel-overview {
+  overflow: hidden;
+  padding-block: var(--space-2) var(--space-3);
 }
 
 .tab-panel[hidden] {
   display: none;
 }
 
-.overview-flow {
+.overview-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: var(--space-10);
-  min-width: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  overflow: hidden;
 }
 
-@media (min-width: 768px) {
-  .overview-flow {
-    gap: var(--space-12);
+/* Explorer Desktop Side-by-Side Split (Fits 1 Screen Cleanly) */
+.explorer-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .explorer-split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-5);
   }
-}
-
-.canvas-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  min-width: 0;
 }
 
 .section-block {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -328,29 +352,32 @@ a:hover {
   }
 }
 
-/* 5b. Full 16-Sector Scrollable Tidewell Curved Photo Wheel */
+/* 5b. Full 16-Sector Scrollable Tidewell Tilted Photo Wheel */
 .photo-wheel {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
+  display: flex;
+  align-items: center;
   min-width: 0;
-  margin-inline: auto;
 }
 
 .photo-wheel-track {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-5);
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
   overflow-x: auto;
-  overflow-y: visible;
-  scroll-snap-type: x proximity;
+  overflow-y: hidden;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding: var(--space-6) var(--space-6) var(--space-10);
-  margin-inline: calc(var(--space-4) * -1);
-  padding-inline: var(--space-6);
+  padding: 46px 12vw 58px;
   cursor: grab;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
 .photo-wheel-track::-webkit-scrollbar {
@@ -359,14 +386,36 @@ a:hover {
 
 .photo-wheel-track.is-dragging {
   cursor: grabbing;
-  scroll-snap-type: none;
 }
 
 @media (min-width: 768px) {
   .photo-wheel-track {
-    gap: var(--space-5);
-    margin-inline: 0;
-    padding-inline: var(--space-8);
+    gap: var(--space-6);
+    padding: 48px 18vw 62px;
+  }
+}
+
+/* Bottom Quiet 11-Country Pill Rail (Inside the same 100dvh viewport) */
+.country-rail {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 6px 2px 4px;
+}
+
+.country-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .country-rail {
+    justify-content: center;
+    flex-wrap: nowrap;
   }
 }
 
@@ -511,10 +560,7 @@ a:hover {
   }
 }
 
-/* --- 6. Footerless Pure Linen Bottom Breathing Room --- */
-.main-content {
-  padding-bottom: var(--space-16);
-}
+/* --- 6. Footerless Pure Linen Canvas --- */
 
 /* ==========================================================================
    7. Portfolio Embed Protocol (html.is-embedded & html.is-embed-hidden)

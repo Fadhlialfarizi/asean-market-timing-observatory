@@ -172,79 +172,29 @@ export function renderOverviewTab(container, state) {
     `;
   }).join('');
 
-  // Act 2: Dark Obsidian Contrast Band — whisper-clean cards w/ Tidewell pastel stickers (max 4)
-  const upcoming = Array.isArray(overview.top_upcoming_windows) ? overview.top_upcoming_windows : [];
-  const darkCardsHtml = upcoming.slice(0, 4).map((w) => {
-    const mod = windowModClass(w.window_type);
-    const stickerCls = mod === 'surge' ? 'sticker--surge' : mod === 'cooldown' ? 'sticker--cooldown' : 'sticker--prep';
+  const allCountries = getOrderedCountries();
+  const countryRailHtml = allCountries.map((cc) => {
+    const isT2 = manifest.countries?.[cc]?.tier === 2;
+    const isSelected = state.selectedCountry === cc;
     return `
-      <button type="button" class="dark-window-card" data-action="jump-pair" data-country="${esc(w.iso2)}" data-sector="${esc(w.sector_id)}">
-        <div class="dark-window-top">
-          <span class="sticker ${stickerCls}"><span class="sticker-dot" aria-hidden="true"></span>${esc(tWindowType(w.window_type))}</span>
-          <span class="dark-window-iso">${esc(w.iso2)} · ${esc(w.iso_week_start)}</span>
-        </div>
-        <div class="dark-window-sector">${esc(tSector(w.sector_id))}</div>
-        <div class="dark-window-dates">${esc(formatDateShort(w.date_start))} – ${esc(formatDateShort(w.date_end))}</div>
+      <button type="button" class="country-pill${isT2 ? ' country-pill--t2' : ''}${isSelected ? ' is-selected' : ''}" data-action="select-country-card" data-country="${esc(cc)}" title="${esc(tCountry(cc))}">
+        <span class="country-pill-code">${esc(cc)}</span>
+        <span class="country-pill-name">${esc(tCountry(cc))}</span>
       </button>
     `;
   }).join('');
 
-  // Act 3: Airy 11-Country Ribbon directly on canvas (no outer box wrapper)
-  const allCountries = getOrderedCountries();
-  const visibleCountries = allCountries.filter((cc) => {
-    const tier = String(manifest.countries?.[cc]?.tier || 2);
-    return tierFilter === 'all' || tier === tierFilter;
-  });
-  const tier1List = visibleCountries.filter((cc) => manifest.countries?.[cc]?.tier === 1);
-  const tier2List = visibleCountries.filter((cc) => manifest.countries?.[cc]?.tier === 2);
-
-  const buildCountryCard = (cc) => {
-    const meta = manifest.countries[cc];
-    const isT1 = meta.tier === 1;
-    const isSelected = state.selectedCountry === cc;
-    const totalPerCountry = counts.sectors || 16;
-    return `
-      <button type="button" class="country-card ${isT1 ? 'country-card--tier1' : 'country-card--tier2'}${isSelected ? ' is-selected' : ''}" data-action="select-country-card" data-country="${esc(cc)}">
-        <div class="country-head">
-          <div class="country-id-group">
-            <span class="country-iso">${esc(cc)}</span>
-            <span class="country-name">${esc(tCountry(cc))}</span>
-          </div>
-          <span class="country-ratio tabular-nums">${formatNumber(meta.fresh_series_count)}/${formatNumber(totalPerCountry)}</span>
-        </div>
-      </button>
-    `;
-  };
-
-  const tierSegmentedHtml = buildSegmentedHtml({
-    ariaLabel: t('controls.tierFilter'),
-    options: [
-      { value: 'all', label: t('controls.tierAll') },
-      { value: '1', label: t('controls.tier1') },
-      { value: '2', label: t('controls.tier2') },
-    ],
-    value: tierFilter,
-    action: 'filter-tier',
-    dataAttr: 'tier',
-  });
-
   container.innerHTML = `
-    <div class="overview-flow">
+    <div class="overview-stage">
       <section class="editorial-hero">
         <h1 class="editorial-hero-title">
           <span class="g">${esc(t('overview.heroLine1Muted', null, 'Ritme pasar'))}</span>
           ${esc(t('overview.heroLine1Ink', null, 'ASEAN'))}
           <span class="hero-chip"><img src="./assets/photos/harbour-chip.webp" alt="${esc(t('overview.photoAltHarbour', null, 'Southeast Asian harbour at dawn'))}" loading="eager" decoding="async"></span>
           <br>
-          <span class="g">${esc(t('overview.heroLine2Muted', null, 'terbaca sebelum'))}</span>
+          <span class="g">${esc(t('overview.heroLine2Muted', null, 'sebelum'))}</span>
           ${esc(t('overview.heroLine2Ink', null, 'musim dimulai'))}
         </h1>
-        <button type="button" class="hero-cta" data-action="go-explorer">
-          <span>${esc(t('nav.ctaExplore', null, 'Jelajahi'))}</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4"></path>
-          </svg>
-        </button>
       </section>
 
       <section class="photo-wheel" aria-label="${esc(t('overview.quickJumpTitle'))}">
@@ -259,26 +209,9 @@ export function renderOverviewTab(container, state) {
         </button>
       </section>
 
-      <section class="dark-stage-band">
-        <div class="dark-stage-header">
-          <h2 class="dark-stage-title">${esc(t('overview.darkBandTitle'))}</h2>
-        </div>
-        ${darkCardsHtml
-          ? `<div class="dark-stage-grid dark-stage-grid--2">${darkCardsHtml}</div>`
-          : `<div class="dark-empty">${esc(t('overview.noUpcomingWindows'))}</div>`}
-      </section>
-
-      <section class="canvas-section">
-        <div class="chart-header">
-          <h2 class="chart-title">${esc(t('overview.matrixTitle'))}</h2>
-          ${tierSegmentedHtml}
-        </div>
-        ${tier1List.length ? `<div class="asean-matrix">${tier1List.map(buildCountryCard).join('')}</div>` : ''}
-        ${tier2List.length ? `
-          <div class="tier-group-heading"><span>${esc(t('overview.tier2Group'))}</span><span>${tier2List.length}</span></div>
-          <div class="asean-matrix">${tier2List.map(buildCountryCard).join('')}</div>
-        ` : ''}
-      </section>
+      <nav class="country-rail" aria-label="11 ASEAN countries">
+        ${countryRailHtml}
+      </nav>
     </div>
   `;
 }
@@ -522,33 +455,28 @@ export function renderExplorerTab(container, state) {
       ${filterBarHtml}
       ${statusHeaderHtml}
 
-      <article class="chart-card">
-        <div class="bklit-chart-header">
-          <div>
-            <h2 class="chart-title">${esc(t('charts.titles.decompForecast'))}</h2>
-            <div class="bklit-readout" id="explorer-bklit-readout"></div>
-          </div>
-          ${rangeSegmentedHtml}
-        </div>
-        <div class="layer-chips" id="explorer-layer-legend" role="group" aria-label="${esc(t('charts.legend'))}">${layerChipsHtml}</div>
-        <div class="chart-stage" id="explorer-decomp-chart"></div>
-      </article>
-
-      <article class="chart-card">
-        <div class="chart-header">
-          <h2 class="chart-title">${esc(t('windows.sectionTitle'))}</h2>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-            <div class="gantt-legend">
-              <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--prep"></span>${esc(t('windows.types.launch_prep'))}</span>
-              <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--surge"></span>${esc(t('windows.types.peak_surge'))}</span>
-              <span class="gantt-legend-item"><span class="gantt-swatch gantt-swatch--cooldown"></span>${esc(t('windows.types.cooldown_validation'))}</span>
+      <div class="explorer-split">
+        <article class="chart-card">
+          <div class="bklit-chart-header">
+            <div>
+              <h2 class="chart-title">${esc(t('charts.titles.decompForecast'))}</h2>
+              <div class="bklit-readout" id="explorer-bklit-readout"></div>
             </div>
+            ${rangeSegmentedHtml}
+          </div>
+          <div class="layer-chips" id="explorer-layer-legend" role="group" aria-label="${esc(t('charts.legend'))}">${layerChipsHtml}</div>
+          <div class="chart-stage" id="explorer-decomp-chart"></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">${esc(t('windows.sectionTitle'))}</h2>
             ${zoomSegmentedHtml}
           </div>
-        </div>
-        <div id="explorer-kibo-gantt"></div>
-        ${windowsCardsHtml}
-      </article>
+          <div id="explorer-kibo-gantt"></div>
+          ${windowsCardsHtml}
+        </article>
+      </div>
 
       <details class="tech-drawer">
         <summary>${esc(t('overview.techDetailsToggle', null, 'Technical details'))}</summary>
