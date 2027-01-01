@@ -577,9 +577,9 @@ export function renderCcfBarChart(container, pair) {
   }
 
   const maxAbs = Math.max(0.25, ...profile.map((p) => Math.abs(p.ccf || 0)));
-  const W = 440;
-  const H = 190;
-  const pad = { top: 18, right: 16, bottom: 30, left: 38 };
+  const W = 540;
+  const H = 136;
+  const pad = { top: 12, right: 14, bottom: 24, left: 36 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
   const zeroY = pad.top + plotH / 2;

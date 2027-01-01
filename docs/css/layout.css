@@ -815,7 +815,7 @@ html.is-embed-hidden .panel-enter--fade {
   }
 
   .bento-col--cross-right {
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(220px, 1fr);
     height: 100%;
   }
 

@@ -763,7 +763,7 @@ export function renderCrossCountryTab(container, state) {
 
           <section class="surface-card bento-card bento-card--fill">
             <div class="chart-header">
-              <h3 class="chart-title">${esc(rightView === 'similarity' ? t('charts.titles.clusterSummary') : t('crossCountry.leadLagTitle'))}</h3>
+              <h3 class="chart-title">${esc(rightView === 'similarity' ? `${t('charts.titles.clusterSummary')} (r)` : `${t('crossCountry.significantOnly')} (${formatNumber(topSignals.length)})`)}</h3>
               ${insightSegmentedHtml}
             </div>
             ${insightBodyHtml}

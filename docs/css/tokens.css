@@ -271,7 +271,7 @@
 
   /* --- 14. Layout & Z-Index --- */
   --container-max: 100%;
-  --topbar-height: 58px;
+  --topbar-height: 66px;
   --z-base: 1;
   --z-sticky: 20;
   --z-disclaimer: 30;
