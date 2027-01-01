@@ -820,16 +820,37 @@ export function renderTradeMacroTab(container, state) {
 
   const wdiPanel = tm.world_bank_panel || {};
   const countries = getOrderedCountries();
-  const buildWdiSeriesItems = (indCode) => countries.map((code) => {
-    const rows = wdiPanel[code]?.[indCode] || [];
-    const latest = [...rows].filter((r) => r.value !== null && r.value !== undefined).sort((a, b) => b.year - a.year)[0];
-    return {
-      code,
-      title: tCountry(code),
-      value: latest ? latest.value : null,
-      sub: latest ? `${latest.year}` : '',
-    };
-  });
+  const wdiKeyAliases = {
+    'NY.GDP.PCAP.CD': 'gdp_per_capita_usd',
+    'IT.NET.USER.ZS': 'internet_users_pct',
+    'SP.POP.TOTL': 'population',
+    'NE.CON.PRVT.CD': 'household_consumption_usd',
+  };
+  const buildWdiSeriesItems = (indKey) => {
+    const resolvedKey = wdiKeyAliases[indKey] || indKey;
+    return countries
+      .map((code) => {
+        const countryPanel = wdiPanel[code] || {};
+        const rows = countryPanel[indKey] || countryPanel[resolvedKey] || [];
+        const latest = [...rows]
+          .filter((r) => r.value !== null && r.value !== undefined)
+          .sort((a, b) => b.year - a.year)[0];
+        return {
+          code,
+          title: `${tCountry(code)}${latest ? ` (${latest.year})` : ''}`,
+          value: latest ? Number(latest.value) : null,
+          sub: latest ? `${latest.year}` : '',
+        };
+      })
+      .sort((a, b) => {
+        const aHas = a.value !== null && Number.isFinite(a.value);
+        const bHas = b.value !== null && Number.isFinite(b.value);
+        if (aHas && bHas) return b.value - a.value;
+        if (aHas) return -1;
+        if (bHas) return 1;
+        return a.code.localeCompare(b.code);
+      });
+  };
 
   const expByPartner = new Map();
   for (const r of (comSec.id_exports_to_asean || [])) {
@@ -859,8 +880,7 @@ export function renderTradeMacroTab(container, state) {
 
   const modeClass = tradeMode === 'merchandise_direct' ? 'direct' : tradeMode === 'proxy_only' ? 'proxy' : 'na';
 
-  const serviceReadinessItems = buildWdiSeriesItems('IT.NET.USER.ZS')
-    .sort((a, b) => (b.value || 0) - (a.value || 0))
+  const serviceReadinessItems = buildWdiSeriesItems('internet_users_pct')
     .slice(0, 6);
 
   const tradeLeftCardsHtml = tradeMode === 'not_applicable'
@@ -915,19 +935,19 @@ export function renderTradeMacroTab(container, state) {
         <div class="bento-grid-2x2 bar-compare-list--compact">
           <section class="surface-card bento-card bento-card--fill">
             <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.gdpPerCapita'))}</h3>
-            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('NY.GDP.PCAP.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--export' })}</div>
+            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('gdp_per_capita_usd'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--export' })}</div>
           </section>
           <section class="surface-card bento-card bento-card--fill">
             <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.internetUsers'))}</h3>
-            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('IT.NET.USER.ZS'), { valueFormatter: (v) => formatPct(v, 1), fillClass: 'bar-fill--import', maxVal: 100 })}</div>
+            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('internet_users_pct'), { valueFormatter: (v) => formatPct(v, 1), fillClass: 'bar-fill--import', maxVal: 100 })}</div>
           </section>
           <section class="surface-card bento-card bento-card--fill">
             <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.population'))}</h3>
-            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('SP.POP.TOTL'), { valueFormatter: (v) => formatMacroValue('population', v), fillClass: 'bar-fill--export' })}</div>
+            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('population'), { valueFormatter: (v) => formatMacroValue('population', v), fillClass: 'bar-fill--export' })}</div>
           </section>
           <section class="surface-card bento-card bento-card--fill">
             <h3 class="chart-title wdi-subtitle">${esc(t('tradeMacro.indicators.householdConsumption'))}</h3>
-            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('NE.CON.PRVT.CD'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' })}</div>
+            <div class="bento-scroll-body">${buildCompareBarsHtml(buildWdiSeriesItems('household_consumption_usd'), { valueFormatter: (v) => formatCompactUsd(v), fillClass: 'bar-fill--import' })}</div>
           </section>
         </div>
       </div>

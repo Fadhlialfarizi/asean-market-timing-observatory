@@ -205,6 +205,34 @@ await test('All 8 clean Vanilla ES modules exist (zero CDN JS, no unused map mod
   }
 });
 
+await test('trade_macro WDI semantic keys in views.js match real data (>=10/11 ASEAN countries non-null)', () => {
+  const viewsSrc = fs.readFileSync(path.join(DOCS_DIR, 'js', 'views.js'), 'utf8');
+  const tmPath = path.join(DOCS_DIR, 'data', 'trade_macro.json');
+  const tm = JSON.parse(fs.readFileSync(tmPath, 'utf8'));
+  const wdiPanel = tm.world_bank_panel || {};
+  const countries = Object.keys(wdiPanel);
+  assert.equal(countries.length, 11, `Expected 11 ASEAN countries in world_bank_panel, got ${countries.length}`);
+
+  const matches = [...viewsSrc.matchAll(/buildWdiSeriesItems\('([^']+)'\)/g)].map((m) => m[1]);
+  assert.ok(matches.length >= 4, `Expected >=4 buildWdiSeriesItems calls in views.js, got ${matches.length}`);
+
+  const uniqueKeys = [...new Set(matches)];
+  for (const key of uniqueKeys) {
+    let nonNullCount = 0;
+    for (const cc of countries) {
+      const rows = wdiPanel[cc]?.[key];
+      assert.ok(Array.isArray(rows), `Missing WDI key "${key}" in trade_macro.json for ${cc}`);
+      if (rows.some((r) => r.value !== null && r.value !== undefined && Number.isFinite(Number(r.value)))) {
+        nonNullCount += 1;
+      }
+    }
+    assert.ok(
+      nonNullCount >= 10,
+      `WDI key "${key}" must resolve to non-null real data for >=10/11 ASEAN countries, got ${nonNullCount}`
+    );
+  }
+});
+
 const failed = results.filter((r) => !r.ok);
 if (failed.length > 0) {
   console.error(`\nSummary: ${results.length - failed.length}/${results.length} passed, ${failed.length} failed`);
