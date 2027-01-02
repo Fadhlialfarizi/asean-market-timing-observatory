@@ -41,14 +41,21 @@
 :root {
   color-scheme: light;
 
-  /* --- 1. Architectural Editorial Light Surfaces (Warm Cream & Pure Ivory) --- */
-  --bg-canvas: #F5F3F0;                   /* Warm off-white cream */
-  --bg-surface: #FFFFFF;                  /* Pure paper ivory card */
-  --bg-surface-pure: #FFFFFF;
+  /* --- 1. Architectural Editorial Light Surfaces (Warm Pearl + Blush Pastel Mesh) --- */
+  --bg-canvas: #F8F3F2;                   /* Soft blush-pearl fallback */
+  --bg-canvas-mesh:
+    radial-gradient(62% 58% at 88% 10%, rgba(247, 198, 210, 0.44) 0%, rgba(247, 198, 210, 0) 56%),
+    radial-gradient(58% 54% at 10% 14%, rgba(186, 217, 230, 0.34) 0%, rgba(186, 217, 230, 0) 54%),
+    radial-gradient(64% 58% at 16% 88%, rgba(239, 206, 190, 0.38) 0%, rgba(239, 206, 190, 0) 56%),
+    radial-gradient(56% 52% at 88% 86%, rgba(220, 217, 234, 0.32) 0%, rgba(220, 217, 234, 0) 54%),
+    linear-gradient(155deg, #FBF8F6 0%, #F7F2F1 52%, #F4F5F8 100%);
+  --accent-gradient: linear-gradient(90deg, #D98C64 0%, #C94B5E 52%, #5588A8 100%);
+  --bg-surface: rgba(255, 255, 255, 0.84);/* Translucent porcelain-glass card */
+  --bg-surface-pure: #FFFFFF;             /* Opaque surface for popovers & tooltips */
   --bg-elevated: #FFFFFF;
   --bg-subtle: #EAE6E1;                   /* Soft stone recessed wells */
   --bg-inset: #E1DCD6;                    /* Tracks & quiet pills */
-  --bg-topbar: rgba(245, 243, 240, 0.86); /* Floating frosted cream header */
+  --bg-topbar: rgba(252, 248, 247, 0.74); /* Frosted blush-cream header */
 
   /* Tidewell Obsidian Contrast Band (Always dark spotlight stage) */
   --bg-dark-stage: #12141B;
@@ -288,12 +295,19 @@
   color-scheme: dark;
 
   --bg-canvas: #0E1015;
-  --bg-surface: #161922;
+  --bg-canvas-mesh:
+    radial-gradient(58% 54% at 86% 12%, rgba(201, 75, 94, 0.16) 0%, rgba(201, 75, 94, 0) 56%),
+    radial-gradient(56% 52% at 12% 16%, rgba(125, 163, 187, 0.15) 0%, rgba(125, 163, 187, 0) 54%),
+    radial-gradient(60% 56% at 18% 88%, rgba(217, 140, 100, 0.13) 0%, rgba(217, 140, 100, 0) 56%),
+    radial-gradient(54% 50% at 88% 86%, rgba(164, 156, 208, 0.11) 0%, rgba(164, 156, 208, 0) 54%),
+    linear-gradient(155deg, #0D1017 0%, #10121B 54%, #0E131A 100%);
+  --accent-gradient: linear-gradient(90deg, #EFCEBE 0%, #F2A5B4 52%, #BAD9E6 100%);
+  --bg-surface: rgba(22, 25, 34, 0.82);   /* Smoked obsidian glass card */
   --bg-surface-pure: #1C202B;
   --bg-elevated: #1E2330;
   --bg-subtle: #1A1E28;
   --bg-inset: #13161F;
-  --bg-topbar: rgba(14, 16, 21, 0.88);
+  --bg-topbar: rgba(14, 16, 22, 0.76);
 
   --bg-dark-stage: #11141B;
   --bg-dark-card: #181C26;
